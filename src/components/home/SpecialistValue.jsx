@@ -1,3 +1,4 @@
+import { Image } from "@/components/ui/image";
 import { Clock, ListChecks, ShieldCheck, PhoneCall } from "lucide-react";
 
 const BENEFITS = [
@@ -37,13 +38,21 @@ export default function SpecialistValue() {
             finish the search: one person who learns your requirements, works the market directly,
             and brings you the handful of homes worth your attention.
           </p>
+          <Image
+            src="/images/denver-townhome.webp"
+            alt="Bright open kitchen with an island and wide windows"
+            width="1264"
+            height="848"
+            loading="lazy"
+            className="mt-9 h-auto w-full rounded-2xl border border-border/70"
+          />
         </div>
 
-        <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <ul className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card">
           {BENEFITS.map(({ icon: Icon, title, body }) => (
             <li
               key={title}
-              className="flex items-start gap-4 border-b border-border/70 px-6 py-5 last:border-b-0"
+              className="flex flex-1 items-start gap-4 border-b border-border/70 px-6 py-5 last:border-b-0 lg:items-center"
             >
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/12 text-sage-deep">
                 <Icon className="h-4 w-4" strokeWidth={1.6} />

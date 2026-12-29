@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PageHero from "@/components/site/PageHero";
 import CtaBand from "@/components/site/CtaBand";
-import { heroImage } from "@/lib/sampleProperties";
 
 export const Route = createFileRoute("/_site/about")({
   head: () => ({
@@ -43,8 +42,8 @@ function AboutPage() {
         eyebrow="About us"
         title="An independent concierge for one of life's biggest moves."
         description="Haven & Key is a new, independent relocation and housing concierge serving clients nationwide. We are preparing to launch with a small team of specialists and a deliberately human process."
-        image={heroImage}
-        imageAlt="Quiet interior with warm light"
+        image="/art/street.svg"
+        imageAlt="Illustration of a moving van arriving on a street of houses"
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
