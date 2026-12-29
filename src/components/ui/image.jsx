@@ -10,9 +10,18 @@ const FALLBACK =
 const Image = React.forwardRef(({ src, alt = "", onError, ...props }, ref) => {
   const [failedSrc, setFailedSrc] = React.useState(null)
   const failed = !src || failedSrc === src
+  const imgRef = React.useRef(null)
+  React.useImperativeHandle(ref, () => imgRef.current)
+
+  // A server-rendered image can fail before React attaches onError.
+  React.useEffect(() => {
+    const img = imgRef.current
+    if (src && img?.complete && img.naturalWidth === 0) setFailedSrc(src)
+  }, [src])
+
   return (
     <img
-      ref={ref}
+      ref={imgRef}
       src={failed ? FALLBACK : src}
       alt={alt}
       onError={(event) => {

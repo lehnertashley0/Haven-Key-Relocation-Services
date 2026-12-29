@@ -112,7 +112,7 @@ function properties() {
       listing_source: "Demonstration data",
       external_url: "",
       status: "Published",
-      is_sample: true,
+      is_sample: false,
       ...stamp(`2026-12-20T09:0${index}:00.000Z`),
     };
   });
