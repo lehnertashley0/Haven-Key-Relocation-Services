@@ -1,4 +1,7 @@
-import { createServerFn } from "@tanstack/react-start";
+import { createMiddleware, createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
+import { db, isDemo, supabaseKey, supabaseUrl } from "@/api/client";
+import { isAdminToken } from "@/api/supabase-backend";
 
 const ALLOWED_HOSTS = [
   "zillow.com",
@@ -34,6 +37,20 @@ function metaContent(html, property) {
   return "";
 }
 
+// Sends the visitor's access token along, so the server can check who is calling.
+const withAccessToken = createMiddleware({ type: "function" }).client(async ({ next }) => {
+  const token = await db.auth.getAccessToken?.();
+  return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
+});
+
+// Anyone can call a server function directly, so the server checks for an administrator itself.
+async function callerIsAdmin() {
+  if (isDemo) return import.meta.env.DEV;
+  if (!supabaseUrl || !supabaseKey) return false;
+  const token = getRequestHeader("authorization")?.replace(/^Bearer /, "");
+  return isAdminToken(supabaseUrl, supabaseKey, token);
+}
+
 /**
  * Reads only the public link-preview metadata of a listing URL the specialist
  * pasted, so they can start from the source's own title and image instead of
@@ -41,16 +58,15 @@ function metaContent(html, property) {
  * they have permission to use anything before publishing.
  */
 export const fetchListingPreview = createServerFn({ method: "POST" })
+  .middleware([withAccessToken])
   .validator((data) => {
     const url = typeof data?.url === "string" ? data.url.trim() : "";
     if (url.length < 10 || url.length > 1200) throw new Error("Enter a full listing URL");
     return { url };
   })
   .handler(async ({ data }) => {
-    // Anyone can call a server function directly, so on a deployed site this stays off
-    // until the server can check that the caller is a signed-in administrator.
-    if (!import.meta.env.DEV) {
-      return { ok: false, reason: "Link previews are not switched on yet. Enter the details manually." };
+    if (!(await callerIsAdmin())) {
+      return { ok: false, reason: "Link previews need an administrator sign-in. Enter the details manually." };
     }
 
     let parsed;
