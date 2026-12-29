@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { db } from "@/api/client";
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
+import { AgreementNote, AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
@@ -149,6 +149,7 @@ export function RegisterPage() {
           Log in
         </AuthLink>
       </p>
+      <AgreementNote />
     </AuthLayout>
   );
 }

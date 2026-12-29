@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import BrandMark from "@/components/site/BrandMark";
+import { LEGAL_LINKS } from "@/lib/legal";
 
 const EXPLORE = [
   { label: "Find a Rental", to: "/find-a-rental" },
@@ -64,7 +65,19 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border/70 pt-6 text-[11.5px] text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <nav aria-label="Legal" className="mt-14 flex flex-wrap gap-x-6 gap-y-3">
+          {LEGAL_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="text-[12.5px] text-muted-foreground transition-colors hover:text-ink"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-6 flex flex-col gap-3 border-t border-border/70 pt-6 text-[11.5px] text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Haven &amp; Key. All rights reserved.</p>
           <p className="max-w-md md:text-right">
             Property imagery shown on this site is illustrative. Listing details are shared only

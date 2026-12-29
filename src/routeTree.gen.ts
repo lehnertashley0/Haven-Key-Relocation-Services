@@ -20,10 +20,14 @@ import { Route as AuthedDashboardRouteImport } from './routes/_authed/dashboard'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteAboutRouteImport } from './routes/_site/about'
 import { Route as SiteContactRouteImport } from './routes/_site/contact'
+import { Route as SiteCookiesRouteImport } from './routes/_site/cookies'
 import { Route as SiteFindAHomeRouteImport } from './routes/_site/find-a-home'
 import { Route as SiteFindARentalRouteImport } from './routes/_site/find-a-rental'
 import { Route as SiteHowItWorksRouteImport } from './routes/_site/how-it-works'
+import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
+import { Route as SiteRefundsRouteImport } from './routes/_site/refunds'
 import { Route as SiteServicesRouteImport } from './routes/_site/services'
+import { Route as SiteTermsRouteImport } from './routes/_site/terms'
 import { Route as AuthedAdminIndexRouteImport } from './routes/_authed/admin.index'
 import { Route as AuthedAdminCustomersRouteImport } from './routes/_authed/admin.customers'
 import { Route as AuthedAdminInquiriesRouteImport } from './routes/_authed/admin.inquiries'
@@ -90,6 +94,11 @@ const SiteContactRoute = SiteContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteCookiesRoute = SiteCookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteFindAHomeRoute = SiteFindAHomeRouteImport.update({
   id: '/find-a-home',
   path: '/find-a-home',
@@ -105,9 +114,24 @@ const SiteHowItWorksRoute = SiteHowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteRefundsRoute = SiteRefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteServicesRoute = SiteServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTermsRoute = SiteTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => SiteRoute,
 } as any)
 const AuthedAdminIndexRoute = AuthedAdminIndexRouteImport.update({
@@ -184,10 +208,14 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthedDashboardRouteWithChildren
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
+  '/cookies': typeof SiteCookiesRoute
   '/find-a-home': typeof SiteFindAHomeRoute
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
+  '/privacy': typeof SitePrivacyRoute
+  '/refunds': typeof SiteRefundsRoute
   '/services': typeof SiteServicesRoute
+  '/terms': typeof SiteTermsRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
@@ -209,10 +237,14 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/about': typeof SiteAboutRoute
   '/contact': typeof SiteContactRoute
+  '/cookies': typeof SiteCookiesRoute
   '/find-a-home': typeof SiteFindAHomeRoute
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
+  '/privacy': typeof SitePrivacyRoute
+  '/refunds': typeof SiteRefundsRoute
   '/services': typeof SiteServicesRoute
+  '/terms': typeof SiteTermsRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
@@ -238,10 +270,14 @@ export interface FileRoutesById {
   '/_authed/dashboard': typeof AuthedDashboardRouteWithChildren
   '/_site/about': typeof SiteAboutRoute
   '/_site/contact': typeof SiteContactRoute
+  '/_site/cookies': typeof SiteCookiesRoute
   '/_site/find-a-home': typeof SiteFindAHomeRoute
   '/_site/find-a-rental': typeof SiteFindARentalRoute
   '/_site/how-it-works': typeof SiteHowItWorksRoute
+  '/_site/privacy': typeof SitePrivacyRoute
+  '/_site/refunds': typeof SiteRefundsRoute
   '/_site/services': typeof SiteServicesRoute
+  '/_site/terms': typeof SiteTermsRoute
   '/_site/': typeof SiteIndexRoute
   '/_authed/admin/customers': typeof AuthedAdminCustomersRoute
   '/_authed/admin/inquiries': typeof AuthedAdminInquiriesRoute
@@ -268,10 +304,14 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/about'
     | '/contact'
+    | '/cookies'
     | '/find-a-home'
     | '/find-a-rental'
     | '/how-it-works'
+    | '/privacy'
+    | '/refunds'
     | '/services'
+    | '/terms'
     | '/admin/customers'
     | '/admin/inquiries'
     | '/admin/messages'
@@ -293,10 +333,14 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/about'
     | '/contact'
+    | '/cookies'
     | '/find-a-home'
     | '/find-a-rental'
     | '/how-it-works'
+    | '/privacy'
+    | '/refunds'
     | '/services'
+    | '/terms'
     | '/admin/customers'
     | '/admin/inquiries'
     | '/admin/messages'
@@ -321,10 +365,14 @@ export interface FileRouteTypes {
     | '/_authed/dashboard'
     | '/_site/about'
     | '/_site/contact'
+    | '/_site/cookies'
     | '/_site/find-a-home'
     | '/_site/find-a-rental'
     | '/_site/how-it-works'
+    | '/_site/privacy'
+    | '/_site/refunds'
     | '/_site/services'
+    | '/_site/terms'
     | '/_site/'
     | '/_authed/admin/customers'
     | '/_authed/admin/inquiries'
@@ -428,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteContactRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/cookies': {
+      id: '/_site/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof SiteCookiesRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/find-a-home': {
       id: '/_site/find-a-home'
       path: '/find-a-home'
@@ -449,11 +504,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteHowItWorksRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/privacy': {
+      id: '/_site/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/refunds': {
+      id: '/_site/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof SiteRefundsRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/services': {
       id: '/_site/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof SiteServicesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/terms': {
+      id: '/_site/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof SiteTermsRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_authed/admin/': {
@@ -604,20 +680,28 @@ const AuthedRouteWithChildren =
 interface SiteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
   SiteContactRoute: typeof SiteContactRoute
+  SiteCookiesRoute: typeof SiteCookiesRoute
   SiteFindAHomeRoute: typeof SiteFindAHomeRoute
   SiteFindARentalRoute: typeof SiteFindARentalRoute
   SiteHowItWorksRoute: typeof SiteHowItWorksRoute
+  SitePrivacyRoute: typeof SitePrivacyRoute
+  SiteRefundsRoute: typeof SiteRefundsRoute
   SiteServicesRoute: typeof SiteServicesRoute
+  SiteTermsRoute: typeof SiteTermsRoute
   SiteIndexRoute: typeof SiteIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteAboutRoute: SiteAboutRoute,
   SiteContactRoute: SiteContactRoute,
+  SiteCookiesRoute: SiteCookiesRoute,
   SiteFindAHomeRoute: SiteFindAHomeRoute,
   SiteFindARentalRoute: SiteFindARentalRoute,
   SiteHowItWorksRoute: SiteHowItWorksRoute,
+  SitePrivacyRoute: SitePrivacyRoute,
+  SiteRefundsRoute: SiteRefundsRoute,
   SiteServicesRoute: SiteServicesRoute,
+  SiteTermsRoute: SiteTermsRoute,
   SiteIndexRoute: SiteIndexRoute,
 }
 

@@ -58,6 +58,23 @@ export function OrDivider() {
   );
 }
 
+// Shown wherever an account can be created, which includes Google sign-in on the login page.
+export function AgreementNote() {
+  return (
+    <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
+      By creating an account, you agree to our{" "}
+      <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
+        Terms &amp; Conditions
+      </Link>{" "}
+      and confirm you have read our{" "}
+      <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
+        Privacy Policy
+      </Link>
+      .
+    </p>
+  );
+}
+
 // A link between auth screens that carries the way back (?returnTo=) along.
 export function AuthLink({ to, returnTo, className = "font-medium text-primary hover:underline", children }) {
   return (
