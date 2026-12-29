@@ -1,4 +1,4 @@
-import { Lock, LogIn, Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { db } from "@/api/client";
 import { AuthLayout } from "@/components/auth/AuthLayout";
@@ -30,7 +30,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout icon={LogIn} title="Welcome back" subtitle="Log in to your account">
+    <AuthLayout title="Welcome back" subtitle="Log in to your account">
       <GoogleButton returnTo={returnTo} onError={setError} />
       <OrDivider />
       <AuthError>{error}</AuthError>
