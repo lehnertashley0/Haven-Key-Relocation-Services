@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 44% 96%;
+    --foreground: 38 10% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 38 10% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 38 10% 14%;
+    --primary: 38 10% 14%;
+    --primary-foreground: 40 44% 96%;
+    --secondary: 40 28% 92%;
+    --secondary-foreground: 38 10% 14%;
+    --muted: 40 24% 93%;
+    --muted-foreground: 38 8% 40%;
+    --accent: 98 12% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 22% 86%;
+    --input: 40 22% 84%;
+    --ring: 98 12% 45%;
+    --radius: 0.75rem;
+
+    --sage: 98 12% 45%;
+    --sage-deep: 98 11% 33%;
+    --sage-soft: 96 16% 90%;
+    --champagne: 38 40% 62%;
+    --champagne-soft: 40 44% 90%;
+    --ivory: 40 44% 96%;
+    --sand: 40 30% 92%;
+    --ink: 38 10% 14%;
+
+    --font-heading: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --chart-1: 98 12% 45%;
+    --chart-2: 38 40% 62%;
+    --chart-3: 38 10% 14%;
+    --chart-4: 96 16% 70%;
+    --chart-5: 40 30% 82%;
+  }
+
+  .dark {
+    --background: 38 10% 9%;
+    --foreground: 40 44% 96%;
+    --card: 38 10% 12%;
+    --card-foreground: 40 44% 96%;
+    --popover: 38 10% 12%;
+    --popover-foreground: 40 44% 96%;
+    --primary: 40 44% 96%;
+    --primary-foreground: 38 10% 12%;
+    --secondary: 38 8% 18%;
+    --secondary-foreground: 40 44% 96%;
+    --muted: 38 8% 18%;
+    --muted-foreground: 40 14% 70%;
+    --accent: 98 14% 55%;
+    --accent-foreground: 38 10% 9%;
+    --destructive: 0 45% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 8% 22%;
+    --input: 38 8% 22%;
+    --ring: 98 14% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    font-variation-settings: "SOFT" 0, "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--sage) / 0.22);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-sage-deep;
+  }
+
+  .rule-hair {
+    @apply h-px w-full bg-border;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(38,36,31,0.04),0_18px_40px_-28px_rgba(38,36,31,0.35)];
+  }
+}
+
+@layer utilities {
+  .fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
