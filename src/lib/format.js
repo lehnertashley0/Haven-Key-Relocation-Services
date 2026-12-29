@@ -5,7 +5,9 @@ export function money(value, listingType) {
 
 export function shortDate(value) {
   if (!value) return "—";
-  const d = new Date(value);
+  // A bare date means that calendar day everywhere. Parsed as is it would be midnight UTC,
+  // which is still the day before in the US.
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value);
   if (Number.isNaN(d.getTime())) return "—";
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }

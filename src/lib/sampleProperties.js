@@ -2,7 +2,7 @@
 // show how recommendations look — they are not real, available listings.
 
 export const heroImage =
-  "/images/hero-living-room.png";
+  "/images/hero-living-room.webp";
 
 export const sampleProperties = [
   {
@@ -17,7 +17,7 @@ export const sampleProperties = [
     sqft: 2480,
     property_type: "Single-family home",
     photo:
-      "/images/raleigh-craftsman.png",
+      "/images/raleigh-craftsman.webp",
     note: "Walkable to a highly rated elementary school, fenced yard for the dogs, and a garage that fits two cars.",
   },
   {
@@ -32,7 +32,7 @@ export const sampleProperties = [
     sqft: 1940,
     property_type: "Townhome",
     photo:
-      "/images/denver-townhome.png",
+      "/images/denver-townhome.webp",
     note: "Ten minutes to the hospital district — a strong fit for a short commute and low exterior maintenance.",
   },
   {
@@ -47,7 +47,7 @@ export const sampleProperties = [
     sqft: 2110,
     property_type: "Single-family home",
     photo:
-      "/images/scottsdale-courtyard.png",
+      "/images/scottsdale-courtyard.webp",
     note: "Single-level layout, covered parking, and a private courtyard — good for heat-sensitive pets.",
   },
   {
@@ -62,7 +62,7 @@ export const sampleProperties = [
     sqft: 1780,
     property_type: "Single-family home",
     photo:
-      "/images/portland-cottage.png",
+      "/images/portland-cottage.webp",
     note: "Quiet street, mature landscaping, and a finished attic that works as a home office.",
   },
   {
@@ -77,7 +77,7 @@ export const sampleProperties = [
     sqft: 1420,
     property_type: "Townhome",
     photo:
-      "/images/charlotte-skyline.png",
+      "/images/charlotte-skyline.webp",
     note: "Elevator building with secure parking — ideal for a six-month assignment downtown.",
   },
   {
@@ -92,7 +92,7 @@ export const sampleProperties = [
     sqft: 2760,
     property_type: "Single-family home",
     photo:
-      "/images/fairfax-colonial.png",
+      "/images/fairfax-colonial.webp",
     note: "Basement in-law suite, quick access to the Beltway, and a school pyramid that matches your shortlist.",
   },
 ];
