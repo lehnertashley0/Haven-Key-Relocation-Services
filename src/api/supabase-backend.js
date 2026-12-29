@@ -114,7 +114,13 @@ function entity(supabase, { table, fields, select = "*" }) {
   };
 }
 
-function createAuth(supabase) {
+// Without this check, a provider that is off sends the visitor to a page of raw error text.
+async function providerIsOn(url, publishableKey, provider) {
+  const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: publishableKey } });
+  return response.ok && (await response.json()).external?.[provider] === true;
+}
+
+function createAuth(supabase, url, publishableKey) {
   let verifiedResetToken = null;
 
   return {
@@ -138,6 +144,9 @@ function createAuth(supabase) {
       unwrap(await supabase.auth.signInWithPassword({ email, password }));
     },
     async loginWithProvider(provider, returnTo) {
+      if (!(await providerIsOn(url, publishableKey, provider))) {
+        throw new Error("Google sign-in is not available yet. Please use your email and password.");
+      }
       unwrap(
         await supabase.auth.signInWithOAuth({
           provider,
@@ -208,7 +217,7 @@ export function createSupabaseBackend(url, publishableKey) {
     entities: Object.fromEntries(
       Object.entries(TABLES).map(([name, config]) => [name, entity(supabase, config)]),
     ),
-    auth: createAuth(supabase),
+    auth: createAuth(supabase, url, publishableKey),
     storage: createStorage(supabase),
   };
 }
