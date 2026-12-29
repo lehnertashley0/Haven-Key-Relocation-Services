@@ -25,11 +25,15 @@ import { Route as SiteFindARentalRouteImport } from './routes/_site/find-a-renta
 import { Route as SiteHowItWorksRouteImport } from './routes/_site/how-it-works'
 import { Route as SiteServicesRouteImport } from './routes/_site/services'
 import { Route as AuthedAdminIndexRouteImport } from './routes/_authed/admin.index'
+import { Route as AuthedAdminCalendarRouteImport } from './routes/_authed/admin.calendar'
 import { Route as AuthedAdminCustomersRouteImport } from './routes/_authed/admin.customers'
 import { Route as AuthedAdminInquiriesRouteImport } from './routes/_authed/admin.inquiries'
 import { Route as AuthedAdminMessagesRouteImport } from './routes/_authed/admin.messages'
+import { Route as AuthedAdminPartnersRouteImport } from './routes/_authed/admin.partners'
 import { Route as AuthedAdminPropertiesRouteImport } from './routes/_authed/admin.properties'
+import { Route as AuthedAdminReportsRouteImport } from './routes/_authed/admin.reports'
 import { Route as AuthedAdminSpecialistsRouteImport } from './routes/_authed/admin.specialists'
+import { Route as AuthedAdminTasksRouteImport } from './routes/_authed/admin.tasks'
 import { Route as AuthedDashboardIndexRouteImport } from './routes/_authed/dashboard.index'
 import { Route as AuthedDashboardMessagesRouteImport } from './routes/_authed/dashboard.messages'
 import { Route as AuthedDashboardProfileRouteImport } from './routes/_authed/dashboard.profile'
@@ -115,6 +119,11 @@ const AuthedAdminIndexRoute = AuthedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
+const AuthedAdminCalendarRoute = AuthedAdminCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AuthedAdminRoute,
+} as any)
 const AuthedAdminCustomersRoute = AuthedAdminCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
@@ -130,14 +139,29 @@ const AuthedAdminMessagesRoute = AuthedAdminMessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
+const AuthedAdminPartnersRoute = AuthedAdminPartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => AuthedAdminRoute,
+} as any)
 const AuthedAdminPropertiesRoute = AuthedAdminPropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
+const AuthedAdminReportsRoute = AuthedAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthedAdminRoute,
+} as any)
 const AuthedAdminSpecialistsRoute = AuthedAdminSpecialistsRouteImport.update({
   id: '/specialists',
   path: '/specialists',
+  getParentRoute: () => AuthedAdminRoute,
+} as any)
+const AuthedAdminTasksRoute = AuthedAdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
 const AuthedDashboardIndexRoute = AuthedDashboardIndexRouteImport.update({
@@ -188,11 +212,15 @@ export interface FileRoutesByFullPath {
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
   '/services': typeof SiteServicesRoute
+  '/admin/calendar': typeof AuthedAdminCalendarRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
+  '/admin/partners': typeof AuthedAdminPartnersRoute
   '/admin/properties': typeof AuthedAdminPropertiesRoute
+  '/admin/reports': typeof AuthedAdminReportsRoute
   '/admin/specialists': typeof AuthedAdminSpecialistsRoute
+  '/admin/tasks': typeof AuthedAdminTasksRoute
   '/dashboard/messages': typeof AuthedDashboardMessagesRoute
   '/dashboard/profile': typeof AuthedDashboardProfileRoute
   '/dashboard/properties': typeof AuthedDashboardPropertiesRoute
@@ -213,11 +241,15 @@ export interface FileRoutesByTo {
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
   '/services': typeof SiteServicesRoute
+  '/admin/calendar': typeof AuthedAdminCalendarRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
+  '/admin/partners': typeof AuthedAdminPartnersRoute
   '/admin/properties': typeof AuthedAdminPropertiesRoute
+  '/admin/reports': typeof AuthedAdminReportsRoute
   '/admin/specialists': typeof AuthedAdminSpecialistsRoute
+  '/admin/tasks': typeof AuthedAdminTasksRoute
   '/dashboard/messages': typeof AuthedDashboardMessagesRoute
   '/dashboard/profile': typeof AuthedDashboardProfileRoute
   '/dashboard/properties': typeof AuthedDashboardPropertiesRoute
@@ -243,11 +275,15 @@ export interface FileRoutesById {
   '/_site/how-it-works': typeof SiteHowItWorksRoute
   '/_site/services': typeof SiteServicesRoute
   '/_site/': typeof SiteIndexRoute
+  '/_authed/admin/calendar': typeof AuthedAdminCalendarRoute
   '/_authed/admin/customers': typeof AuthedAdminCustomersRoute
   '/_authed/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/_authed/admin/messages': typeof AuthedAdminMessagesRoute
+  '/_authed/admin/partners': typeof AuthedAdminPartnersRoute
   '/_authed/admin/properties': typeof AuthedAdminPropertiesRoute
+  '/_authed/admin/reports': typeof AuthedAdminReportsRoute
   '/_authed/admin/specialists': typeof AuthedAdminSpecialistsRoute
+  '/_authed/admin/tasks': typeof AuthedAdminTasksRoute
   '/_authed/dashboard/messages': typeof AuthedDashboardMessagesRoute
   '/_authed/dashboard/profile': typeof AuthedDashboardProfileRoute
   '/_authed/dashboard/properties': typeof AuthedDashboardPropertiesRoute
@@ -272,11 +308,15 @@ export interface FileRouteTypes {
     | '/find-a-rental'
     | '/how-it-works'
     | '/services'
+    | '/admin/calendar'
     | '/admin/customers'
     | '/admin/inquiries'
     | '/admin/messages'
+    | '/admin/partners'
     | '/admin/properties'
+    | '/admin/reports'
     | '/admin/specialists'
+    | '/admin/tasks'
     | '/dashboard/messages'
     | '/dashboard/profile'
     | '/dashboard/properties'
@@ -297,11 +337,15 @@ export interface FileRouteTypes {
     | '/find-a-rental'
     | '/how-it-works'
     | '/services'
+    | '/admin/calendar'
     | '/admin/customers'
     | '/admin/inquiries'
     | '/admin/messages'
+    | '/admin/partners'
     | '/admin/properties'
+    | '/admin/reports'
     | '/admin/specialists'
+    | '/admin/tasks'
     | '/dashboard/messages'
     | '/dashboard/profile'
     | '/dashboard/properties'
@@ -326,11 +370,15 @@ export interface FileRouteTypes {
     | '/_site/how-it-works'
     | '/_site/services'
     | '/_site/'
+    | '/_authed/admin/calendar'
     | '/_authed/admin/customers'
     | '/_authed/admin/inquiries'
     | '/_authed/admin/messages'
+    | '/_authed/admin/partners'
     | '/_authed/admin/properties'
+    | '/_authed/admin/reports'
     | '/_authed/admin/specialists'
+    | '/_authed/admin/tasks'
     | '/_authed/dashboard/messages'
     | '/_authed/dashboard/profile'
     | '/_authed/dashboard/properties'
@@ -463,6 +511,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminIndexRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
+    '/_authed/admin/calendar': {
+      id: '/_authed/admin/calendar'
+      path: '/calendar'
+      fullPath: '/admin/calendar'
+      preLoaderRoute: typeof AuthedAdminCalendarRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
     '/_authed/admin/customers': {
       id: '/_authed/admin/customers'
       path: '/customers'
@@ -484,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminMessagesRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
+    '/_authed/admin/partners': {
+      id: '/_authed/admin/partners'
+      path: '/partners'
+      fullPath: '/admin/partners'
+      preLoaderRoute: typeof AuthedAdminPartnersRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
     '/_authed/admin/properties': {
       id: '/_authed/admin/properties'
       path: '/properties'
@@ -491,11 +553,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAdminPropertiesRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
+    '/_authed/admin/reports': {
+      id: '/_authed/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AuthedAdminReportsRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
     '/_authed/admin/specialists': {
       id: '/_authed/admin/specialists'
       path: '/specialists'
       fullPath: '/admin/specialists'
       preLoaderRoute: typeof AuthedAdminSpecialistsRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
+    '/_authed/admin/tasks': {
+      id: '/_authed/admin/tasks'
+      path: '/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AuthedAdminTasksRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
     '/_authed/dashboard/': {
@@ -544,21 +620,29 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthedAdminRouteChildren {
+  AuthedAdminCalendarRoute: typeof AuthedAdminCalendarRoute
   AuthedAdminCustomersRoute: typeof AuthedAdminCustomersRoute
   AuthedAdminInquiriesRoute: typeof AuthedAdminInquiriesRoute
   AuthedAdminMessagesRoute: typeof AuthedAdminMessagesRoute
+  AuthedAdminPartnersRoute: typeof AuthedAdminPartnersRoute
   AuthedAdminPropertiesRoute: typeof AuthedAdminPropertiesRoute
+  AuthedAdminReportsRoute: typeof AuthedAdminReportsRoute
   AuthedAdminSpecialistsRoute: typeof AuthedAdminSpecialistsRoute
+  AuthedAdminTasksRoute: typeof AuthedAdminTasksRoute
   AuthedAdminIndexRoute: typeof AuthedAdminIndexRoute
   AuthedAdminCustomersCustomerIdRoute: typeof AuthedAdminCustomersCustomerIdRoute
 }
 
 const AuthedAdminRouteChildren: AuthedAdminRouteChildren = {
+  AuthedAdminCalendarRoute: AuthedAdminCalendarRoute,
   AuthedAdminCustomersRoute: AuthedAdminCustomersRoute,
   AuthedAdminInquiriesRoute: AuthedAdminInquiriesRoute,
   AuthedAdminMessagesRoute: AuthedAdminMessagesRoute,
+  AuthedAdminPartnersRoute: AuthedAdminPartnersRoute,
   AuthedAdminPropertiesRoute: AuthedAdminPropertiesRoute,
+  AuthedAdminReportsRoute: AuthedAdminReportsRoute,
   AuthedAdminSpecialistsRoute: AuthedAdminSpecialistsRoute,
+  AuthedAdminTasksRoute: AuthedAdminTasksRoute,
   AuthedAdminIndexRoute: AuthedAdminIndexRoute,
   AuthedAdminCustomersCustomerIdRoute: AuthedAdminCustomersCustomerIdRoute,
 }

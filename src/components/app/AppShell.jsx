@@ -5,29 +5,48 @@ import BrandMark from "@/components/site/BrandMark";
 import { useAuth } from "@/lib/AuthContext";
 import { initials } from "@/lib/format";
 
-export default function AppShell({ nav, label, actions, children }) {
+function Count({ value }) {
+  if (!value) return null;
+  return (
+    <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-sage-deep px-1.5 text-[10.5px] font-semibold text-ivory">
+      {value > 99 ? "99+" : value}
+    </span>
+  );
+}
+
+/** `groups` is a list of { heading, items }; a short menu is one group without a heading. */
+export default function AppShell({ nav, groups = [{ items: nav }], label, actions, wide, children }) {
+  const items = groups.flatMap((group) => group.items);
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-ivory lg:flex">
-      <aside className="hidden w-[262px] shrink-0 flex-col border-r border-border/70 bg-card lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-[262px] shrink-0 flex-col border-r border-border/70 bg-card lg:flex">
         <div className="px-6 py-6">
           <BrandMark compact />
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-3">
-          {nav.map(({ label: itemLabel, to, icon: Icon, exact }) => (
-            <Link
-              key={to}
-              to={to}
-              activeOptions={{ exact: !!exact }}
-              activeProps={{ className: "bg-sage/12 text-ink" }}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sand/70 hover:text-ink"
-            >
-              <Icon className="h-4 w-4" strokeWidth={1.7} />
-              {itemLabel}
-            </Link>
+        <nav className="flex-1 overflow-y-auto px-3 py-1">
+          {groups.map(({ heading, items: groupItems }, index) => (
+            <div key={heading || index} className="mb-4 space-y-0.5">
+              {heading && (
+                <p className="px-3 pb-1 pt-1 text-[11px] font-medium text-muted-foreground">{heading}</p>
+              )}
+              {groupItems.map(({ label: itemLabel, to, icon: Icon, exact, count }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  activeOptions={{ exact: !!exact, includeSearch: false }}
+                  activeProps={{ className: "bg-sage/12 !text-ink" }}
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sand/70 hover:text-ink"
+                >
+                  <Icon className="h-4 w-4" strokeWidth={1.7} />
+                  {itemLabel}
+                  <Count value={count} />
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
 
@@ -79,15 +98,16 @@ export default function AppShell({ nav, label, actions, children }) {
           </div>
 
           <div className="flex gap-1 overflow-x-auto border-t border-border/60 px-4 py-2 no-scrollbar lg:hidden">
-            {nav.map(({ label: itemLabel, to, exact }) => (
+            {items.map(({ label: itemLabel, to, exact, count }) => (
               <Link
                 key={to}
                 to={to}
-                activeOptions={{ exact: !!exact }}
-                activeProps={{ className: "bg-ink text-ivory" }}
+                activeOptions={{ exact: !!exact, includeSearch: false }}
+                activeProps={{ className: "bg-ink !text-ivory" }}
                 className="shrink-0 rounded-full border border-border px-3.5 py-1.5 text-[12px] font-medium text-muted-foreground"
               >
                 {itemLabel}
+                {count > 0 && ` (${count})`}
               </Link>
             ))}
           </div>
@@ -104,7 +124,7 @@ export default function AppShell({ nav, label, actions, children }) {
           )}
         </header>
 
-        <main className="mx-auto max-w-6xl px-5 py-8 lg:px-8 lg:py-10">{children}</main>
+        <main className={`mx-auto ${wide ? "max-w-[1360px]" : "max-w-6xl"} px-5 py-8 lg:px-8 lg:py-10`}>{children}</main>
       </div>
     </div>
   );

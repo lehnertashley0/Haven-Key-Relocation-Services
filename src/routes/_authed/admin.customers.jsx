@@ -1,29 +1,46 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { Download, UserPlus } from "lucide-react";
+import { toast } from "sonner";
+import { db } from "@/api/client";
 import useAsync from "@/hooks/useAsync";
-import LoadingBlock from "@/components/app/LoadingBlock";
+import ClientBoard from "@/components/admin/ClientBoard";
 import CustomerTable from "@/components/admin/CustomerTable";
-import { Input } from "@/components/ui/input";
+import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import {
+  Loaded,
+  PageHeader,
+  PrimaryButton,
+  Quiet,
+  QuietButton,
+  SearchBox,
+  Segmented,
+} from "@/components/admin/parts";
 import FieldSelect from "@/components/app/FieldSelect";
 import { listAllRecommendations, listProfiles } from "@/lib/api";
-import { STAGES } from "@/lib/format";
+import { CLIENT_COLUMNS, downloadCsv } from "@/lib/csv";
+import { localDay, STAGES } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/admin/customers")({
+  validateSearch: (search) => (search.view === "board" ? { view: "board" } : {}),
   component: AdminCustomers,
 });
 
 function AdminCustomers() {
+  const { view = "list" } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { version, refresh, open, specialists } = useWorkspace();
   const [search, setSearch] = useState("");
   const [stage, setStage] = useState("all");
+  const [specialist, setSpecialist] = useState("all");
+  const [moved, setMoved] = useState({});
 
-  const { data, loading } = useAsync(async () => {
-    const [profiles, recommendations] = await Promise.all([
-      listProfiles(),
-      listAllRecommendations(),
-    ]);
+  const state = useAsync(async () => {
+    const [profiles, recommendations] = await Promise.all([listProfiles(), listAllRecommendations()]);
+    setMoved({});
     return { profiles, recommendations };
-  }, []);
+  }, [version]);
+  const { data } = state;
 
   const counts = useMemo(
     () =>
@@ -36,57 +53,110 @@ function AdminCustomers() {
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
-    return (data?.profiles || []).filter((profile) => {
-      const matchesTerm =
-        !term ||
-        `${profile.customer_name} ${profile.customer_email} ${profile.destination_city} ${profile.destination_state} ${profile.specialist_name}`
-          .toLowerCase()
-          .includes(term);
-      const matchesStage = stage === "all" || profile.stage === stage;
-      return matchesTerm && matchesStage;
-    });
-  }, [data?.profiles, search, stage]);
+    return (data?.profiles || [])
+      .map((profile) => (moved[profile.id] ? { ...profile, stage: moved[profile.id] } : profile))
+      .filter((profile) => {
+        const text = [
+          profile.customer_name, profile.customer_email, profile.phone, profile.destination_city,
+          profile.destination_state, profile.specialist_name,
+        ].join(" ").toLowerCase();
+        const matchesSpecialist =
+          specialist === "all" ||
+          (specialist === "nobody" ? !profile.specialist_id : profile.specialist_id === specialist);
+        return (
+          text.includes(term) &&
+          matchesSpecialist &&
+          (view === "board" || stage === "all" || profile.stage === stage)
+        );
+      });
+  }, [data?.profiles, moved, search, stage, specialist, view]);
+
+  // The card moves at once; if saving fails, it goes back.
+  const move = async (profile, next) => {
+    setMoved((prev) => ({ ...prev, [profile.id]: next }));
+    try {
+      await db.entities.RelocationProfile.update(profile.id, { stage: next });
+      toast.success(`${profile.customer_name} moved to ${next}`);
+    } catch {
+      toast.error("That stage could not be saved.");
+    }
+    refresh();
+  };
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="eyebrow">Clients</p>
-        <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
-          Relocation clients
-        </h1>
-        <p className="mt-2 text-[12.5px] text-muted-foreground">
-          {filtered.length} of {(data?.profiles || []).length} profiles shown
-        </p>
-      </div>
+      <PageHeader
+        title="Clients"
+        subtitle={data ? `${filtered.length} of ${data.profiles.length} shown` : "Loading"}
+      >
+        <Segmented
+          label="View"
+          value={view}
+          onChange={(next) => navigate({ search: next === "board" ? { view: "board" } : {}, replace: true })}
+          options={[
+            { value: "list", label: "List" },
+            { value: "board", label: "Board" },
+          ]}
+        />
+        <QuietButton
+          icon={Download}
+          disabled={!filtered.length}
+          onClick={() => downloadCsv(`clients-${localDay()}.csv`, filtered, CLIENT_COLUMNS)}
+        >
+          Export
+        </QuietButton>
+        <PrimaryButton
+          icon={UserPlus}
+          onClick={() =>
+            open("client", {
+              onSaved: (profile) =>
+                navigate({ to: "/admin/customers/$customerId", params: { customerId: profile.id } }),
+            })
+          }
+        >
+          Add client
+        </PrimaryButton>
+      </PageHeader>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by client, destination or specialist"
-            className="h-11 rounded-xl border-border/80 bg-card pl-9 text-[13px]"
-          />
-        </div>
-        <div className="w-full sm:w-56">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search by name, email, phone or destination" />
+        <div className="w-full sm:w-52">
           <FieldSelect
-            value={stage}
-            onChange={setStage}
-            options={[{ value: "all", label: "All stages" }, ...STAGES.map((s) => ({ value: s, label: s }))]}
+            value={specialist}
+            onChange={setSpecialist}
+            options={[
+              { value: "all", label: "All specialists" },
+              { value: "nobody", label: "Unassigned" },
+              ...specialists.map((s) => ({ value: s.id, label: s.name })),
+            ]}
           />
         </div>
+        {view === "list" && (
+          <div className="w-full sm:w-52">
+            <FieldSelect
+              value={stage}
+              onChange={setStage}
+              options={[{ value: "all", label: "All stages" }, ...STAGES]}
+            />
+          </div>
+        )}
       </div>
 
-      {loading ? (
-        <LoadingBlock rows={4} />
-      ) : filtered.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-sand/30 px-6 py-12 text-center text-[12.5px] text-muted-foreground">
-          No clients match this view yet.
-        </p>
-      ) : (
-        <CustomerTable profiles={filtered} recommendationCounts={counts} />
-      )}
+      <Loaded {...state} reload={refresh} rows={4}>
+        {({ profiles }) => {
+          if (view === "board") return <ClientBoard profiles={filtered} onMove={move} />;
+          if (!filtered.length) {
+            return (
+              <Quiet>
+                {profiles.length
+                  ? "No clients match these filters."
+                  : "No clients yet. They appear when someone fills in the relocation questionnaire, or you can add one yourself."}
+              </Quiet>
+            );
+          }
+          return <CustomerTable profiles={filtered} recommendationCounts={counts} />;
+        }}
+      </Loaded>
     </div>
   );
 }

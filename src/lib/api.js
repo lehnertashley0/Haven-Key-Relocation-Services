@@ -18,7 +18,7 @@ export async function getProfileById(id) {
 
 export async function listProfiles() {
   return page(
-    await db.entities.RelocationProfile.list({ sort: "-updated_date", limit: 200 }),
+    await db.entities.RelocationProfile.list({ sort: "-updated_date", limit: 1000 }),
   );
 }
 
@@ -64,7 +64,7 @@ export async function listNotifications(email) {
 }
 
 export async function listContactMessages() {
-  return page(await db.entities.ContactMessage.list({ sort: "-created_date", limit: 100 }));
+  return page(await db.entities.ContactMessage.list({ sort: "-created_date", limit: 500 }));
 }
 
 /** Published property records keyed by id, for joining recommendations client-side. */
@@ -88,3 +88,25 @@ export function matchMoveType(recommendations, propertyIndex, moveType) {
     (recommendation) => propertyIndex?.[recommendation.property_id]?.listing_type === moveType,
   );
 }
+
+export const listOpenTasks = () =>
+  db.entities.Task.filter({ status: "Open" }, { sort: "due_date", limit: 1000 });
+
+export const listDoneTasks = () =>
+  db.entities.Task.filter({ status: "Done" }, { sort: "-completed_at", limit: 100 });
+
+export const listTasksFor = (profileId) =>
+  db.entities.Task.filter({ profile_id: profileId }, { sort: "due_date", limit: 500 });
+
+export const listAppointments = () =>
+  db.entities.Appointment.list({ sort: "-starts_at", limit: 1000 });
+
+export const listAppointmentsFor = (profileId) =>
+  db.entities.Appointment.filter({ profile_id: profileId }, { sort: "starts_at", limit: 500 });
+
+export const listPartners = () => db.entities.Partner.list({ sort: "name", limit: 1000 });
+
+export const listActivitiesFor = (profileId) =>
+  db.entities.ClientActivity.filter({ profile_id: profileId }, { sort: "-created_date", limit: 500 });
+
+export const listSavedReplies = () => db.entities.SavedReply.list({ sort: "title", limit: 200 });
