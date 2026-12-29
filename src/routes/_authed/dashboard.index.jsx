@@ -158,6 +158,7 @@ function CustomerOverview() {
           {recent.length === 0 ? (
             <EmptyState
               icon={Sparkles}
+              art="/art/step-research.svg"
               title="Your first recommendations are on the way"
               body="Your specialist is researching your destination market. You will be notified as soon as properties are added to your dashboard."
             />

@@ -96,6 +96,7 @@ function RecommendedProperties() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={Home}
+          art={tab === "all" ? "/art/step-research.svg" : undefined}
           title={tab === "all" ? "No recommendations yet" : "Nothing here yet"}
           body={
             tab === "all"
