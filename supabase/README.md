@@ -22,12 +22,16 @@
 - Records are matched by email only once that email is confirmed, so keep "Confirm email" on in Supabase.
 - Specialists and properties need a signed-in visitor. No public page reads them.
 
-## Notes for the site's code
+## Supabase settings the site relies on
 
-- Send `null`, not `""`, for an empty date, number or `specialist_id`.
-- Insert contact messages without `.select()`: a signed-out visitor cannot read them back.
-- Property photos go in the public `property-photos` bucket (images up to 10 MB).
-- The browser uses only the project URL and the publishable key. Never put the secret or service role key in the site.
+- **Authentication, email:** "Confirm email" on, and codes 6 digits long.
+- **Confirm signup email:** must show the code, `{{ .Token }}`. The sign-up page asks for it.
+- **Reset password email:** must link to `{{ .SiteURL }}/reset-password?token={{ .TokenHash }}`.
+- **URL configuration:** Site URL is the live address, and the redirect list includes that address followed by `/**`.
+- **Custom SMTP (Resend):** needed before clients can register, because Supabase's built-in email is for testing only.
+- **Google sign-in:** needs a Google OAuth client ID and secret.
+
+The site uses only the project URL and the publishable key. Never put the secret or service role key in it.
 
 ## Making someone an admin
 
