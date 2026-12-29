@@ -9,15 +9,15 @@ export default function CtaBand({
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 lg:px-8 lg:pb-28">
       <div className="relative overflow-hidden rounded-[28px] bg-sage-deep px-7 py-14 text-ivory sm:px-14 lg:py-20">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-ivory/15"
-          aria-hidden
+        <img
+          src="/art/houses-line.svg"
+          alt=""
+          width="640"
+          height="182"
+          loading="lazy"
+          className="pointer-events-none absolute -right-10 bottom-0 hidden w-[430px] opacity-30 lg:block"
         />
-        <div
-          className="pointer-events-none absolute -bottom-32 right-16 h-72 w-72 rounded-full border border-ivory/10"
-          aria-hidden
-        />
-        <div className="relative max-w-2xl">
+        <div className="relative max-w-2xl lg:max-w-[560px]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne">
             {eyebrow}
           </p>

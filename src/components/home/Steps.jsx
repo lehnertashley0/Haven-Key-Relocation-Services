@@ -3,14 +3,17 @@ import { ArrowRight } from "lucide-react";
 
 const STEPS = [
   {
+    art: "/art/step-profile.svg",
     title: "Tell us about your move",
     body: "A short profile covering your destination, timeline, budget, bedrooms, pets and parking — the details that decide whether a home actually works for you.",
   },
   {
+    art: "/art/step-research.svg",
     title: "Your specialist researches suitable properties",
     body: "A dedicated relocation specialist works your destination market directly: checking availability, weighing neighborhoods and commute, and testing each option against your requirements.",
   },
   {
+    art: "/art/step-review.svg",
     title: "Review your recommendations",
     body: "Your personalized shortlist arrives in a private dashboard, each property with a specialist's note explaining why it fits and what to watch for.",
   },
@@ -39,6 +42,14 @@ export default function Steps() {
         <div className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3">
           {STEPS.map((step, i) => (
             <div key={step.title} className="border-t border-ink/15 pt-6">
+              <img
+                src={step.art}
+                alt=""
+                width="480"
+                height="300"
+                loading="lazy"
+                className="mb-6 h-auto w-full rounded-2xl border border-border/70"
+              />
               <span className="font-heading text-[13px] tracking-[0.1em] text-champagne">
                 Step {i + 1}
               </span>

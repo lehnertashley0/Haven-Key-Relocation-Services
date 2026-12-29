@@ -7,7 +7,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { heroImage } from "@/lib/sampleProperties";
 
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
@@ -90,8 +89,8 @@ function HowItWorksPage() {
         eyebrow="How it works"
         title="A clear process, and a person who owns it."
         description="Six phases from sign-up to settled. No mystery, no automated drip of listings you did not ask for."
-        image={heroImage}
-        imageAlt="Warm interior of a new home"
+        image="/art/route.svg"
+        imageAlt="Illustration of a winding road with six stops leading to a new home"
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
