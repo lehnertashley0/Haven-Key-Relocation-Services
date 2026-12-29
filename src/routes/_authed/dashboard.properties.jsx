@@ -10,6 +10,7 @@ import EmptyState from "@/components/app/EmptyState";
 import RecommendationCard from "@/components/property/RecommendationCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getMyProfile, getPropertyIndex, listRecommendationsFor, matchMoveType } from "@/lib/api";
+import { placeLabel } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/dashboard/properties")({
   component: RecommendedProperties,
@@ -73,7 +74,7 @@ function RecommendedProperties() {
           {profile && (
             <p className="mt-2 text-[12.5px] text-muted-foreground">
               {profile.move_type === "Rent" ? "Rental" : "Purchase"} search in{" "}
-              {profile.destination_city}, {profile.destination_state} · {recommendations.length}{" "}
+              {placeLabel(profile.destination_city, profile.destination_state) || "your new city"} · {recommendations.length}{" "}
               {recommendations.length === 1 ? "recommendation" : "recommendations"}
             </p>
           )}

@@ -1,13 +1,17 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Trash2, Mail } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Download, Mail, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { db } from "@/api/client";
 import useAsync from "@/hooks/useAsync";
 import LoadingBlock from "@/components/app/LoadingBlock";
 import FieldSelect from "@/components/app/FieldSelect";
+import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import { PageHeader, Quiet, QuietButton, Segmented } from "@/components/admin/parts";
+import { ClientLink } from "@/components/admin/WorkItems";
 import { listContactMessages } from "@/lib/api";
-import { relativeDate } from "@/lib/format";
+import { downloadCsv, INQUIRY_COLUMNS } from "@/lib/csv";
+import { localDay, relativeDate } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/admin/inquiries")({
   component: AdminInquiries,
@@ -15,8 +19,30 @@ export const Route = createFileRoute("/_authed/admin/inquiries")({
 
 function AdminInquiries() {
   const [confirmDelete, setConfirmDelete] = useState(null);
-  const { data, loading, reload } = useAsync(() => listContactMessages(), []);
-  const inquiries = data || [];
+  const [status, setShown] = useState("New");
+  const { version, refresh: reload, open, profiles } = useWorkspace();
+  const navigate = useNavigate();
+  const { data, error } = useAsync(() => listContactMessages(), [version]);
+  const all = data || [];
+  const inquiries = all.filter((inquiry) => status === "all" || inquiry.status === status);
+
+  // The inquiry's own words become the first entry in the new client's activity.
+  const makeClient = (inquiry) =>
+    open("client", {
+      defaults: { customer_name: inquiry.name, customer_email: inquiry.email, phone: inquiry.phone },
+      onSaved: async (profile) => {
+        await Promise.all([
+          db.entities.ClientActivity.create({
+            profile_id: profile.id,
+            kind: "Note",
+            body: `Website inquiry: ${inquiry.message}`,
+            author_name: "Contact form",
+          }),
+          db.entities.ContactMessage.update(inquiry.id, { status: "Replied" }),
+        ]).catch(() => toast.error("The client was added, but the inquiry could not be linked."));
+        navigate({ to: "/admin/customers/$customerId", params: { customerId: profile.id } });
+      },
+    });
 
   const setStatus = async (inquiry, status) => {
     try {
@@ -40,22 +66,35 @@ function AdminInquiries() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="eyebrow">Inbox</p>
-        <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
-          Website inquiries
-        </h1>
-        <p className="mt-2 text-[12.5px] text-muted-foreground">
-          {inquiries.length} submissions from the contact form
-        </p>
-      </div>
+      <PageHeader title="Inquiries" subtitle="Messages from the website's contact form">
+        <Segmented
+          label="Show"
+          value={status}
+          onChange={setShown}
+          options={[
+            { value: "New", label: "New" },
+            { value: "Replied", label: "Replied" },
+            { value: "Archived", label: "Archived" },
+            { value: "all", label: "All" },
+          ]}
+        />
+        <QuietButton
+          icon={Download}
+          disabled={!inquiries.length}
+          onClick={() => downloadCsv(`inquiries-${localDay()}.csv`, inquiries, INQUIRY_COLUMNS)}
+        >
+          Export
+        </QuietButton>
+      </PageHeader>
 
-      {loading ? (
+      {error ? (
+        <p className="text-[13px] text-destructive">Inquiries could not load. Refresh the page.</p>
+      ) : !data ? (
         <LoadingBlock rows={3} />
       ) : inquiries.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-sand/30 px-6 py-12 text-center text-[12.5px] text-muted-foreground">
-          No inquiries yet. Contact form submissions appear here.
-        </p>
+        <Quiet>
+          {all.length ? "No inquiries in this list." : "No inquiries yet. Contact form messages appear here."}
+        </Quiet>
       ) : (
         <div className="space-y-3">
           {inquiries.map((inquiry) => (
@@ -82,7 +121,8 @@ function AdminInquiries() {
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <ClientAction inquiry={inquiry} profiles={profiles} onAdd={makeClient} />
                   <div className="w-32">
                     <FieldSelect
                       value={inquiry.status || "New"}
@@ -113,5 +153,21 @@ function AdminInquiries() {
         </div>
       )}
     </div>
+  );
+}
+
+function ClientAction({ inquiry, profiles, onAdd }) {
+  const profile = profiles.find((p) => p.customer_email === inquiry.email.trim().toLowerCase());
+  if (profile) {
+    return (
+      <ClientLink profile={profile} className="px-2 text-[12.5px] font-medium text-ink underline underline-offset-2">
+        Open client
+      </ClientLink>
+    );
+  }
+  return (
+    <QuietButton icon={UserPlus} onClick={() => onAdd(inquiry)}>
+      Make client
+    </QuietButton>
   );
 }

@@ -9,6 +9,8 @@ const createdBy = (user, record) => !!user && record.created_by_id === user.id;
 const adminOnly = (user) => isAdmin(user);
 const clientOrAdmin = (user, record) => ownsEmail(user, record) || isAdmin(user);
 
+const TEAM_ONLY = { create: adminOnly, read: adminOnly, update: adminOnly, delete: adminOnly };
+
 export const ACCESS = {
   ContactMessage: {
     create: () => true,
@@ -32,4 +34,9 @@ export const ACCESS = {
     delete: adminOnly,
   },
   Specialist: { create: adminOnly, read: () => true, update: adminOnly, delete: adminOnly },
+  Task: TEAM_ONLY,
+  Appointment: TEAM_ONLY,
+  Partner: TEAM_ONLY,
+  ClientActivity: TEAM_ONLY,
+  SavedReply: TEAM_ONLY,
 };

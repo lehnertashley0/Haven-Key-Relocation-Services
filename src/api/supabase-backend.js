@@ -47,11 +47,39 @@ const TABLES = {
     table: "specialists",
     fields: ["name", "title", "email", "phone", "photo_url", "bio", "regions", "active"],
   },
+  Task: {
+    table: "tasks",
+    fields: [
+      "title", "details", "due_date", "priority", "status", "completed_at", "profile_id", "specialist_id",
+    ],
+  },
+  Appointment: {
+    table: "appointments",
+    fields: [
+      "title", "kind", "starts_at", "duration_minutes", "location", "notes", "status", "profile_id",
+      "specialist_id",
+    ],
+  },
+  Partner: {
+    table: "partners",
+    fields: [
+      "name", "category", "contact_name", "email", "phone", "website", "service_area", "notes", "preferred",
+    ],
+  },
+  ClientActivity: {
+    table: "client_activities",
+    fields: ["profile_id", "kind", "body", "author_name"],
+  },
+  SavedReply: {
+    table: "saved_replies",
+    fields: ["title", "body"],
+  },
 };
 
 // These columns take a date, an id or one of a fixed list, so "nothing" is null and not "".
 const EMPTY_IS_NULL = new Set([
   "relocation_date", "availability_verified_date", "sent_date", "specialist_id", "property_type", "move_type",
+  "due_date", "completed_at", "profile_id",
 ]);
 
 function toRow(fields, values) {

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { budgetLabel, relativeDate } from "@/lib/format";
+import { budgetLabel, placeLabel, relativeDate } from "@/lib/format";
 
 export default function CustomerTable({ profiles, recommendationCounts }) {
   return (
@@ -27,9 +27,9 @@ export default function CustomerTable({ profiles, recommendationCounts }) {
                 <p className="truncate text-[11px] text-muted-foreground">{profile.customer_email}</p>
               </div>
               <p className="text-[12px] text-ink/80">
-                {profile.destination_city}, {profile.destination_state}
+                {placeLabel(profile.destination_city, profile.destination_state) || "—"}
               </p>
-              <p className="text-[12px] text-muted-foreground">{profile.move_type}</p>
+              <p className="text-[12px] text-muted-foreground">{profile.move_type || "—"}</p>
               <p className="text-[12px] text-muted-foreground">{budgetLabel(profile)}</p>
               <p className="text-[11.5px]">
                 <span className="rounded-full bg-sage/12 px-2 py-0.5 text-[10px] font-medium text-sage-deep">

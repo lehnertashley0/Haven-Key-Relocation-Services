@@ -60,3 +60,36 @@ export function budgetLabel(profile) {
     ? `Up to $${Number(profile.max_budget).toLocaleString("en-US")}`
     : `Up to $${Number(profile.max_budget).toLocaleString("en-US")}/mo`;
 }
+
+/** The calendar day in the viewer's own time zone, as YYYY-MM-DD. */
+export function localDay(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+export function addDays(day, count) {
+  const date = new Date(`${day}T12:00:00`);
+  date.setDate(date.getDate() + count);
+  return localDay(date);
+}
+
+export function timeOfDay(value) {
+  return new Date(value).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+/** "Today", "Tomorrow", "Yesterday" or a short date, for a YYYY-MM-DD day. */
+export function dayLabel(day) {
+  const today = localDay();
+  if (day === today) return "Today";
+  if (day === addDays(today, 1)) return "Tomorrow";
+  if (day === addDays(today, -1)) return "Yesterday";
+  const date = new Date(`${day}T00:00:00`);
+  const options = { weekday: "short", month: "short", day: "numeric" };
+  // The year only matters when the day is months away.
+  if (Math.abs(date - Date.now()) > 180 * 86400000) options.year = "numeric";
+  return date.toLocaleDateString("en-US", options);
+}
+
+export function placeLabel(city, state) {
+  return [city, state].filter(Boolean).join(", ");
+}
