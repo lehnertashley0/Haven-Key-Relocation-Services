@@ -83,7 +83,7 @@ export default function ContactForm() {
         )}
         {status === "error" && (
           <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-[12.5px] leading-relaxed text-destructive">
-            That did not send. Please try again, or email hello@havenandkey.com.
+            That did not send. Please try again, or email support@havenrelocation.com.
           </p>
         )}
       </form>
@@ -95,7 +95,7 @@ export default function ContactForm() {
             <li className="flex items-start gap-3">
               <Mail className="mt-0.5 h-4 w-4 text-sage-deep" strokeWidth={1.7} />
               <div>
-                <p className="text-[13px] font-medium text-ink">hello@havenandkey.com</p>
+                <p className="text-[13px] font-medium text-ink">support@havenrelocation.com</p>
                 <p className="mt-0.5 text-[12px] text-muted-foreground">Replies within one business day</p>
               </div>
             </li>
