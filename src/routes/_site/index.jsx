@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/home/Hero";
-import TrustBand from "@/components/home/TrustBand";
 import Pillars from "@/components/home/Pillars";
+import HomeTypes from "@/components/home/HomeTypes";
+import SampleHomes from "@/components/home/SampleHomes";
 import Steps from "@/components/home/Steps";
 import SpecialistValue from "@/components/home/SpecialistValue";
 import Audiences from "@/components/home/Audiences";
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/_site/")({
       {
         name: "description",
         content:
-          "A nationwide relocation and housing concierge. A dedicated relocation specialist researches the market around your requirements, prepares personalized recommendations, and guides your move.",
+          "A nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move.",
       },
     ],
   }),
@@ -26,16 +27,16 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBand />
       <Pillars />
+      <HomeTypes />
       <Steps />
-      <SpecialistValue />
+      <SampleHomes />
       <Audiences />
+      <SpecialistValue />
       <PromiseSection />
       <CtaBand
-        eyebrow="Begin your move"
         title="Tell us about your relocation."
-        body="Your profile takes about five minutes. From there, a specialist starts researching and your private dashboard fills in."
+        body="Your profile takes about five minutes. Choose your package, and your specialist shares the homes that fit in your private dashboard."
       />
     </>
   );

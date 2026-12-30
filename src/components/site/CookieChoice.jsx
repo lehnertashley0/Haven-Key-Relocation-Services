@@ -26,7 +26,7 @@ export function CookieButtons() {
           type="button"
           variant="outline"
           onClick={() => saveCookieChoice(choice)}
-          className="h-10 flex-1 rounded-full border-ink/30 bg-card px-6 text-[13px] font-medium text-ink hover:bg-sand hover:text-ink sm:flex-none"
+          className="h-11 flex-1 rounded-[2px] border-ink/30 bg-card px-6 text-[15px] font-medium text-ink hover:bg-sand hover:text-ink sm:flex-none"
         >
           {label}
         </Button>
@@ -46,8 +46,8 @@ export default function CookieChoice() {
       aria-label="Cookie choice"
       className="sticky bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_32px_-20px_rgba(38,36,31,0.35)]"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:px-8">
-        <p className="text-[13px] leading-relaxed text-ink/80">
+      <div className="wrap flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <p className="text-[15px] leading-relaxed text-ink/80">
           May we count your visit to see which pages help people? Essential storage stays on either
           way.{" "}
           <Link to="/cookies" className="font-medium text-ink underline underline-offset-4">

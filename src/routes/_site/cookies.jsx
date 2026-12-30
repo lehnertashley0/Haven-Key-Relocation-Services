@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_site/cookies")({
 const ESSENTIAL = [
   ["Sign-in", "Keeps you signed in to your account", "Until you log out or clear it"],
   ["Cookie choice", "Remembers your answer, so we do not keep asking", "12 months"],
-  ["Where you are moving", "Carries the city and home type you enter on the home page into your relocation profile", "Until you save your profile or close the tab"],
+  ["Where you are moving", "Carries the city and the apartment-or-house choice you enter on the home page into your relocation profile", "Until you save your profile or close the tab"],
   ["Scroll position", "Returns you to the same place when you go back a page", "Until you close the tab"],
 ];
 
@@ -29,7 +29,7 @@ function CookiesPage() {
   return (
     <LegalPage title="Cookie Policy" description={SUMMARY}>
       <Section title="Your choice">
-        <div className="flex flex-col gap-5 rounded-2xl border border-border/70 bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-5 rounded-[2px] border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
           <p aria-live="polite" className="text-ink">
             {ANSWERS[choice] ?? "Checking your choice…"}
           </p>

@@ -70,7 +70,7 @@ function CustomerMessages() {
         <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
           Your conversation
         </h1>
-        <p className="mt-2 text-[12.5px] text-muted-foreground">
+        <p className="mt-2 text-[14px] text-muted-foreground">
           Private to you and your relocation specialist.
         </p>
       </div>
@@ -87,10 +87,10 @@ function CustomerMessages() {
           <SpecialistCard specialist={data?.specialist} compact />
           <div className="rounded-2xl border border-border/70 bg-card p-6">
             <p className="font-heading text-[15px] text-ink">Good things to ask</p>
-            <ul className="mt-3 space-y-2.5 text-[12px] leading-relaxed text-muted-foreground">
+            <ul className="mt-3 space-y-2.5 text-[14px] leading-relaxed text-muted-foreground">
               <li>Which neighborhoods fit my budget and commute?</li>
               <li>Can you research more options in a specific ZIP?</li>
-              <li>What is the lease or offer timeline in this market?</li>
+              <li>What is the lease timeline in this market?</li>
               <li>Are there pet-friendly buildings I should know about?</li>
             </ul>
           </div>

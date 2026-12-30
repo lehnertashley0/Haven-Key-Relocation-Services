@@ -29,8 +29,8 @@ export function ContactEmail() {
 export function Section({ title, children }) {
   return (
     <section className="border-t border-border/70 pt-8">
-      <h2 className="font-heading text-[23px] text-ink">{title}</h2>
-      <div className="mt-4 space-y-4 text-[14.5px] leading-[1.85] text-muted-foreground [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+      <h2 className="font-heading text-[26px] font-light text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-[16px] leading-[1.7] text-muted-foreground [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
         {children}
       </div>
     </section>
@@ -39,8 +39,8 @@ export function Section({ title, children }) {
 
 export function LegalTable({ caption, columns, rows }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border/70 bg-card" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-[540px] text-left text-[13px] leading-relaxed">
+    <div className="overflow-x-auto rounded-[2px] border border-border bg-card" tabIndex={0} role="region" aria-label={caption}>
+      <table className="w-full min-w-[540px] text-left text-[15px] leading-relaxed">
         <thead className="bg-sand/60 text-ink">
           <tr>
             {columns.map((column) => (
@@ -73,17 +73,19 @@ export default function LegalPage({ title, description, children }) {
   return (
     <>
       <PageHero eyebrow="Legal" title={title} description={description} />
-      <div className="mx-auto max-w-3xl space-y-10 px-5 py-14 lg:px-8 lg:py-20">
+      <div className="wrap py-14 lg:py-20">
+        <div className="max-w-3xl space-y-10">
         {isLegalDraft && (
-          <p className="rounded-xl border border-champagne bg-champagne-soft px-5 py-4 text-[13.5px] leading-relaxed text-ink">
+          <p className="rounded-[2px] border border-champagne bg-champagne-soft px-5 py-4 text-[16px] leading-relaxed text-ink">
             <strong className="font-medium">Draft, not in effect.</strong> Highlighted details still
             need to be confirmed, and a lawyer should review this page before it is published.
           </p>
         )}
-        <p className="text-[13px] text-muted-foreground">
+        <p className="text-[15px] text-muted-foreground">
           In effect from: <Fact value={LEGAL.effectiveDate} needed="the date these pages go live" />
         </p>
         {children}
+        </div>
       </div>
     </>
   );

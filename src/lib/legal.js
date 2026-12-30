@@ -1,13 +1,14 @@
 /**
  * Business facts the legal pages rely on. Anything null is unconfirmed: the pages then
  * show it highlighted, carry a "Draft" notice and ask search engines not to list them.
- * Fill in all four before these pages go live.
+ * Fill in every one before these pages go live.
  */
 export const LEGAL = {
-  // Registered name with its ending, for example "Example Homes LLC".
-  businessName: null,
-  // The state whose law applies, for example "Oregon".
-  state: null,
+  // Full legal name of the person who runs the business. There is no registered company yet;
+  // once there is, change the wording in terms.jsx and privacy.jsx too.
+  ownerName: null,
+  // Where the owner lives and works, and whose law applies.
+  state: "California",
   // Set to true once the owner has agreed the terms in src/routes/_site/refunds.jsx.
   refundTermsConfirmed: false,
   // The day the pages go live, for example "January 5, 2027".

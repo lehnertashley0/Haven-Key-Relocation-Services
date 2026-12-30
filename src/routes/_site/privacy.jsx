@@ -23,8 +23,9 @@ function PrivacyPage() {
     <LegalPage title="Privacy Policy" description={SUMMARY}>
       <Section title="Who we are">
         <p>
-          Haven &amp; Key Relocation (&ldquo;Haven &amp; Key&rdquo;, &ldquo;we&rdquo;) is operated by{" "}
-          <Fact value={LEGAL.businessName} needed="registered business name" />. This policy covers
+          Haven &amp; Key Relocation Services (&ldquo;Haven &amp; Key&rdquo;, &ldquo;we&rdquo;) is the business
+          name of <Fact value={LEGAL.ownerName} needed="owner's full legal name" />, an individual
+          working independently in {LEGAL.state}. This policy covers
           havenrelocation.com, your client dashboard, and messages you send us. For anything about
           your information, write to <ContactEmail />.
         </p>

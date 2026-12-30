@@ -10,7 +10,9 @@ export default {
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'calc(var(--radius) - 4px)',
+  			'2xl': 'var(--radius-card, 1rem)',
+  			btn: 'var(--radius-btn, 9999px)'
   		},
   		colors: {
   			sage: {
@@ -25,6 +27,10 @@ export default {
   			ivory: 'hsl(var(--ivory))',
   			sand: 'hsl(var(--sand))',
   			ink: 'hsl(var(--ink))',
+  			night: {
+  				DEFAULT: 'hsl(var(--night))',
+  				soft: 'hsl(var(--night-soft))'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

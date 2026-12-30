@@ -17,8 +17,9 @@ function TermsPage() {
     <LegalPage title="Terms & Conditions" description={SUMMARY}>
       <Section title="Agreeing to these terms">
         <p>
-          Haven &amp; Key Relocation (&ldquo;Haven &amp; Key&rdquo;, &ldquo;we&rdquo;) is operated by{" "}
-          <Fact value={LEGAL.businessName} needed="registered business name" />. By creating an
+          Haven &amp; Key Relocation Services (&ldquo;Haven &amp; Key&rdquo;, &ldquo;we&rdquo;) is the business
+          name of <Fact value={LEGAL.ownerName} needed="owner's full legal name" />, an individual
+          working independently in {LEGAL.state}. It is not a company. By creating an
           account or using our service you agree to these terms. If you do not agree, please do not
           use them. You must be at least 18. If you also sign a written scope of work with us and it
           differs from these terms, the signed scope applies to that work.
@@ -148,7 +149,7 @@ function TermsPage() {
       <Section title="Law and disputes">
         <p>
           Please write to us first, because most problems can be settled quickly. The laws of{" "}
-          <Fact value={LEGAL.state} needed="state" /> apply to these terms, along with any consumer
+          {LEGAL.state} apply to these terms, along with any consumer
           protections of the state where you live that cannot be waived.
         </p>
       </Section>

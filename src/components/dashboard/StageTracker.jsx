@@ -1,5 +1,8 @@
 import { STAGES } from "@/lib/format";
 
+// What the client reads, where the team's own word for the stage would confuse.
+const CLIENT_LABEL = { "Offer or application": "Application", Closed: "Moved in" };
+
 export default function StageTracker({ stage }) {
   const current = Math.max(0, STAGES.indexOf(stage || "New profile"));
 
@@ -31,7 +34,7 @@ export default function StageTracker({ stage }) {
                 active ? "font-medium text-ink" : done ? "text-ink/70" : "text-muted-foreground"
               }`}
             >
-              {label}
+              {CLIENT_LABEL[label] ?? label}
               {active && <span className="ml-2 text-[10px] uppercase tracking-[0.14em] text-sage-deep">now</span>}
             </span>
           </li>
