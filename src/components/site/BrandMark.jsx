@@ -13,7 +13,7 @@ export function LogoSymbol({ tone = "dark", className = "h-10 w-10" }) {
 
 export default function BrandMark({ tone = "dark", compact = false }) {
   const ink = tone === "light" ? "text-ivory" : "text-ink";
-  const sub = tone === "light" ? "text-ivory/60" : "text-muted-foreground";
+  const sub = tone === "light" ? "text-ivory/80" : "text-muted-foreground";
 
   return (
     <Link to="/" className="group flex items-center gap-3">
