@@ -24,7 +24,7 @@ export default function BrandMark({ tone = "dark", compact = false }) {
         </span>
         {!compact && (
           <span className={`mt-1 block text-[9px] font-medium uppercase tracking-[0.26em] ${sub}`}>
-            Relocation Concierge
+            Relocation Services
           </span>
         )}
       </span>
