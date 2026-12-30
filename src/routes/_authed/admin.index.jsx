@@ -1,168 +1,236 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, Sparkles, MessageSquare, Inbox, ArrowRight, AlertCircle } from "lucide-react";
+import { ArrowRight, CalendarClock, Inbox, MessageSquare, UserPlus, UserX } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
 import useAsync from "@/hooks/useAsync";
-import LoadingBlock from "@/components/app/LoadingBlock";
-import StatCard from "@/components/app/StatCard";
 import CustomerTable from "@/components/admin/CustomerTable";
+import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import { Card, Loaded, PageHeader, Quiet } from "@/components/admin/parts";
+import { AppointmentRow, byDueDate, ClientLink, TaskRow } from "@/components/admin/WorkItems";
 import {
   listAllRecommendations,
+  listAppointments,
   listContactMessages,
+  listOpenTasks,
   listProfiles,
   listRecentMessages,
 } from "@/lib/api";
-import { relativeDate } from "@/lib/format";
+import { addDays, dayLabel, firstName, localDay, relativeDate, STAGES } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/admin/")({
-  component: AdminOverview,
+  component: AdminToday,
 });
 
-function AdminOverview() {
-  const { data, loading } = useAsync(async () => {
-    const [profiles, recommendations, messages, inquiries] = await Promise.all([
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  return hour < 18 ? "Good afternoon" : "Good evening";
+}
+
+const plural = (count, word, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
+
+function AdminToday() {
+  const { user } = useAuth();
+  const { version, refresh } = useWorkspace();
+  const state = useAsync(async () => {
+    const [profiles, recommendations, messages, inquiries, tasks, appointments] = await Promise.all([
       listProfiles(),
       listAllRecommendations(),
-      listRecentMessages(200),
+      listRecentMessages(300),
       listContactMessages(),
+      listOpenTasks(),
+      listAppointments(),
     ]);
-    return { profiles, recommendations, messages, inquiries };
-  }, []);
+    return { profiles, recommendations, messages, inquiries, tasks, appointments };
+  }, [version]);
 
-  if (loading) return <LoadingBlock rows={4} />;
-
-  const { profiles, recommendations, messages, inquiries } = data || {};
-  const counts = (recommendations || []).reduce((acc, rec) => {
-    acc[rec.customer_email] = (acc[rec.customer_email] || 0) + 1;
-    return acc;
-  }, {});
-  const active = (profiles || []).filter((p) => p.stage !== "Closed").length;
-  const unassigned = (profiles || []).filter((p) => !p.specialist_id && !p.specialist_name);
-  const newInquiries = (inquiries || []).filter((i) => i.status === "New");
-  const unreadFromClients = (messages || []).filter((m) => m.sender_role === "Customer" && !m.read);
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
   return (
-    <div className="space-y-8">
-      <div>
-        <p className="eyebrow">Administration</p>
-        <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
-          Relocation operations
-        </h1>
-        <p className="mt-2 text-[12.5px] text-muted-foreground">
-          Clients, property research and conversations in one place.
-        </p>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title={`${greeting()}${user?.full_name ? `, ${firstName(user.full_name)}` : ""}`}
+        subtitle={today}
+      />
+      <Loaded {...state} reload={refresh} rows={4}>
+        {(data) => <Today {...data} />}
+      </Loaded>
+    </div>
+  );
+}
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Clients" value={(profiles || []).length} hint={`${active} active searches`} icon={Users} />
-        <StatCard
-          label="Properties delivered"
-          value={(recommendations || []).length}
-          hint="Total recommendations sent"
-          icon={Sparkles}
-        />
-        <StatCard
-          label="Client messages"
-          value={unreadFromClients.length}
-          hint="Awaiting a reply"
-          icon={MessageSquare}
-        />
-        <StatCard
-          label="New inquiries"
-          value={newInquiries.length}
-          hint="From the contact form"
-          icon={Inbox}
-        />
-      </div>
+function Today({ profiles, recommendations, messages, inquiries, tasks, appointments }) {
+  const { open } = useWorkspace();
+  const today = localDay();
+  const weekOut = addDays(today, 7);
+  const active = profiles.filter((p) => p.stage !== "Closed");
+  const counts = {};
+  for (const rec of recommendations) counts[rec.customer_email] = (counts[rec.customer_email] || 0) + 1;
 
-      {unassigned.length > 0 && (
-        <div className="flex items-start gap-3 rounded-2xl border border-champagne/50 bg-champagne-soft/40 px-5 py-4">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" strokeWidth={1.8} />
-          <p className="text-[12.5px] leading-relaxed text-ink/80">
-            {unassigned.length} client{unassigned.length > 1 ? "s" : ""} without a specialist.{" "}
-            <Link to="/admin/customers" className="font-medium underline underline-offset-2">
-              Assign one now
+  const dueTasks = tasks.filter((t) => t.due_date && t.due_date <= today).sort(byDueDate);
+  const upcoming = appointments
+    .filter((a) => {
+      const day = localDay(new Date(a.starts_at));
+      return a.status === "Scheduled" && day >= today && day <= weekOut;
+    })
+    .sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+
+  const unread = messages.filter((m) => m.sender_role === "Customer" && !m.read);
+  const newInquiries = inquiries.filter((i) => i.status === "New");
+  const unassigned = active.filter((p) => !p.specialist_id && !p.specialist_name);
+  const moving = active
+    .filter((p) => p.relocation_date >= today && p.relocation_date <= addDays(today, 14))
+    .sort((a, b) => a.relocation_date.localeCompare(b.relocation_date));
+
+  const attention = [
+    unread.length > 0 && {
+      to: "/admin/messages", icon: MessageSquare,
+      title: plural(unread.length, "unread client message"),
+      detail: `Latest from ${unread[0].customer_name || unread[0].customer_email}, ${relativeDate(unread[0].created_date)}`,
+    },
+    newInquiries.length > 0 && {
+      to: "/admin/inquiries", icon: Inbox,
+      title: plural(newInquiries.length, "new inquiry", "new inquiries"),
+      detail: `Latest from ${newInquiries[0].name}, ${relativeDate(newInquiries[0].created_date)}`,
+    },
+    unassigned.length > 0 && {
+      to: "/admin/customers", icon: UserX,
+      title: `${plural(unassigned.length, "client")} without a specialist`,
+      detail: unassigned.slice(0, 3).map((p) => p.customer_name).join(", "),
+    },
+  ].filter(Boolean);
+
+  return (
+    <>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card
+          title="To do today"
+          action={
+            <Link to="/admin/tasks" className="text-[12.5px] text-muted-foreground hover:text-ink">
+              All tasks
             </Link>
-          </p>
-        </div>
+          }
+        >
+          {dueTasks.length === 0 ? (
+            <Quiet>
+              Nothing due today.{" "}
+              <button type="button" onClick={() => open("task")} className="font-medium text-ink underline underline-offset-2">
+                Add a task
+              </button>
+            </Quiet>
+          ) : (
+            <ul>{dueTasks.slice(0, 7).map((task) => <TaskRow key={task.id} task={task} />)}</ul>
+          )}
+        </Card>
+
+        <Card
+          title="Next 7 days"
+          action={
+            <Link to="/admin/calendar" className="text-[12.5px] text-muted-foreground hover:text-ink">
+              Calendar
+            </Link>
+          }
+        >
+          {upcoming.length === 0 && moving.length === 0 ? (
+            <Quiet>
+              No appointments this week.{" "}
+              <button
+                type="button"
+                onClick={() => open("appointment")}
+                className="font-medium text-ink underline underline-offset-2"
+              >
+                Schedule one
+              </button>
+            </Quiet>
+          ) : (
+            <>
+              <ul>
+                {upcoming.slice(0, 6).map((a) => (
+                  <AppointmentRow key={a.id} appointment={a} showDay />
+                ))}
+              </ul>
+              {moving.map((p) => (
+                <ClientLink
+                  key={p.id}
+                  profile={p}
+                  className="mt-3 flex items-center gap-3 rounded-xl bg-champagne-soft/60 px-4 py-3 text-[13px] text-ink"
+                >
+                  <CalendarClock className="h-4 w-4 shrink-0 text-sage-deep" />
+                  {p.customer_name} moves {dayLabel(p.relocation_date)}
+                </ClientLink>
+              ))}
+            </>
+          )}
+        </Card>
+      </div>
+
+      {attention.length > 0 && (
+        <Card title="Waiting on you">
+          <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {attention.map(({ to, icon: Icon, title, detail }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="flex h-full items-center gap-3 rounded-xl border border-border/70 px-4 py-3.5 transition-colors hover:border-ink/25 hover:bg-sand/30"
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-sage-deep" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13.5px] font-medium text-ink">{title}</span>
+                    <span className="block truncate text-[12px] text-muted-foreground">{detail}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
       )}
+
+      <Card
+        title={`${plural(active.length, "active client")}`}
+        action={
+          <Link
+            to="/admin/customers"
+            search={{ view: "board" }}
+            className="text-[12.5px] text-muted-foreground hover:text-ink"
+          >
+            Open board
+          </Link>
+        }
+      >
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
+          {STAGES.map((stage) => (
+            <div key={stage}>
+              <dd className="font-heading text-[26px] font-light leading-none text-ink">
+                {profiles.filter((p) => (p.stage || STAGES[0]) === stage).length}
+              </dd>
+              <dt className="mt-1.5 text-[12px] text-muted-foreground">{stage}</dt>
+            </div>
+          ))}
+        </dl>
+      </Card>
 
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-heading text-[20px] text-ink">Recent clients</h2>
-          <Link
-            to="/admin/customers"
-            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground hover:text-ink"
-          >
-            All clients <ArrowRight className="h-3.5 w-3.5" />
+          <h2 className="font-heading text-[18px] text-ink">Recently updated clients</h2>
+          <Link to="/admin/customers" className="text-[12.5px] text-muted-foreground hover:text-ink">
+            All clients
           </Link>
         </div>
-        {(profiles || []).length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border bg-sand/30 px-6 py-10 text-center text-[12.5px] text-muted-foreground">
-            No relocation profiles yet. They appear here as soon as a client completes the questionnaire.
-          </p>
+        {profiles.length === 0 ? (
+          <Quiet>
+            Clients appear here when they fill in the relocation questionnaire.{" "}
+            <button
+              type="button"
+              onClick={() => open("client")}
+              className="inline-flex items-center gap-1 font-medium text-ink underline underline-offset-2"
+            >
+              <UserPlus className="h-3.5 w-3.5" /> Add one yourself
+            </button>
+          </Quiet>
         ) : (
-          <CustomerTable profiles={(profiles || []).slice(0, 6)} recommendationCounts={counts} />
+          <CustomerTable profiles={profiles.slice(0, 5)} recommendationCounts={counts} />
         )}
       </section>
-
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-border/70 bg-card p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-heading text-[17px] text-ink">Latest inquiries</h2>
-            <Link to="/admin/inquiries" className="text-[11.5px] text-muted-foreground hover:text-ink">
-              Open inbox
-            </Link>
-          </div>
-          {(inquiries || []).length === 0 ? (
-            <p className="mt-4 text-[12px] text-muted-foreground">No contact form submissions yet.</p>
-          ) : (
-            <ul className="mt-4 space-y-3">
-              {(inquiries || []).slice(0, 4).map((inquiry) => (
-                <li key={inquiry.id} className="border-b border-border/60 pb-3 last:border-b-0 last:pb-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-[12px] font-medium text-ink">{inquiry.name}</p>
-                    <span className="text-[10px] text-muted-foreground">
-                      {relativeDate(inquiry.created_date)}
-                    </span>
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-muted-foreground">
-                    {inquiry.message}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-border/70 bg-card p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-heading text-[17px] text-ink">Awaiting your reply</h2>
-            <Link to="/admin/messages" className="text-[11.5px] text-muted-foreground hover:text-ink">
-              Conversations
-            </Link>
-          </div>
-          {unreadFromClients.length === 0 ? (
-            <p className="mt-4 text-[12px] text-muted-foreground">Every client message has been answered.</p>
-          ) : (
-            <ul className="mt-4 space-y-3">
-              {unreadFromClients.slice(0, 4).map((message) => (
-                <li key={message.id} className="border-b border-border/60 pb-3 last:border-b-0 last:pb-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-[12px] font-medium text-ink">
-                      {message.customer_name || message.customer_email}
-                    </p>
-                    <span className="text-[10px] text-muted-foreground">
-                      {relativeDate(message.created_date)}
-                    </span>
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-muted-foreground">
-                    {message.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

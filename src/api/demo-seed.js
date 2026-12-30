@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/format";
 import { sampleProperties } from "@/lib/sampleProperties";
 
 // Fictional sample records, the same ones the Base44 version carried.
@@ -271,6 +272,42 @@ const numbered = (prefix, records) =>
     ...stamp(`2026-12-20T10:0${index}:00.000Z`),
   }));
 
+// Work items are dated around today, so the demo's calendar and task list always look current.
+function daysFromNow(days, hour, minute = 0) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  date.setHours(hour, minute, 0, 0);
+  return date;
+}
+const dayFromNow = (days) => localDay(daysFromNow(days, 12));
+
+const work = () => ({
+  Task: numbered("task", [
+    { title: "Confirm lease start with landlord", due_date: dayFromNow(-1), priority: "High", status: "Open", profile_id: "profile-whitfield", specialist_id: "specialist-maggie" },
+    { title: "Call Captain Reyes to introduce the team", due_date: dayFromNow(0), priority: "High", status: "Open", profile_id: "profile-reyes", specialist_id: "specialist-priya" },
+    { title: "Get two moving quotes", due_date: dayFromNow(3), priority: "Normal", status: "Open", profile_id: "profile-whitfield" },
+    { title: "Request HOA documents", details: "Ashbury Court townhome", due_date: dayFromNow(6), priority: "Normal", status: "Open", profile_id: "profile-alvarez", specialist_id: "specialist-daniel" },
+    { title: "Refresh Raleigh rental research", priority: "Low", status: "Open" },
+    { title: "Send welcome message", due_date: dayFromNow(-4), priority: "Normal", status: "Done", completed_at: daysFromNow(-4, 10).toISOString(), profile_id: "profile-alvarez" },
+  ]),
+  Appointment: numbered("appointment", [
+    { title: "Intro call", kind: "Call", starts_at: daysFromNow(0, 15).toISOString(), duration_minutes: 30, status: "Scheduled", profile_id: "profile-reyes", specialist_id: "specialist-priya" },
+    { title: "Video tour of Bellwood Drive", kind: "Video tour", starts_at: daysFromNow(2, 11, 30).toISOString(), duration_minutes: 45, status: "Scheduled", profile_id: "profile-whitfield", specialist_id: "specialist-maggie" },
+    { title: "Ashbury Court showing", kind: "Home tour", starts_at: daysFromNow(5, 10).toISOString(), duration_minutes: 60, location: "880 Ashbury Court, Denver", status: "Scheduled", profile_id: "profile-alvarez", specialist_id: "specialist-daniel" },
+  ]),
+  Partner: numbered("partner", [
+    { name: "Blue Ridge Movers (sample)", category: "Moving company", contact_name: "Tess Moran", phone: "(919) 555-0171", email: "quotes@example.com", service_area: "NC, SC, VA", preferred: true, notes: "Quotes within a day. Good with long-distance moves." },
+    { name: "Front Range Lending (sample)", category: "Mortgage lender", contact_name: "Omar Reed", phone: "(720) 555-0102", service_area: "Colorado", preferred: false },
+    { name: "Clearview Inspections (sample)", category: "Home inspector", phone: "(720) 555-0159", website: "https://example.com", service_area: "Denver metro", preferred: true },
+  ]),
+  ClientActivity: numbered("activity", [
+    { profile_id: "profile-whitfield", kind: "Call", body: "Confirmed February 15 is firm. A fenced yard matters more than square footage.", author_name: "Haven & Key Admin" },
+  ]),
+  SavedReply: numbered("reply", [
+    { title: "Welcome", body: "Hi {name}, welcome to Haven & Key. I have your relocation profile and I am starting your search now." },
+  ]),
+});
+
 export function createSeed() {
   return {
     ContactMessage: [],
@@ -284,5 +321,6 @@ export function createSeed() {
     })),
     Recommendation: numbered("recommendation", RECOMMENDATIONS),
     Message: numbered("message", MESSAGES),
+    ...work(),
   };
 }

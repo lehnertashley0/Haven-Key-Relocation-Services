@@ -23,7 +23,7 @@ import {
   listSpecialists,
   matchMoveType,
 } from "@/lib/api";
-import { firstName, relativeDate, budgetLabel } from "@/lib/format";
+import { firstName, relativeDate, budgetLabel, placeLabel } from "@/lib/format";
 
 export const Route = createFileRoute("/_authed/dashboard/")({
   component: CustomerOverview,
@@ -70,7 +70,8 @@ function CustomerOverview() {
   const recommendations = matchMoveType(allRecommendations || [], propertyIndex, profile?.move_type);
   const name = profile?.customer_name || user?.full_name || "";
 
-  if (!profile) {
+  // The team can start a client's record before the client has filled in the questionnaire.
+  if (!profile || (!profile.profile_complete && !allRecommendations?.length)) {
     return (
       <div className="mx-auto max-w-2xl py-6 text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage/12 text-sage-deep">
@@ -110,8 +111,13 @@ function CustomerOverview() {
             Welcome back, {firstName(name)}.
           </h1>
           <p className="mt-2 text-[13px] text-muted-foreground">
-            {profile.destination_city}, {profile.destination_state} · {profile.move_type === "Rent" ? "Rental search" : "Home purchase"} ·{" "}
-            {budgetLabel(profile)}
+            {[
+              placeLabel(profile.destination_city, profile.destination_state),
+              profile.move_type === "Buy" ? "Home purchase" : "Rental search",
+              budgetLabel(profile),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
         </div>
         <Link
@@ -158,6 +164,7 @@ function CustomerOverview() {
           {recent.length === 0 ? (
             <EmptyState
               icon={Sparkles}
+              art="/art/step-research.svg"
               title="Your first recommendations are on the way"
               body="Your specialist is researching your destination market. You will be notified as soon as properties are added to your dashboard."
             />
