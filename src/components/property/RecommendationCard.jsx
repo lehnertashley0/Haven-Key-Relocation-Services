@@ -69,7 +69,7 @@ export default function RecommendationCard({ property, recommendation, onStatus,
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Ruler className="h-3.5 w-3.5" strokeWidth={1.6} />
-            {Number(property.sqft || 0).toLocaleString("en-US")} sq ft
+            {property.sqft ? Number(property.sqft).toLocaleString("en-US") : "—"} sq ft
           </span>
         </div>
 

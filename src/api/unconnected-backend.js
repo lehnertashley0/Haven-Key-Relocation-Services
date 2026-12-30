@@ -20,5 +20,6 @@ export function createUnconnectedBackend() {
       logout: async () => {},
     },
     storage: { uploadPublicFile: fail },
+    sharedHomes: fail,
   };
 }

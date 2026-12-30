@@ -1,7 +1,6 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
-import { db, isDemo, supabaseKey, supabaseUrl } from "@/api/client";
-import { isAdminToken } from "@/api/supabase-backend";
+import { db } from "@/api/client";
+import { callerIsAdmin } from "@/lib/caller.server";
 
 const ALLOWED_HOSTS = [
   "zillow.com",
@@ -38,18 +37,10 @@ function metaContent(html, property) {
 }
 
 // Sends the visitor's access token along, so the server can check who is calling.
-const withAccessToken = createMiddleware({ type: "function" }).client(async ({ next }) => {
+export const withAccessToken = createMiddleware({ type: "function" }).client(async ({ next }) => {
   const token = await db.auth.getAccessToken?.();
   return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
 });
-
-// Anyone can call a server function directly, so the server checks for an administrator itself.
-async function callerIsAdmin() {
-  if (isDemo) return import.meta.env.DEV;
-  if (!supabaseUrl || !supabaseKey) return false;
-  const token = getRequestHeader("authorization")?.replace(/^Bearer /, "");
-  return isAdminToken(supabaseUrl, supabaseKey, token);
-}
 
 /**
  * Reads only the public link-preview metadata of a listing URL the specialist

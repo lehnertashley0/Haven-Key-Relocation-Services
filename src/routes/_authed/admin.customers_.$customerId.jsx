@@ -6,7 +6,9 @@ import { db } from "@/api/client";
 import useAsync from "@/hooks/useAsync";
 import MessageThread from "@/components/messaging/MessageThread";
 import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import AddFromLink from "@/components/admin/AddFromLink";
 import ActivityLog from "@/components/admin/client/ActivityLog";
+import ClientLinkCard from "@/components/admin/client/ClientLinkCard";
 import ClientPlan from "@/components/admin/client/ClientPlan";
 import { Card, Loaded, PrimaryButton, Quiet, QuietButton } from "@/components/admin/parts";
 import SavedReplies from "@/components/admin/SavedReplies";
@@ -287,7 +289,11 @@ function AdminCustomerDetail() {
           <ClientPlan profile={profile} tasks={tasks} appointments={appointments} />
         </TabsContent>
 
-        <TabsContent value="homes" className="mt-6">
+        <TabsContent value="homes" className="mt-6 space-y-6">
+          <Card title="Add a home you found">
+            <AddFromLink clientId={profile.id} />
+          </Card>
+          <ClientLinkCard profileId={profile.id} version={version} />
           <Card
             title="Recommended homes"
             action={

@@ -74,6 +74,10 @@ const TABLES = {
     table: "saved_replies",
     fields: ["title", "body"],
   },
+  ClientLink: {
+    table: "client_links",
+    fields: ["profile_id", "token"],
+  },
 };
 
 // These columns take a date, an id or one of a fixed list, so "nothing" is null and not "".
@@ -247,16 +251,23 @@ export function createSupabaseBackend(url, publishableKey) {
     ),
     auth: createAuth(supabase, url, publishableKey),
     storage: createStorage(supabase),
+    /** The homes behind a client's private link, or null if the link is unknown or turned off. */
+    sharedHomes: async (token) => unwrap(await supabase.rpc("shared_homes", { p_token: token })),
   };
+}
+
+/** For server functions: a client that acts as the signed-in caller, under the same access rules. */
+export function createCallerClient(url, publishableKey, token) {
+  return createClient(url, publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${token}` } },
+  });
 }
 
 /** For server functions: whether this access token belongs to a signed-in administrator. */
 export async function isAdminToken(url, publishableKey, token) {
   if (!token) return false;
-  const supabase = createClient(url, publishableKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: { headers: { Authorization: `Bearer ${token}` } },
-  });
+  const supabase = createCallerClient(url, publishableKey, token);
   const { data, error } = await supabase.auth.getUser(token);
   if (error) return false;
   const profile = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();

@@ -7,6 +7,7 @@ import {
   Handshake,
   Inbox,
   LayoutDashboard,
+  MapPinned,
   MessagesSquare,
   UserCog,
   Users,
@@ -40,6 +41,7 @@ const GROUPS = [
   {
     heading: "Business",
     items: [
+      { label: "Find rentals", to: "/admin/find-rentals", icon: MapPinned },
       { label: "Properties", to: "/admin/properties", icon: Building2 },
       { label: "Partners", to: "/admin/partners", icon: Handshake },
       { label: "Specialists", to: "/admin/specialists", icon: UserCog },

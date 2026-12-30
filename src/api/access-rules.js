@@ -39,4 +39,5 @@ export const ACCESS = {
   Partner: TEAM_ONLY,
   ClientActivity: TEAM_ONLY,
   SavedReply: TEAM_ONLY,
+  ClientLink: TEAM_ONLY,
 };

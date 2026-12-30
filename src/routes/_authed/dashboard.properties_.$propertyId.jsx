@@ -166,7 +166,7 @@ function PropertyDetail() {
               <div>
                 <Ruler className="mx-auto h-4 w-4 text-sage-deep" strokeWidth={1.6} />
                 <p className="mt-1.5 text-[12.5px] font-medium text-ink">
-                  {Number(property.sqft || 0).toLocaleString("en-US")}
+                  {property.sqft ? Number(property.sqft).toLocaleString("en-US") : "—"}
                 </p>
                 <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">Sq ft</p>
               </div>

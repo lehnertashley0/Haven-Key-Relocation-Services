@@ -311,6 +311,7 @@ const work = () => ({
 export function createSeed() {
   return {
     ContactMessage: [],
+    ClientLink: [],
     Notification: [],
     Specialist: SPECIALISTS.map((s) => ({ photo_url: "", active: true, ...s, ...stamp("2026-12-20T08:00:00.000Z") })),
     Property: properties(),
