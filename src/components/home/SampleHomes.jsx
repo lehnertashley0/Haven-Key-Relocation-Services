@@ -3,10 +3,10 @@ import { sampleProperties } from "@/lib/sampleProperties";
 
 export default function SampleHomes() {
   return (
-    <section className="overflow-hidden bg-night py-24 text-ivory lg:py-36">
+    <section className="overflow-hidden bg-sand py-24 text-ink lg:py-36">
       <div className="wrap flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="headline reveal max-w-[20ch]">A short list, with a reason behind every home.</h2>
-        <p className="max-w-[44ch] text-[16px] leading-[1.7] text-ivory/75">
+        <p className="max-w-[44ch] text-[16px] leading-[1.7] text-muted-foreground">
           These are samples, not available listings. Your real recommendations appear in your private
           dashboard.
         </p>
@@ -20,7 +20,7 @@ export default function SampleHomes() {
       >
         {sampleProperties.map((property) => (
           <div key={property.id} className="w-[82vw] max-w-[440px] shrink-0 snap-start">
-            <PropertyCard property={property} tone="dark" showNote />
+            <PropertyCard property={property} showNote />
           </div>
         ))}
       </div>

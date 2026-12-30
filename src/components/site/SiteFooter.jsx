@@ -16,16 +16,16 @@ const COMPANY = [
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-night text-ivory [&_.text-sage-deep]:text-ivory">
+    <footer className="bg-sage-deep text-ivory [&_.text-sage-deep]:text-ivory">
       <div className="wrap py-20 lg:py-24">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <BrandMark tone="light" />
-            <p className="mt-7 max-w-[40ch] text-[16px] leading-[1.7] text-ivory/75">
+            <p className="mt-7 max-w-[40ch] text-[16px] leading-[1.7] text-ivory/85">
               A nationwide rental search and relocation service. We find the places, book the tours,
               and stay with you until you have your keys.
             </p>
-            <p className="mt-6 text-[15px] text-champagne">
+            <p className="mt-6 text-[15px] text-ivory">
               Serving all 50 states
             </p>
           </div>
@@ -37,7 +37,7 @@ export default function SiteFooter() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-[16px] text-ivory/75 transition-colors hover:text-ivory"
+                    className="text-[16px] text-ivory/85 transition-colors hover:text-ivory"
                   >
                     {item.label}
                   </Link>
@@ -53,7 +53,7 @@ export default function SiteFooter() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="text-[16px] text-ivory/75 transition-colors hover:text-ivory"
+                    className="text-[16px] text-ivory/85 transition-colors hover:text-ivory"
                   >
                     {item.label}
                   </Link>
@@ -63,7 +63,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-ivory/20 pt-7 text-[14px] text-ivory/70 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-ivory/20 pt-7 text-[14px] text-ivory/85 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Haven &amp; Key. All rights reserved.</p>
           <p className="max-w-md md:text-right">
             Property imagery shown on this site is illustrative. Listing details are shared only

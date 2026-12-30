@@ -23,8 +23,8 @@ function ContactPage() {
         eyebrow="Contact"
         title="Tell us about your move."
         description="Whether you are weighing two cities or already have a start date, we are glad to talk it through before you commit to anything."
-        image="/images/apartments-brick.webp"
-        imageAlt="Brick apartment building on a cobbled street"
+        image="/images/house-garden.webp"
+        imageAlt="White house with a deep porch and potted flowers"
       />
       <section className="wrap py-20 lg:py-32">
         <ContactForm />

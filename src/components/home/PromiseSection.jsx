@@ -10,11 +10,11 @@ const PROMISES = [
 
 export default function PromiseSection() {
   return (
-    <section className="bg-sage-deep text-ivory">
+    <section className="bg-ivory text-ink">
       <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-24 lg:py-36">
         <div>
           <h2 className="headline">Careful, honest work on a personal decision.</h2>
-          <p className="prose-lg mt-7 max-w-[48ch] text-ivory/80">
+          <p className="prose-lg mt-7 max-w-[48ch] text-ink/80">
             A home search is a family's next chapter. We keep the research rigorous and the advice
             candid.
           </p>
@@ -27,7 +27,7 @@ export default function PromiseSection() {
           {PROMISES.map((promise) => (
             <li
               key={promise}
-              className="reveal border-t border-ivory/30 py-6 font-heading text-[21px] font-light leading-[1.45] last:border-b"
+              className="reveal border-t border-ink/30 py-6 font-heading text-[21px] font-light leading-[1.45] last:border-b"
             >
               {promise}
             </li>

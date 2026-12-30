@@ -4,16 +4,15 @@ import BrandMark from "@/components/site/BrandMark";
 export function AuthLayout({ title, subtitle, footer, children }) {
   return (
     <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-2">
-      <div className="relative isolate hidden items-end overflow-hidden bg-night text-ivory lg:flex">
+      <div className="relative isolate hidden items-end overflow-hidden bg-sand text-ink lg:flex">
         <img
-          src="/images/hero-living-room.webp"
+          src="/images/moving-couple.webp"
           alt=""
-          width="1264"
-          height="848"
-          className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[60%_50%]"
+          width="2000"
+          height="1125"
+          className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[42%_50%]"
         />
-        <div className="photo-shade absolute inset-0 -z-10" />
-        <p className="headline max-w-[16ch] p-12 xl:p-16">Your next home, researched for you.</p>
+        <p className="headline max-w-[17ch] bg-ivory p-8 !text-[clamp(1.8rem,2.6vw,2.6rem)] xl:p-10">Your next home, researched for you.</p>
       </div>
       <div className="flex flex-col px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-10">
         <BrandMark />

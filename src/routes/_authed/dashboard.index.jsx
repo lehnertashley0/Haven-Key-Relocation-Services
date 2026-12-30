@@ -104,21 +104,20 @@ function CustomerOverview() {
 
   return (
     <div className="space-y-8">
-      <div className="relative isolate overflow-hidden rounded-2xl bg-night text-ivory">
+      <div className="grid overflow-hidden rounded-2xl bg-card md:grid-cols-[1.2fr_1fr]">
         <img
-          src="/images/apartments-balconies.webp"
+          src="/images/house-garden.webp"
           alt=""
-          width="1264"
-          height="848"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_50%]"
+          width="2000"
+          height="1333"
+          className="h-40 w-full object-cover md:order-2 md:h-full md:max-h-72"
         />
-        <div className="photo-shade absolute inset-0 -z-10" />
-        <div className="flex flex-col gap-6 px-6 pb-7 pt-28 sm:flex-row sm:items-end sm:justify-between sm:px-9 sm:pb-9 sm:pt-36">
+        <div className="flex flex-col justify-center gap-6 p-6 sm:p-9 lg:py-12">
           <div>
             <h1 className="font-heading text-[34px] font-light leading-tight sm:text-[46px]">
               Welcome back, {firstName(name)}.
             </h1>
-            <p className="mt-2 text-[16px] text-ivory/85">
+            <p className="mt-2 text-[16px] text-muted-foreground">
               {[
                 placeLabel(profile.destination_city, profile.destination_state),
                 "Rental search",
@@ -128,7 +127,7 @@ function CustomerOverview() {
                 .join(", ")}
             </p>
           </div>
-          <Link to="/dashboard/profile" className="btn btn-light shrink-0 self-start sm:self-auto">
+          <Link to="/dashboard/profile" className="btn btn-ink self-start">
             Edit preferences
           </Link>
         </div>
