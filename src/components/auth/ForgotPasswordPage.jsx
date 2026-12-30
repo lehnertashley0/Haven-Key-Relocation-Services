@@ -29,7 +29,7 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthLayout icon={Mail} title="Reset password" subtitle="We'll send you a link to reset it">
+    <AuthLayout title="Reset password" subtitle="We'll send you a link to reset it">
       {sent ? (
         <p className="text-center text-sm text-foreground">If an account exists with that email, you'll receive a password reset link shortly.</p>
       ) : (

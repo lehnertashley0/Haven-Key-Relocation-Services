@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useState } from "react";
 import { db } from "@/api/client";
 import { AuthLayout } from "@/components/auth/AuthLayout";
@@ -36,7 +36,6 @@ export function ResetPasswordPage() {
   if (!token) {
     return (
       <AuthLayout
-        icon={AlertTriangle}
         title="Invalid reset link"
         subtitle="This password reset link is missing or invalid"
         footer={
@@ -50,7 +49,7 @@ export function ResetPasswordPage() {
     );
   }
   return (
-    <AuthLayout icon={Lock} title="New password" subtitle="Enter your new password below">
+    <AuthLayout title="New password" subtitle="Enter your new password below">
       <AuthError>{error}</AuthError>
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">

@@ -34,6 +34,7 @@ The last five were added for the admin portal. Only admins can read or change th
 - **Authentication, email:** "Confirm email" on, and codes 6 digits long.
 - **Confirm signup email:** must show the code, `{{ .Token }}`. The sign-up page asks for it.
 - **Reset password email:** must link to `{{ .SiteURL }}/reset-password?token={{ .TokenHash }}`.
+- The designed versions of both emails are in `templates/`. Supabase does not read them from here: paste a changed file into Authentication, Emails.
 - **URL configuration:** Site URL is the live address, and the redirect list includes that address followed by `/**`.
 - **Custom SMTP (Resend):** needed before clients can register, because Supabase's built-in email is for testing only.
 - **Google sign-in:** needs a Google OAuth client ID and secret.
