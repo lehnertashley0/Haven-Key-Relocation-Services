@@ -43,7 +43,7 @@ function AboutPage() {
         eyebrow="About us"
         title="An independent team for one of life's biggest moves."
         description={`Haven & Key is a new, independent rental search and relocation service for people moving to ${SERVICE_AREA}. We are preparing to launch with a small team of specialists and a deliberately human process.`}
-        image="/images/apartment-living.webp"
+        image="/images/house-blue.webp"
         imageAlt="Sunlit living room in a newly found home"
       />
 
@@ -83,29 +83,29 @@ function AboutPage() {
       </section>
 
       <img
-        src="/images/apartment-kitchen.webp"
-        alt="Bright apartment kitchen with a breakfast bar"
+        src="/images/living-green.webp"
+        alt="Sunny living room with a green sofa"
         loading="lazy"
         className="aspect-[4/3] w-full object-cover sm:aspect-[21/10]"
       />
 
-      <section className="bg-night text-ivory">
+      <section className="bg-sand text-ink">
         <div className="wrap grid gap-12 py-20 sm:grid-cols-3 lg:py-28">
           <div>
             <p className="font-heading text-[clamp(3rem,6vw,5.5rem)] font-light leading-none">{SERVICE_STATES.length}</p>
-            <p className="mt-4 text-[16px] text-ivory/75">
+            <p className="mt-4 text-[16px] text-muted-foreground">
               States we serve: {SERVICE_AREA}
             </p>
           </div>
           <div>
             <p className="font-heading text-[clamp(3rem,6vw,5.5rem)] font-light leading-none">1:1</p>
-            <p className="mt-4 text-[16px] text-ivory/75">
+            <p className="mt-4 text-[16px] text-muted-foreground">
               Specialist per client
             </p>
           </div>
           <div>
             <p className="font-heading text-[clamp(3rem,6vw,5.5rem)] font-light leading-none">2026</p>
-            <p className="mt-4 text-[16px] text-ivory/75">
+            <p className="mt-4 text-[16px] text-muted-foreground">
               Launching with our first clients
             </p>
           </div>
@@ -113,7 +113,7 @@ function AboutPage() {
       </section>
 
       <CtaBand
-        image="/images/townhomes-row.webp"
+        image="/images/house-cottage.webp"
         title="Be one of our first relocations."
         body="Early clients help shape the service. Start a profile and we will be in touch personally."
       />

@@ -29,26 +29,26 @@ export default function MoveBar() {
   return (
     <form
       onSubmit={start}
-      className="flex w-full max-w-[960px] flex-col gap-2 border border-ivory/35 bg-night/55 p-2 backdrop-blur-md md:flex-row md:items-stretch"
+      className="grid w-full max-w-[640px] gap-2 border border-ink/30 bg-card p-2 sm:grid-cols-2"
     >
-      <label className="flex min-w-0 flex-1 flex-col justify-center px-4 py-2">
-        <span className="text-[13px] text-ivory/75">Where are you moving?</span>
+      <label className="flex min-w-0 flex-col justify-center border border-ink/20 px-4 py-2">
+        <span className="text-[13px] text-muted-foreground">Where are you moving?</span>
         <input
           value={city}
           onChange={(event) => setCity(event.target.value)}
           placeholder="Boise"
           autoComplete="off"
-          className="mt-0.5 w-full bg-transparent text-[18px] text-ivory placeholder:text-ivory/50 focus:outline-none"
+          className="mt-0.5 w-full bg-transparent text-[18px] text-ink placeholder:text-ink/50 focus:outline-none"
         />
       </label>
 
-      <label className="flex flex-col justify-center border border-ivory/25 px-4 py-2">
-        <span className="text-[13px] text-ivory/75">State</span>
+      <label className="flex flex-col justify-center border border-ink/20 px-4 py-2">
+        <span className="text-[13px] text-muted-foreground">State</span>
         <select
           required
           value={state}
           onChange={(event) => setState(event.target.value)}
-          className="mt-0.5 w-full cursor-pointer bg-transparent text-[18px] text-ivory focus:outline-none [&>option]:text-ink"
+          className="mt-0.5 w-full cursor-pointer bg-transparent text-[18px] text-ink focus:outline-none"
         >
           <option value="" disabled>
             Choose
@@ -62,12 +62,12 @@ export default function MoveBar() {
         </select>
       </label>
 
-      <fieldset className="flex border border-ivory/25">
+      <fieldset className="flex border border-ink/20">
         <legend className="sr-only">Apartment or house</legend>
         {["Apartment", "House"].map((option) => (
           <label
             key={option}
-            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center px-6 text-[15px] text-ivory/80 transition-colors has-[:checked]:bg-ivory/20 has-[:checked]:text-ivory has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-champagne"
+            className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center px-5 text-[15px] text-ink/80 transition-colors has-[:checked]:bg-sage-deep has-[:checked]:text-ivory has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-champagne"
           >
             <input
               type="radio"
@@ -82,7 +82,7 @@ export default function MoveBar() {
         ))}
       </fieldset>
 
-      <button type="submit" className="btn btn-light">
+      <button type="submit" className="btn btn-ink">
         Start my search
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>

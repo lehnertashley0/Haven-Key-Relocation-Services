@@ -36,8 +36,8 @@ function FindRentalPage() {
         eyebrow="Find a rental"
         title="A rental shortlist, researched in the city you are moving to."
         description={`You should not have to learn a new city's rental market from scratch while packing a house. Tell us what you need and your specialist does the searching, the calling and the filtering. We search in ${SERVICE_AREA}.`}
-        image="/images/apartments-balconies.webp"
-        imageAlt="Apartment building with rows of balconies"
+        image="/images/house-row.webp"
+        imageAlt="Row of family houses on a sunny street"
       />
 
       <section className="wrap py-20 lg:py-32">
@@ -103,7 +103,7 @@ function FindRentalPage() {
       </section>
 
       <CtaBand
-        image="/images/apartments-modern.webp"
+        image="/images/moving-couple.webp"
         title="Let's build your rental shortlist."
         body="Create your account, complete the relocation profile, and your specialist takes it from there."
       />

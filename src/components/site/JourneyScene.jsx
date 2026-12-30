@@ -11,7 +11,7 @@ const HOMES = {
 function Panel({ className = "", children }) {
   return (
     <div
-      className={`w-full max-w-[360px] bg-ivory p-5 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] sm:p-6 ${className}`}
+      className={`w-full max-w-[360px] bg-ivory p-5 text-ink shadow-[0_30px_60px_-20px_rgba(38,36,31,0.45)] sm:p-6 ${className}`}
     >
       {children}
     </div>
@@ -117,10 +117,10 @@ function Keys() {
 }
 
 const SCENES = {
-  profile: { Card: Profile, photo: "/images/apartment-living.webp", position: "50% 50%" },
-  search: { Card: Search, photo: "/images/apartments-modern.webp", position: "50% 50%" },
+  profile: { Card: Profile, photo: "/images/living-white.webp", position: "50% 50%" },
+  search: { Card: Search, photo: "/images/house-row.webp", position: "50% 50%" },
   tours: { Card: Tours, photo: "/images/apartments-pool.webp", position: "50% 50%" },
-  keys: { Card: Keys, photo: "/images/apartments-courtyard.webp", position: "50% 60%" },
+  keys: { Card: Keys, photo: "/images/house-garden.webp", position: "50% 50%" },
 };
 
 export default function JourneyScene({ id, className = "" }) {
@@ -128,7 +128,7 @@ export default function JourneyScene({ id, className = "" }) {
   return (
     <div
       aria-hidden="true"
-      className={`relative isolate flex min-h-[400px] items-center justify-center overflow-hidden bg-night p-6 sm:min-h-[460px] sm:p-10 ${className}`}
+      className={`relative isolate flex min-h-[400px] items-center justify-center overflow-hidden bg-sand p-6 sm:min-h-[460px] sm:p-10 ${className}`}
     >
       <img
         src={photo}
@@ -139,7 +139,6 @@ export default function JourneyScene({ id, className = "" }) {
         style={{ objectPosition: position }}
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 -z-10 bg-night/35" />
       <Card />
     </div>
   );

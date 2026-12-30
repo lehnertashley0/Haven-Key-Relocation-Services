@@ -22,7 +22,7 @@ export default function SpecialistValue() {
     <section className="grid bg-sand lg:grid-cols-2">
       <div className="relative min-h-[60svh] overflow-hidden lg:min-h-full">
         <img
-          src="/images/apartment-kitchen.webp"
+          src="/images/living-green.webp"
           alt="Bright open kitchen with an island and wide windows"
           width="1264"
           height="848"

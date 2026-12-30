@@ -12,7 +12,7 @@ const NAV = [
   { label: "Contact", to: "/contact" },
 ];
 
-/** Clear over the photo at the top of a page, solid once the visitor scrolls. */
+/** Always light. A hairline appears once the visitor scrolls. */
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const menu = useRef(null);
@@ -35,14 +35,12 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "border-b border-ink/10 bg-ivory text-ink" : "border-b border-transparent text-ivory"
+      className={`fixed inset-x-0 top-0 z-40 border-b bg-ivory text-ink transition-colors duration-300 ${
+        scrolled ? "border-ink/10" : "border-transparent"
       }`}
     >
       <div className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
-        <div className={scrolled ? "" : "[&_.text-sage-deep]:text-ivory"}>
-          <BrandMark tone={scrolled ? "dark" : "light"} />
-        </div>
+        <BrandMark tone="dark" />
 
         <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
           {NAV.map((item) => (
@@ -65,7 +63,7 @@ export default function SiteHeader() {
                 <button type="button" onClick={() => logout()} className="text-[15px] hover:opacity-70">
                   Sign out
                 </button>
-                <Link to={home} className={`btn !min-h-[46px] !px-5 ${scrolled ? "btn-ink" : "btn-light"}`}>
+                <Link to={home} className="btn btn-ink !min-h-[46px] !px-5">
                   {homeLabel}
                 </Link>
               </>
@@ -74,7 +72,7 @@ export default function SiteHeader() {
                 <button type="button" onClick={navigateToLogin} className="text-[15px] hover:opacity-70">
                   Log in
                 </button>
-                <Link to="/register" className={`btn !min-h-[46px] !px-5 ${scrolled ? "btn-ink" : "btn-light"}`}>
+                <Link to="/register" className="btn btn-ink !min-h-[46px] !px-5">
                   Create account
                 </Link>
               </>
@@ -96,7 +94,7 @@ export default function SiteHeader() {
       <dialog
         ref={menu}
         aria-label="Menu"
-        className="site-menu m-0 h-dvh max-h-none w-screen max-w-none bg-night text-ivory"
+        className="site-menu m-0 h-dvh max-h-none w-screen max-w-none bg-ivory text-ink"
       >
         <div className="wrap flex min-h-full flex-col pb-8">
           <div className="flex h-[76px] items-center justify-end lg:h-[88px]">
@@ -117,7 +115,7 @@ export default function SiteHeader() {
                 to={item.to}
                 onClick={closeMenu}
                 activeOptions={{ exact: true }}
-                activeProps={{ className: "text-champagne", "aria-current": "page" }}
+                activeProps={{ className: "text-sage-deep", "aria-current": "page" }}
                 className="py-2 font-heading text-[clamp(1.9rem,6.2svh,3.25rem)] font-light leading-tight tracking-[-0.02em]"
               >
                 {item.label}
@@ -130,7 +128,7 @@ export default function SiteHeader() {
                 <button type="button" onClick={() => logout()} className="btn btn-line !px-3">
                   Sign out
                 </button>
-                <Link to={home} onClick={closeMenu} className="btn btn-light !px-3">
+                <Link to={home} onClick={closeMenu} className="btn btn-ink !px-3">
                   {homeLabel}
                 </Link>
               </>
@@ -139,7 +137,7 @@ export default function SiteHeader() {
                 <button type="button" onClick={navigateToLogin} className="btn btn-line !px-3">
                   Log in
                 </button>
-                <Link to="/register" onClick={closeMenu} className="btn btn-light !px-3">
+                <Link to="/register" onClick={closeMenu} className="btn btn-ink !px-3">
                   Create account
                 </Link>
               </>

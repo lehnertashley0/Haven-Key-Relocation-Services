@@ -45,10 +45,10 @@ const SPECIALISTS = [
 // Listing details beyond what the public sample cards already hold, in the same order.
 const PROPERTY_DETAILS = [
   {
-    address: "410 Glenwood Avenue, Unit 3B",
+    address: "410 Glenwood Avenue",
     zip: "27603",
     description:
-      "Two-bedroom apartment on the third floor with a private balcony, open kitchen and a dog run downstairs.",
+      "Four-bedroom house with a fenced back yard, an attached two-car garage and a covered front porch.",
     extraNote: "Lease starts are flexible by a few weeks.",
     availability_verified_date: "2026-12-15",
     added_by: "Maggie Ellison",
@@ -63,20 +63,20 @@ const PROPERTY_DETAILS = [
     added_by: "Daniel Okafor",
   },
   {
-    address: "2210 Vista Verde Lane, Unit 118",
+    address: "2210 Vista Verde Lane",
     zip: "85251",
     description:
-      "Ground-floor two-bedroom in a gated community with a pool, a gym and covered parking.",
-    extraNote: "The community accepts two dogs under 60 lbs.",
+      "Single-level three-bedroom home with covered parking and a low-maintenance garden.",
+    extraNote: "The owner accepts two dogs under 60 lbs.",
     availability_verified_date: "2026-12-11",
     added_by: "Priya Raman",
   },
   {
-    address: "18 Wharf Street, Unit 5",
+    address: "18 Wharf Street",
     zip: "04101",
     description:
-      "Furnished studio with a full kitchen, large windows and heat included.",
-    extraNote: "Six-month and twelve-month leases are both open.",
+      "Three-bedroom cottage with a front porch, a brick chimney and a finished upstairs office.",
+    extraNote: "Heating was replaced last winter.",
     availability_verified_date: "2026-12-09",
     added_by: "Daniel Okafor",
   },
@@ -84,7 +84,7 @@ const PROPERTY_DETAILS = [
     address: "540 Tryon Street, Unit 12",
     zip: "28202",
     description:
-      "Two-bedroom corner unit with floor-to-ceiling windows, city views and one reserved space in a secure garage.",
+      "Two-bedroom corner apartment with a private balcony and one reserved space in a secure garage.",
     extraNote: "Furnished option available for a small premium.",
     availability_verified_date: "2026-12-16",
     added_by: "Maggie Ellison",
@@ -210,7 +210,7 @@ const RECOMMENDATIONS = [
     ...WHITFIELD,
     property_id: "property-1",
     specialist_name: "Maggie Ellison",
-    note: "Under budget and close to the schools you liked, with a dog run downstairs. Lease start can flex to your February date.",
+    note: "Under budget, with the fenced yard and the schools you asked for. Lease start can flex to your February date.",
     status: "Saved",
     sent_date: "2026-12-16",
   },

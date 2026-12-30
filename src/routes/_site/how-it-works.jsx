@@ -68,8 +68,8 @@ function HowItWorksPage() {
         eyebrow="How it works"
         title="You tell us the city. We do the legwork."
         description="Four steps, one person, and no automated drip of listings you did not ask for."
-        image="/images/apartments-courtyard.webp"
-        imageAlt="Brick apartment building around a planted courtyard"
+        image="/images/house-porch.webp"
+        imageAlt="House with a wide front porch and a flowering tree"
       />
 
       <section className="wrap py-20 lg:py-32">
@@ -110,7 +110,7 @@ function HowItWorksPage() {
       </section>
 
       <CtaBand
-        image="/images/townhomes-row.webp"
+        image="/images/living-green.webp"
         title="Start your relocation profile."
         body="The profile is the most useful thing you can give us. Everything after it gets easier."
       />
