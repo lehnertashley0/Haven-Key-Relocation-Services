@@ -25,15 +25,27 @@ function TermsPage() {
       </Section>
 
       <Section title="What we do, and what we do not">
+        <p>For a rental, this is what we do, within the scope you agree with us in writing:</p>
+        <ul>
+          <li>search public listing sites, such as Zillow and Apartments.com, for homes that fit your profile;</li>
+          <li>send you the listings and apartment communities we find;</li>
+          <li>contact the leasing office, owner or agent to ask about availability;</li>
+          <li>arrange an in-person or virtual tour, or ask them for a video;</li>
+          <li>ask them to send you an application when you want to apply.</li>
+        </ul>
         <p>
-          We research rentals and homes for sale, recommend options that fit your profile, and help
-          coordinate your move.
+          From there, you deal with the leasing office, owner or agent directly. They decide whether
+          to approve you, and you sign the lease and pay any application fee, deposit or rent to them.
         </p>
         <p>
-          <strong>We are not a real estate brokerage.</strong> We do not represent you in a purchase
-          or lease, show properties, or negotiate for you. Where a licensed agent is needed, we
-          coordinate with one in your destination market and tell you who represents you. We are also
-          not a landlord, lender, home inspector, mover, or legal, tax or financial adviser.
+          If you are buying, we research homes and send you options. A licensed real estate agent
+          handles showings, offers and negotiation, and we tell you who represents you.
+        </p>
+        <p>
+          <strong>We are not a real estate brokerage, and we are not licensed real estate agents.</strong>{" "}
+          We do not represent you or the owner in a purchase or lease, show properties, or negotiate
+          terms. The homes we send you are not ours. We are also not a landlord, lender, home
+          inspector, mover, or legal, tax or financial adviser.
         </p>
       </Section>
 

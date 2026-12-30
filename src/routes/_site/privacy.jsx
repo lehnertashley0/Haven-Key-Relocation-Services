@@ -93,7 +93,7 @@ function PrivacyPage() {
         </p>
         <p>
           We share your details with a real estate agent, landlord, property manager or mover only
-          when you ask us to or agree to it. We may also disclose information when the law requires
+          when you ask us to or agree to it, for example to arrange a tour or request an application. We may also disclose information when the law requires
           it, to protect someone&rsquo;s safety or rights, or to a new owner if the business is sold, who
           would have to honor this policy.
         </p>
@@ -107,7 +107,8 @@ function PrivacyPage() {
 
       <Section title="Where it is kept, and for how long">
         <p>
-          Our database is in the United States. Some of the companies above may also process
+          Our database is in the United States, so if you contact us from another country your
+          information is sent to and kept there. Some of the companies above may also process
           information in other countries.
         </p>
         <p>
