@@ -7,7 +7,9 @@ import Steps from "@/components/home/Steps";
 import SpecialistValue from "@/components/home/SpecialistValue";
 import Audiences from "@/components/home/Audiences";
 import PromiseSection from "@/components/home/PromiseSection";
+import ServiceArea from "@/components/home/ServiceArea";
 import CtaBand from "@/components/site/CtaBand";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/_site/")({
       {
         name: "description",
         content:
-          "A nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move.",
+          `Rental search and relocation help in ${SERVICE_AREA}. A dedicated specialist finds rentals that fit, books your tours, and guides your move.`,
       },
     ],
   }),
@@ -29,6 +31,7 @@ function HomePage() {
       <Hero />
       <Pillars />
       <HomeTypes />
+      <ServiceArea />
       <Steps />
       <SampleHomes />
       <Audiences />

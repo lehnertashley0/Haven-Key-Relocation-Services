@@ -5,6 +5,7 @@ import PropertyCard from "@/components/site/PropertyCard";
 import CtaBand from "@/components/site/CtaBand";
 import { JOURNEY } from "@/lib/journey";
 import { sampleProperties } from "@/lib/sampleProperties";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 export const Route = createFileRoute("/_site/find-a-rental")({
   head: () => ({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/_site/find-a-rental")({
       {
         name: "description",
         content:
-          "Skip the endless listing feeds. We research rental markets nationwide, verify availability, and hand you a shortlist that fits your budget and family.",
+          `Skip the endless listing feeds. We research rentals in ${SERVICE_AREA}, verify availability, and hand you a shortlist that fits your budget and family.`,
       },
     ],
   }),
@@ -34,7 +35,7 @@ function FindRentalPage() {
       <PageHero
         eyebrow="Find a rental"
         title="A rental shortlist, researched in the city you are moving to."
-        description="You should not have to learn a new city's rental market from scratch while packing a house. Tell us what you need and your specialist does the searching, the calling and the filtering."
+        description={`You should not have to learn a new city's rental market from scratch while packing a house. Tell us what you need and your specialist does the searching, the calling and the filtering. We search in ${SERVICE_AREA}.`}
         image="/images/apartments-balconies.webp"
         imageAlt="Apartment building with rows of balconies"
       />

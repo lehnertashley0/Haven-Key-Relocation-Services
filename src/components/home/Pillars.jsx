@@ -17,7 +17,7 @@ export default function Pillars() {
   return (
     <section className="wrap py-24 lg:py-40">
       <h2 className="headline reveal max-w-[24ch] text-ink">
-        Not another listing site. A person who does the searching, in all 50 states.
+        Not another listing site. A person who does the searching.
       </h2>
       <div className="mt-16 grid gap-x-12 gap-y-10 md:grid-cols-3 lg:mt-24">
         {PILLARS.map(({ title, body }) => (

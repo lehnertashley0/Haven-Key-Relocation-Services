@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 const EMPTY = { name: "", email: "", phone: "", message: "" };
 
@@ -63,7 +64,7 @@ export default function ContactForm() {
               rows={5}
               value={form.message}
               onChange={set("message")}
-              placeholder="We are relocating to the Denver area in March and need help finding a rental for a family of four."
+              placeholder="We are relocating to the Boise area in March and need help finding a rental for a family of four."
             />
           </div>
         </div>
@@ -117,9 +118,9 @@ export default function ContactForm() {
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 text-sage-deep" strokeWidth={1.7} />
               <div>
-                <p className="text-[16px] font-medium text-ink">Nationwide, remote-first</p>
+                <p className="text-[16px] font-medium text-ink">Searching in {SERVICE_AREA}</p>
                 <p className="mt-0.5 text-[15px] text-muted-foreground">
-                  Specialists in every time zone we serve
+                  Moving to another state? Tell us where, and we'll let you know if we open there.
                 </p>
               </div>
             </li>
