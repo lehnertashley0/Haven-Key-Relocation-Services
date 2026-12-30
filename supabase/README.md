@@ -27,7 +27,7 @@ The last five were added for the admin portal. Only admins can read or change th
 ## Differences from Base44
 
 - Internal team notes are in their own admin-only table. In Base44, a client could read them through the API.
-- Clients can read published properties. Base44's rule compared against `published` while records say `Published`.
+- Clients can read a published property only once it is shared with them (a recommendation in their name). Base44's rule compared against `published` while records say `Published`.
 - Clients can change only the answer on a recommendation, the read flag on messages and notifications, and their own questionnaire. The stage and assigned specialist stay with the team.
 - Clients cannot send a message as a specialist.
 - Records are matched by email only once that email is confirmed, so keep "Confirm email" on in Supabase.

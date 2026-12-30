@@ -67,7 +67,7 @@ export async function listContactMessages() {
   return page(await db.entities.ContactMessage.list({ sort: "-created_date", limit: 500 }));
 }
 
-/** Published property records keyed by id, for joining recommendations client-side. */
+/** Property records the signed-in person may see, keyed by id, for joining recommendations client-side. */
 export async function getPropertyIndex() {
   const properties = page(
     await db.entities.Property.filter({}, { sort: "-created_date", limit: 300 }),

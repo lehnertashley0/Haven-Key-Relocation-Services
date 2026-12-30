@@ -8,9 +8,15 @@ export const Route = createFileRoute("/_site")({
 
 function SiteLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-ivory">
+    <div className="site flex min-h-screen flex-col bg-ivory">
+      <a
+        href="#main"
+        className="btn btn-light sr-only left-4 top-4 z-50 focus:not-sr-only focus:fixed focus:px-6"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <SiteFooter />

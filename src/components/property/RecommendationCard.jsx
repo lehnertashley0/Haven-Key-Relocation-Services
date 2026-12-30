@@ -107,7 +107,7 @@ export default function RecommendationCard({ property, recommendation, onStatus,
               <button
                 disabled={busy}
                 onClick={() => onStatus(recommendation, "Saved")}
-                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[11px] font-medium transition-colors ${
+                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn border px-2.5 py-2 text-[11px] font-medium transition-colors ${
                   recommendation.status === "Saved"
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                     : "border-border text-muted-foreground hover:border-ink/30 hover:text-ink"
@@ -118,7 +118,7 @@ export default function RecommendationCard({ property, recommendation, onStatus,
               <button
                 disabled={busy}
                 onClick={() => onStatus(recommendation, "Interested")}
-                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-[11px] font-medium transition-colors ${
+                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-btn border px-2.5 py-2 text-[11px] font-medium transition-colors ${
                   recommendation.status === "Interested"
                     ? "border-indigo-200 bg-indigo-50 text-indigo-700"
                     : "border-border text-muted-foreground hover:border-ink/30 hover:text-ink"
@@ -129,7 +129,7 @@ export default function RecommendationCard({ property, recommendation, onStatus,
               <button
                 disabled={busy}
                 onClick={() => onStatus(recommendation, "Rejected")}
-                className="inline-flex items-center justify-center rounded-full border border-border px-2.5 py-2 text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
+                className="inline-flex items-center justify-center rounded-btn border border-border px-2.5 py-2 text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
                 aria-label="Not for me"
               >
                 <X className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export default function RecommendationCard({ property, recommendation, onStatus,
           <Link
             to="/dashboard/properties/$propertyId"
             params={{ propertyId: property.id }}
-            className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-2.5 text-[11.5px] font-medium text-ivory transition-colors hover:bg-ink/90"
+            className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-btn bg-ink px-3 py-2.5 text-[11.5px] font-medium text-ivory transition-colors hover:bg-ink/90"
           >
             View details <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>

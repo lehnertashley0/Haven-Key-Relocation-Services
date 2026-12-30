@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Haven & Key is a nationwide relocation and housing concierge. A dedicated specialist researches rentals and homes for sale, vets the options, and guides your move from first question to keys in hand.",
+          "Haven & Key is a nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move until you have your keys.",
       },
     ],
     links: [

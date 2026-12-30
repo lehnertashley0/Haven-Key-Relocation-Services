@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const PROMISES = [
   "Every property we send is checked for availability before it reaches you.",
@@ -10,36 +10,26 @@ const PROMISES = [
 
 export default function PromiseSection() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <section className="bg-ivory text-ink">
+      <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-24 lg:py-36">
         <div>
-          <p className="eyebrow">Our promise</p>
-          <h2 className="mt-4 font-heading text-[32px] font-light leading-[1.12] text-ink sm:text-[40px]">
-            Careful, honest work on a personal decision.
-          </h2>
-          <p className="mt-5 text-[15px] leading-[1.8] text-muted-foreground">
-            A home search is not a transaction to be optimized. It is a family's next chapter. We
-            keep the research rigorous and the advice candid.
+          <h2 className="headline">Careful, honest work on a personal decision.</h2>
+          <p className="prose-lg mt-7 max-w-[48ch] text-ink/80">
+            A home search is a family's next chapter. We keep the research rigorous and the advice
+            candid.
           </p>
-          <Link
-            to="/about"
-            className="group mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-ink"
-          >
+          <Link to="/about" className="link-line mt-9">
             More about us
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-
-        <ul className="space-y-1">
+        <ul>
           {PROMISES.map((promise) => (
             <li
               key={promise}
-              className="flex items-start gap-4 border-b border-border/70 py-5 last:border-b-0"
+              className="reveal border-t border-ink/30 py-6 font-heading text-[21px] font-light leading-[1.45] last:border-b"
             >
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage/12 text-sage-deep">
-                <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
-              </span>
-              <p className="text-[14px] leading-[1.7] text-ink/85">{promise}</p>
+              {promise}
             </li>
           ))}
         </ul>

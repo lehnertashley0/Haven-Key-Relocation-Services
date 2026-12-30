@@ -22,7 +22,11 @@ export const ACCESS = {
   Notification: { create: adminOnly, read: clientOrAdmin, update: clientOrAdmin, delete: adminOnly },
   Property: {
     create: adminOnly,
-    read: (user, record) => record.status === "Published" || isAdmin(user),
+    // A client sees a property only once the team has shared it with them.
+    read: (user, record, data) =>
+      isAdmin(user) ||
+      (record.status === "Published" &&
+        data.Recommendation.some((shared) => shared.property_id === record.id && ownsEmail(user, shared))),
     update: adminOnly,
     delete: adminOnly,
   },
