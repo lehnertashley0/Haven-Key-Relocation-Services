@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Why only those states?",
-    a: "Every state sets its own rules for paid help finding a rental, and many require a real estate license for it. We don't hold one, so we only take on searches in states where this work doesn't call for it.",
+    a: "Every state sets its own rules for paid help finding a rental. We're starting with a short list of states, and we'll say so here when we add more.",
   },
   {
     q: "Are you a real estate brokerage?",

@@ -1,5 +1,5 @@
-// The states Haven & Key searches in: the ones where helping someone find a residential rental for
-// a fee does not take a real estate license. Checked 2026-12-29 against each state's license law.
+// The states Haven & Key searches in, chosen because their own license laws leave out residential
+// rentals (checked 2026-12-29). The business is run from California, whose rules may apply as well.
 // Check the law before adding a state here; the whole public site and the profile read this list.
 export const SERVICE_STATES = [
   { code: "ID", name: "Idaho", cities: "Boise, Meridian, Coeur d'Alene, Mountain Home" },
