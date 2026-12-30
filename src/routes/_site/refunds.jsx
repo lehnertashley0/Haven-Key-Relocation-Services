@@ -22,9 +22,8 @@ function RefundsPage() {
       <Section title="When you pay">
         <p>
           We give you the scope and the exact cost in writing first. You then pay for the package you
-          choose, and we start searching and sharing homes with you. If the law in your state says a
-          fee can only be charged later, we follow that. Nothing is charged automatically, nothing
-          renews by itself, and this website does not currently take payments.
+          choose, and we start searching and sharing homes with you. Nothing is charged
+          automatically, nothing renews by itself, and this website does not currently take payments.
         </p>
       </Section>
 
@@ -51,16 +50,7 @@ function RefundsPage() {
         </ul>
         <p>
           Searches, tours and other work we have completed are not refundable just because you chose a
-          different home or your plans changed, unless your state&rsquo;s rules below say otherwise.
-        </p>
-      </Section>
-
-      <Section title="State rules for rental searches">
-        <p>
-          Some states, including California, New York and North Carolina, have their own rules for
-          fees paid to find a rental. They can require most or all of the fee to be refunded if you do
-          not rent a home through the service, even when the search itself is finished. Where those
-          rules apply to you, we follow them instead of the terms above.
+          different home or your plans changed.
         </p>
       </Section>
 
@@ -82,7 +72,8 @@ function RefundsPage() {
 
       <Section title="Your legal rights">
         <p>
-          Your state may give you other refund or cancellation rights. Nothing here, or in our{" "}
+          The law may give you other refund or cancellation rights, such as a few days to change your
+          mind after some sales made by phone or at your home. Nothing here, or in our{" "}
           <Link to="/terms" className="font-medium text-ink underline underline-offset-4">
             Terms &amp; Conditions
           </Link>

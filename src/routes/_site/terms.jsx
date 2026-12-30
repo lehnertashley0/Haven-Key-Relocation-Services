@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import LegalPage, { ContactEmail, Fact, legalHead, Section } from "@/components/site/LegalPage";
 import { LEGAL } from "@/lib/legal";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 const SUMMARY = "The agreement between you and Haven & Key when you use this site or our relocation service.";
 
@@ -25,7 +26,10 @@ function TermsPage() {
       </Section>
 
       <Section title="What we do, and what we do not">
-        <p>We help you find a home to rent. Within the scope you agree with us in writing, we:</p>
+        <p>
+          We help you find a home to rent in {SERVICE_AREA}. You can be moving from anywhere, but we
+          search only in those states. Within the scope you agree with us in writing, we:
+        </p>
         <ul>
           <li>search public listing sites, such as Zillow and Apartments.com, for homes that fit your profile;</li>
           <li>share the ones we pick with you, in your dashboard or a message;</li>
@@ -39,7 +43,7 @@ function TermsPage() {
         </p>
         <p>
           You see the homes we choose to share with you, not a full list of what is on the market.
-          We do not offer a home-buying service.
+          We do not offer a home-buying, lease-to-own or option-to-buy service.
         </p>
         <p>
           <strong>We are not a real estate brokerage, and we are not licensed real estate agents.</strong>{" "}
@@ -89,8 +93,8 @@ function TermsPage() {
       <Section title="Fees and refunds">
         <p>
           Your account, relocation profile and initial consultation are free. We then give you the scope
-          and exact cost in writing. You pay before the search begins, unless the law in your state
-          says a fee can only be charged later. We share homes with you after that. Nothing renews or
+          and exact cost in writing. You pay before the search begins, and we share homes with you after
+          that. Nothing renews or
           is charged automatically. Paying for a search does not guarantee that you will find, or be
           approved for, a home. Our{" "}
           <Link to="/refunds" className={link}>
