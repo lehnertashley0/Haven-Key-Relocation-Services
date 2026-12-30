@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import CookieChoice from "@/components/site/CookieChoice";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 
@@ -20,6 +21,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <CookieChoice />
     </div>
   );
 }

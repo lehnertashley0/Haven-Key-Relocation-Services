@@ -2,7 +2,7 @@ import { Lock, LogIn, Mail } from "lucide-react";
 import { useState } from "react";
 import { db } from "@/api/client";
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
+import { AgreementNote, AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { safeReturnTo } from "@/lib/authReturnTo";
@@ -64,6 +64,7 @@ export function LoginPage() {
           Create one
         </AuthLink>
       </p>
+      <AgreementNote />
     </AuthLayout>
   );
 }

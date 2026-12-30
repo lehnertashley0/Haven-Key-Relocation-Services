@@ -24,4 +24,6 @@ Vercel builds it with `npm run build`. Set `VITE_SUPABASE_URL` and `VITE_SUPABAS
 - `src/api/client.js` is the only place that reaches data, sign-in and file storage. It picks Supabase (`supabase-backend.js`), demo mode or neither.
 - `supabase/` holds the database tables and access rules, with its own README.
 - `src/api/access-rules.js` lists who may read and change each kind of record. The database policies must match it.
+- `src/lib/legal.js` holds the business facts the legal pages need. Fill in all of them before those pages go live.
+- `src/lib/cookieChoice.js` holds the visitor's cookie choice. Load anything optional only after `statisticsAllowed()`.
 - `src/lib/server-fns.js` reads listing link previews. The server checks that the caller is an administrator first.

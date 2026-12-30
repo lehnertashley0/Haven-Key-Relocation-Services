@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Mail, Clock, MapPin } from "lucide-react";
 import { db } from "@/api/client";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,14 @@ export default function ContactForm() {
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </Button>
+
+        <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+          We use these details only to reply and help with your move. See our{" "}
+          <Link to="/privacy" className="underline underline-offset-4 hover:text-ink">
+            Privacy Policy
+          </Link>
+          .
+        </p>
 
         {status === "sent" && (
           <p className="mt-4 rounded-[2px] border border-sage/40 bg-sage/10 px-4 py-3 text-[15px] leading-relaxed text-sage-deep">
