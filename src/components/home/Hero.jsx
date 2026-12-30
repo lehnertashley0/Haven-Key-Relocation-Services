@@ -5,9 +5,9 @@ import PhotoPanel from "@/components/site/PhotoPanel";
 export default function Hero() {
   return (
     <PhotoPanel
-      image="/images/moving-family.webp"
-      imageAlt="A family hanging a picture in their new living room, with moving crates around them"
-      imagePosition="62% 30%"
+      image="/images/rental-family.webp"
+      imageAlt="Smiling parents and their baby on the front step of a house with a sign that reads Rental home, rented"
+      imagePosition="100% 100%"
       priority
       tall
       className="pt-[76px] lg:pt-[88px] xl:pt-0"
