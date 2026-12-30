@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { db } from "@/api/client";
 import {
   Dialog,
   DialogContent,
@@ -12,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { shareProperty } from "@/lib/api";
 import { money } from "@/lib/format";
 
 export default function AssignPropertyDialog({
@@ -49,23 +49,7 @@ export default function AssignPropertyDialog({
     setSaving(true);
     setError("");
     try {
-      await db.entities.Recommendation.create({
-        property_id: selected.id,
-        customer_email: profile.customer_email,
-        customer_name: profile.customer_name,
-        specialist_name: specialistName || "",
-        note,
-        status: "Recommended",
-        sent_date: new Date().toISOString().slice(0, 10),
-      });
-      await db.entities.Notification.create({
-        customer_email: profile.customer_email,
-        title: "New property recommendation",
-        body: `${selected.title} in ${selected.city}, ${selected.state} was added to your shortlist.`,
-        type: "Recommendation",
-        read: false,
-        link: "/dashboard/properties",
-      });
+      await shareProperty(profile, selected, { note, specialistName });
       toast.success("Recommendation sent to the client");
       setSelected(null);
       setNote("");

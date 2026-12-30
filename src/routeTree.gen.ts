@@ -24,9 +24,11 @@ import { Route as SiteFindAHomeRouteImport } from './routes/_site/find-a-home'
 import { Route as SiteFindARentalRouteImport } from './routes/_site/find-a-rental'
 import { Route as SiteHowItWorksRouteImport } from './routes/_site/how-it-works'
 import { Route as SiteServicesRouteImport } from './routes/_site/services'
+import { Route as HomesTokenRouteImport } from './routes/homes.$token'
 import { Route as AuthedAdminIndexRouteImport } from './routes/_authed/admin.index'
 import { Route as AuthedAdminCalendarRouteImport } from './routes/_authed/admin.calendar'
 import { Route as AuthedAdminCustomersRouteImport } from './routes/_authed/admin.customers'
+import { Route as AuthedAdminFindRentalsRouteImport } from './routes/_authed/admin.find-rentals'
 import { Route as AuthedAdminInquiriesRouteImport } from './routes/_authed/admin.inquiries'
 import { Route as AuthedAdminMessagesRouteImport } from './routes/_authed/admin.messages'
 import { Route as AuthedAdminPartnersRouteImport } from './routes/_authed/admin.partners'
@@ -114,6 +116,11 @@ const SiteServicesRoute = SiteServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => SiteRoute,
 } as any)
+const HomesTokenRoute = HomesTokenRouteImport.update({
+  id: '/homes/$token',
+  path: '/homes/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthedAdminIndexRoute = AuthedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -127,6 +134,11 @@ const AuthedAdminCalendarRoute = AuthedAdminCalendarRouteImport.update({
 const AuthedAdminCustomersRoute = AuthedAdminCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
+  getParentRoute: () => AuthedAdminRoute,
+} as any)
+const AuthedAdminFindRentalsRoute = AuthedAdminFindRentalsRouteImport.update({
+  id: '/find-rentals',
+  path: '/find-rentals',
   getParentRoute: () => AuthedAdminRoute,
 } as any)
 const AuthedAdminInquiriesRoute = AuthedAdminInquiriesRouteImport.update({
@@ -212,8 +224,10 @@ export interface FileRoutesByFullPath {
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
   '/services': typeof SiteServicesRoute
+  '/homes/$token': typeof HomesTokenRoute
   '/admin/calendar': typeof AuthedAdminCalendarRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
+  '/admin/find-rentals': typeof AuthedAdminFindRentalsRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
   '/admin/partners': typeof AuthedAdminPartnersRoute
@@ -241,8 +255,10 @@ export interface FileRoutesByTo {
   '/find-a-rental': typeof SiteFindARentalRoute
   '/how-it-works': typeof SiteHowItWorksRoute
   '/services': typeof SiteServicesRoute
+  '/homes/$token': typeof HomesTokenRoute
   '/admin/calendar': typeof AuthedAdminCalendarRoute
   '/admin/customers': typeof AuthedAdminCustomersRoute
+  '/admin/find-rentals': typeof AuthedAdminFindRentalsRoute
   '/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/admin/messages': typeof AuthedAdminMessagesRoute
   '/admin/partners': typeof AuthedAdminPartnersRoute
@@ -274,9 +290,11 @@ export interface FileRoutesById {
   '/_site/find-a-rental': typeof SiteFindARentalRoute
   '/_site/how-it-works': typeof SiteHowItWorksRoute
   '/_site/services': typeof SiteServicesRoute
+  '/homes/$token': typeof HomesTokenRoute
   '/_site/': typeof SiteIndexRoute
   '/_authed/admin/calendar': typeof AuthedAdminCalendarRoute
   '/_authed/admin/customers': typeof AuthedAdminCustomersRoute
+  '/_authed/admin/find-rentals': typeof AuthedAdminFindRentalsRoute
   '/_authed/admin/inquiries': typeof AuthedAdminInquiriesRoute
   '/_authed/admin/messages': typeof AuthedAdminMessagesRoute
   '/_authed/admin/partners': typeof AuthedAdminPartnersRoute
@@ -308,8 +326,10 @@ export interface FileRouteTypes {
     | '/find-a-rental'
     | '/how-it-works'
     | '/services'
+    | '/homes/$token'
     | '/admin/calendar'
     | '/admin/customers'
+    | '/admin/find-rentals'
     | '/admin/inquiries'
     | '/admin/messages'
     | '/admin/partners'
@@ -337,8 +357,10 @@ export interface FileRouteTypes {
     | '/find-a-rental'
     | '/how-it-works'
     | '/services'
+    | '/homes/$token'
     | '/admin/calendar'
     | '/admin/customers'
+    | '/admin/find-rentals'
     | '/admin/inquiries'
     | '/admin/messages'
     | '/admin/partners'
@@ -369,9 +391,11 @@ export interface FileRouteTypes {
     | '/_site/find-a-rental'
     | '/_site/how-it-works'
     | '/_site/services'
+    | '/homes/$token'
     | '/_site/'
     | '/_authed/admin/calendar'
     | '/_authed/admin/customers'
+    | '/_authed/admin/find-rentals'
     | '/_authed/admin/inquiries'
     | '/_authed/admin/messages'
     | '/_authed/admin/partners'
@@ -395,6 +419,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  HomesTokenRoute: typeof HomesTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -504,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteServicesRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/homes/$token': {
+      id: '/homes/$token'
+      path: '/homes/$token'
+      fullPath: '/homes/$token'
+      preLoaderRoute: typeof HomesTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authed/admin/': {
       id: '/_authed/admin/'
       path: '/'
@@ -523,6 +555,13 @@ declare module '@tanstack/react-router' {
       path: '/customers'
       fullPath: '/admin/customers'
       preLoaderRoute: typeof AuthedAdminCustomersRouteImport
+      parentRoute: typeof AuthedAdminRoute
+    }
+    '/_authed/admin/find-rentals': {
+      id: '/_authed/admin/find-rentals'
+      path: '/find-rentals'
+      fullPath: '/admin/find-rentals'
+      preLoaderRoute: typeof AuthedAdminFindRentalsRouteImport
       parentRoute: typeof AuthedAdminRoute
     }
     '/_authed/admin/inquiries': {
@@ -622,6 +661,7 @@ declare module '@tanstack/react-router' {
 interface AuthedAdminRouteChildren {
   AuthedAdminCalendarRoute: typeof AuthedAdminCalendarRoute
   AuthedAdminCustomersRoute: typeof AuthedAdminCustomersRoute
+  AuthedAdminFindRentalsRoute: typeof AuthedAdminFindRentalsRoute
   AuthedAdminInquiriesRoute: typeof AuthedAdminInquiriesRoute
   AuthedAdminMessagesRoute: typeof AuthedAdminMessagesRoute
   AuthedAdminPartnersRoute: typeof AuthedAdminPartnersRoute
@@ -636,6 +676,7 @@ interface AuthedAdminRouteChildren {
 const AuthedAdminRouteChildren: AuthedAdminRouteChildren = {
   AuthedAdminCalendarRoute: AuthedAdminCalendarRoute,
   AuthedAdminCustomersRoute: AuthedAdminCustomersRoute,
+  AuthedAdminFindRentalsRoute: AuthedAdminFindRentalsRoute,
   AuthedAdminInquiriesRoute: AuthedAdminInquiriesRoute,
   AuthedAdminMessagesRoute: AuthedAdminMessagesRoute,
   AuthedAdminPartnersRoute: AuthedAdminPartnersRoute,
@@ -714,6 +755,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  HomesTokenRoute: HomesTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

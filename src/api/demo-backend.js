@@ -19,7 +19,7 @@ const write = (key, value) => window.localStorage.setItem(key, JSON.stringify(va
 // Data saved by an older version of the site may lack newer kinds of record.
 const loadData = () => {
   const stored = read(DATA_KEY, createSeed);
-  return "Task" in stored ? stored : { ...createSeed(), ...stored };
+  return "ClientLink" in stored ? stored : { ...createSeed(), ...stored };
 };
 const loadUsers = () => read(USERS_KEY, () => DEMO_USERS);
 const currentUser = () => {
@@ -145,7 +145,19 @@ const storage = {
     }),
 };
 
+async function sharedHomes(token) {
+  const data = loadData();
+  const link = data.ClientLink.find((record) => record.token === token);
+  const profile = link && data.RelocationProfile.find(({ id }) => id === link.profile_id);
+  if (!profile) return null;
+  return data.Recommendation
+    .filter((shared) => shared.customer_email === profile.customer_email && shared.status !== "Rejected")
+    .map(({ property_id, note }) => ({ ...data.Property.find(({ id }) => id === property_id), note }))
+    .filter((home) => home.status === "Published")
+    .reverse();
+}
+
 export function createDemoBackend() {
   const entities = Object.fromEntries(Object.keys(ACCESS).map((name) => [name, entity(name)]));
-  return { entities, auth, storage };
+  return { entities, auth, storage, sharedHomes };
 }

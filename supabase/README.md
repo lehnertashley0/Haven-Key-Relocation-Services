@@ -20,6 +20,10 @@
 
 The last five were added for the admin portal. Only admins can read or change them.
 
+`listing_searches` logs what each rental listing search used, also for admins only. `reserve_listing_search` refuses a search that would pass a free allowance; the limits are in `listing_search_cap`.
+
+`client_links` (admins only) holds one private page link per client. `shared_homes(token)` is the one thing a visitor without an account can call: it returns the published homes shared with that client, and nothing about the client.
+
 ## Differences from Base44
 
 - Internal team notes are in their own admin-only table. In Base44, a client could read them through the API.
@@ -50,4 +54,4 @@ update public.profiles set role = 'admin' where email = 'person@example.com';
 
 ## Testing the rules
 
-On an empty local Postgres (never on the Supabase project), run these in order with `psql -v ON_ERROR_STOP=1 -f`: `tests/scratch-setup.sql`, the migrations in order, `tests/access-rules.sql`, `tests/admin-portal-rules.sql`. Both test files should end with `ALL PASSED`.
+On an empty local Postgres (never on the Supabase project), run these in order with `psql -v ON_ERROR_STOP=1 -f`: `tests/scratch-setup.sql`, the migrations in order, `tests/access-rules.sql`, `tests/admin-portal-rules.sql`, `tests/listing-search-rules.sql`, `tests/client-link-rules.sql`. The four rules files should end with `ALL PASSED`.

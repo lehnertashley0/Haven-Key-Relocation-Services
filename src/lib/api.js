@@ -110,3 +110,24 @@ export const listActivitiesFor = (profileId) =>
   db.entities.ClientActivity.filter({ profile_id: profileId }, { sort: "-created_date", limit: 500 });
 
 export const listSavedReplies = () => db.entities.SavedReply.list({ sort: "title", limit: 200 });
+
+/** Adds a published property to a client's dashboard and tells them about it. */
+export async function shareProperty(profile, property, { note = "", specialistName } = {}) {
+  await db.entities.Recommendation.create({
+    property_id: property.id,
+    customer_email: profile.customer_email,
+    customer_name: profile.customer_name,
+    specialist_name: specialistName || "",
+    note,
+    status: "Recommended",
+    sent_date: new Date().toISOString().slice(0, 10),
+  });
+  await db.entities.Notification.create({
+    customer_email: profile.customer_email,
+    title: "New property recommendation",
+    body: `${property.title} in ${property.city}, ${property.state} was added to your shortlist.`,
+    type: "Recommendation",
+    read: false,
+    link: "/dashboard/properties",
+  });
+}
