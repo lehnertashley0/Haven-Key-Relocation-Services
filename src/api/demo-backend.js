@@ -16,7 +16,11 @@ function read(key, fallback) {
 }
 const write = (key, value) => window.localStorage.setItem(key, JSON.stringify(value));
 
-const loadData = () => read(DATA_KEY, createSeed);
+// Data saved by an older version of the site may lack newer kinds of record.
+const loadData = () => {
+  const stored = read(DATA_KEY, createSeed);
+  return "Task" in stored ? stored : { ...createSeed(), ...stored };
+};
 const loadUsers = () => read(USERS_KEY, () => DEMO_USERS);
 const currentUser = () => {
   const id = window.localStorage.getItem(SESSION_KEY);

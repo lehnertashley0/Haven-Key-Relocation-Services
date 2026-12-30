@@ -12,6 +12,13 @@
 | Notification | `notifications` |
 | Specialist | `specialists` |
 | ContactMessage | `contact_messages` |
+| Task | `tasks` |
+| Appointment | `appointments` |
+| Partner | `partners` |
+| ClientActivity | `client_activities` |
+| SavedReply | `saved_replies` |
+
+The last five were added for the admin portal. Only admins can read or change them.
 
 ## Differences from Base44
 
@@ -44,4 +51,4 @@ update public.profiles set role = 'admin' where email = 'person@example.com';
 
 ## Testing the rules
 
-On an empty local Postgres (never on the Supabase project), run these in order with `psql -v ON_ERROR_STOP=1 -f`: `tests/scratch-setup.sql`, the migration, `tests/access-rules.sql`. The last line should be `ALL PASSED`.
+On an empty local Postgres (never on the Supabase project), run these in order with `psql -v ON_ERROR_STOP=1 -f`: `tests/scratch-setup.sql`, the migrations in order, `tests/access-rules.sql`, `tests/admin-portal-rules.sql`. Both test files should end with `ALL PASSED`.

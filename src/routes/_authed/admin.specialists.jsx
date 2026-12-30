@@ -6,7 +6,8 @@ import { db } from "@/api/client";
 import useAsync from "@/hooks/useAsync";
 import LoadingBlock from "@/components/app/LoadingBlock";
 import SpecialistFormDialog from "@/components/admin/SpecialistFormDialog";
-import { Button } from "@/components/ui/button";
+import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import { PageHeader, PrimaryButton } from "@/components/admin/parts";
 import { listProfiles, listSpecialists } from "@/lib/api";
 import { initials } from "@/lib/format";
 
@@ -19,10 +20,11 @@ function AdminSpecialists() {
   const [editing, setEditing] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
-  const { data, loading, reload } = useAsync(async () => {
+  const { version, refresh: reload } = useWorkspace();
+  const { data } = useAsync(async () => {
     const [specialists, profiles] = await Promise.all([listSpecialists(), listProfiles()]);
     return { specialists, profiles };
-  }, []);
+  }, [version]);
 
   const remove = async (specialist) => {
     try {
@@ -35,7 +37,7 @@ function AdminSpecialists() {
     }
   };
 
-  if (loading) return <LoadingBlock rows={3} />;
+  if (!data) return <LoadingBlock rows={3} />;
 
   const specialists = data?.specialists || [];
   const clientCount = (specialist) =>
@@ -45,26 +47,17 @@ function AdminSpecialists() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="eyebrow">Team</p>
-          <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
-            Relocation specialists
-          </h1>
-          <p className="mt-2 text-[12.5px] text-muted-foreground">
-            {specialists.length} specialists · assign them to clients from the client record
-          </p>
-        </div>
-        <Button
+      <PageHeader title="Specialists" subtitle={<>{specialists.length} specialists · assign them to clients from the client record</>}>
+        <PrimaryButton
+          icon={Plus}
           onClick={() => {
             setEditing(null);
             setDialogOpen(true);
           }}
-          className="shrink-0 rounded-full bg-ink px-5 text-[12.5px] text-ivory"
         >
-          <Plus className="mr-1.5 h-4 w-4" /> Add specialist
-        </Button>
-      </div>
+          Add specialist
+        </PrimaryButton>
+      </PageHeader>
 
       {specialists.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border bg-sand/30 px-6 py-12 text-center text-[12.5px] text-muted-foreground">

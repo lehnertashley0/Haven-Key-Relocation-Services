@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { db } from "@/api/client";
@@ -6,6 +6,10 @@ import { useAuth } from "@/lib/AuthContext";
 import useAsync from "@/hooks/useAsync";
 import LoadingBlock from "@/components/app/LoadingBlock";
 import MessageThread from "@/components/messaging/MessageThread";
+import { useWorkspace } from "@/components/admin/AdminWorkspace";
+import { PageHeader } from "@/components/admin/parts";
+import SavedReplies from "@/components/admin/SavedReplies";
+import { ClientLink } from "@/components/admin/WorkItems";
 import { listProfiles, listRecentMessages } from "@/lib/api";
 import { initials, relativeDate } from "@/lib/format";
 
@@ -15,13 +19,14 @@ export const Route = createFileRoute("/_authed/admin/messages")({
 
 function AdminMessages() {
   const { user } = useAuth();
+  const { version, refresh } = useWorkspace();
   const [activeEmail, setActiveEmail] = useState(null);
   const [sending, setSending] = useState(false);
 
-  const { data, loading, reload } = useAsync(async () => {
+  const { data, error } = useAsync(async () => {
     const [messages, profiles] = await Promise.all([listRecentMessages(300), listProfiles()]);
     return { messages, profiles };
-  }, []);
+  }, [version]);
 
   const conversations = useMemo(() => {
     const map = new Map();
@@ -49,6 +54,20 @@ function AdminMessages() {
     ? [...selected.messages].sort((a, b) => new Date(a.created_date) - new Date(b.created_date))
     : [];
 
+  // Opening a conversation, or answering it, marks the client's messages read.
+  const markRead = async (conversation) => {
+    const unread = conversation.messages.filter((m) => m.sender_role === "Customer" && !m.read);
+    if (!unread.length) return;
+    await Promise.all(unread.map((m) => db.entities.Message.update(m.id, { read: true }))).catch(() => {});
+    refresh();
+  };
+
+  const openEmail = activeEmail && selected?.email;
+  useEffect(() => {
+    if (openEmail) markRead(selected);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openEmail]);
+
   const send = async (body) => {
     if (!selected) return;
     setSending(true);
@@ -61,7 +80,8 @@ function AdminMessages() {
         body,
         read: false,
       });
-      reload();
+      setActiveEmail(selected.email);
+      refresh();
     } catch {
       toast.error("The message did not send.");
     } finally {
@@ -69,16 +89,12 @@ function AdminMessages() {
     }
   };
 
-  if (loading) return <LoadingBlock rows={3} />;
+  if (!data && !error) return <LoadingBlock rows={3} />;
+  if (error) return <p className="text-[13px] text-destructive">Messages could not load. Refresh the page.</p>;
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="eyebrow">Conversations</p>
-        <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
-          Client messages
-        </h1>
-      </div>
+      <PageHeader title="Messages" subtitle="Your conversations with clients" />
 
       {conversations.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border bg-sand/30 px-6 py-12 text-center text-[12.5px] text-muted-foreground">
@@ -127,8 +143,15 @@ function AdminMessages() {
                   {profile?.specialist_name ? ` · Specialist: ${profile.specialist_name}` : ""}
                 </p>
               </div>
+              {profile && (
+                <ClientLink profile={profile} className="text-[12.5px] font-medium text-ink underline underline-offset-2">
+                  Open client
+                </ClientLink>
+              )}
             </div>
             <MessageThread
+              key={selected?.email}
+              tools={(setDraft) => <SavedReplies customerName={selected?.name} onPick={setDraft} />}
               messages={thread}
               viewerRole="Specialist"
               onSend={send}

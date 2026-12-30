@@ -3,7 +3,7 @@ import { Send } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { relativeDate, initials } from "@/lib/format";
 
-export default function MessageThread({ messages, viewerRole, onSend, sending, emptyText }) {
+export default function MessageThread({ messages, viewerRole, onSend, sending, emptyText, tools }) {
   const [draft, setDraft] = useState("");
   const bottom = useRef(null);
 
@@ -58,6 +58,7 @@ export default function MessageThread({ messages, viewerRole, onSend, sending, e
       </div>
 
       <form onSubmit={submit} className="border-t border-border/70 p-3">
+        {tools && <div className="mb-2">{tools(setDraft)}</div>}
         <div className="flex items-end gap-2">
           <Textarea
             value={draft}
