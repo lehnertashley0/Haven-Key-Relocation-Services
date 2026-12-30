@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/home/Hero";
-import TrustBand from "@/components/home/TrustBand";
 import Pillars from "@/components/home/Pillars";
+import RentOrBuy from "@/components/home/RentOrBuy";
+import SampleHomes from "@/components/home/SampleHomes";
 import Steps from "@/components/home/Steps";
 import SpecialistValue from "@/components/home/SpecialistValue";
 import Audiences from "@/components/home/Audiences";
@@ -26,14 +27,14 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBand />
       <Pillars />
+      <RentOrBuy />
       <Steps />
-      <SpecialistValue />
+      <SampleHomes />
       <Audiences />
+      <SpecialistValue />
       <PromiseSection />
       <CtaBand
-        eyebrow="Begin your move"
         title="Tell us about your relocation."
         body="Your profile takes about five minutes. From there, a specialist starts researching and your private dashboard fills in."
       />

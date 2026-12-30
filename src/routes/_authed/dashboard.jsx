@@ -19,12 +19,14 @@ function DashboardLayout() {
   const { user } = useAuth();
 
   return (
-    <AppShell
-      nav={NAV}
-      label="Client dashboard"
-      actions={<NotificationBell email={user?.email} />}
-    >
-      <Outlet />
-    </AppShell>
+    <div className="client-area">
+      <AppShell
+        nav={NAV}
+        label="Client dashboard"
+        actions={<NotificationBell email={user?.email} />}
+      >
+        <Outlet />
+      </AppShell>
+    </div>
   );
 }

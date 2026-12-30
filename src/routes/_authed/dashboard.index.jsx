@@ -59,7 +59,7 @@ function CustomerOverview() {
 
   if (error) {
     return (
-      <p className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-[13px] text-destructive">
+      <p className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-[14px] text-destructive">
         We could not load your dashboard. Please refresh the page.
       </p>
     );
@@ -86,7 +86,7 @@ function CustomerOverview() {
         </p>
         <Link
           to="/dashboard/profile"
-          className="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[13.5px] font-medium text-ivory"
+          className="group mt-8 inline-flex items-center gap-2 rounded-btn bg-ink px-7 py-3.5 text-[14px] font-medium text-ivory"
         >
           Complete my relocation profile
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -104,28 +104,34 @@ function CustomerOverview() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="eyebrow">Client dashboard</p>
-          <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[36px]">
-            Welcome back, {firstName(name)}.
-          </h1>
-          <p className="mt-2 text-[13px] text-muted-foreground">
-            {[
-              placeLabel(profile.destination_city, profile.destination_state),
-              profile.move_type === "Buy" ? "Home purchase" : "Rental search",
-              budgetLabel(profile),
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
+      <div className="relative isolate overflow-hidden rounded-2xl bg-night text-ivory">
+        <img
+          src="/images/raleigh-craftsman.webp"
+          alt=""
+          width="1264"
+          height="848"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_62%]"
+        />
+        <div className="photo-shade absolute inset-0 -z-10" />
+        <div className="flex flex-col gap-6 px-6 pb-7 pt-28 sm:flex-row sm:items-end sm:justify-between sm:px-9 sm:pb-9 sm:pt-36">
+          <div>
+            <h1 className="font-heading text-[34px] font-light leading-tight sm:text-[46px]">
+              Welcome back, {firstName(name)}.
+            </h1>
+            <p className="mt-2 text-[16px] text-ivory/85">
+              {[
+                placeLabel(profile.destination_city, profile.destination_state),
+                profile.move_type === "Buy" ? "Home purchase" : "Rental search",
+                budgetLabel(profile),
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </p>
+          </div>
+          <Link to="/dashboard/profile" className="btn btn-light shrink-0 self-start sm:self-auto">
+            Edit preferences
+          </Link>
         </div>
-        <Link
-          to="/dashboard/profile"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-[12px] font-medium text-ink"
-        >
-          Edit preferences
-        </Link>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -185,7 +191,7 @@ function CustomerOverview() {
           <SpecialistCard specialist={specialist} />
 
           <div className="rounded-2xl border border-border/70 bg-card p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="text-[13px] font-medium text-muted-foreground">
               Search progress
             </p>
             <div className="mt-4">
@@ -195,25 +201,25 @@ function CustomerOverview() {
 
           <div className="rounded-2xl border border-border/70 bg-card p-6">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="text-[13px] font-medium text-muted-foreground">
                 Latest messages
               </p>
-              <Link to="/dashboard/messages" className="text-[11px] text-muted-foreground hover:text-ink">
+              <Link to="/dashboard/messages" className="text-[14px] text-muted-foreground hover:text-ink">
                 Open
               </Link>
             </div>
             {lastMessages.length === 0 ? (
-              <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
                 No messages yet. Ask your specialist anything about the market or a recommendation.
               </p>
             ) : (
               <ul className="mt-4 space-y-3">
                 {lastMessages.map((message) => (
                   <li key={message.id} className="border-b border-border/60 pb-3 last:border-b-0 last:pb-0">
-                    <p className="text-[11px] font-medium text-ink">
+                    <p className="text-[14px] font-medium text-ink">
                       {message.sender_name || message.sender_role}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">
+                    <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-muted-foreground">
                       {message.body}
                     </p>
                   </li>

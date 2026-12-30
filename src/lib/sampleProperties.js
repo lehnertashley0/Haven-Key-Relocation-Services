@@ -2,7 +2,7 @@
 // show how recommendations look — they are not real, available listings.
 
 export const heroImage =
-  "/images/hero-living-room.webp";
+  "/images/raleigh-craftsman.webp";
 
 export const sampleProperties = [
   {

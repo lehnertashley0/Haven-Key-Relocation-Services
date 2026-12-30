@@ -1,17 +1,28 @@
-// Full-screen card shared by the auth pages; it sets its own color tokens so it stays readable under any theme.
-export function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
+import BrandMark from "@/components/site/BrandMark";
+
+// The sign-in pages: a photo on one side, the form on the other. Phones get the form only.
+export function AuthLayout({ title, subtitle, footer, children }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] text-foreground">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
-            <Icon className="h-7 w-7 text-primary-foreground" aria-hidden="true" />
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-          {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
+    <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-2">
+      <div className="relative isolate hidden items-end overflow-hidden bg-night text-ivory lg:flex">
+        <img
+          src="/images/hero-living-room.webp"
+          alt=""
+          width="1264"
+          height="848"
+          className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[60%_50%]"
+        />
+        <div className="photo-shade absolute inset-0 -z-10" />
+        <p className="headline max-w-[16ch] p-12 xl:p-16">Your next home, researched for you.</p>
+      </div>
+      <div className="flex flex-col px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:px-10">
+        <BrandMark />
+        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-12">
+          <h1 className="font-heading text-[40px] font-light leading-[1.1]">{title}</h1>
+          {subtitle && <p className="mt-3 text-[16px] text-muted-foreground">{subtitle}</p>}
+          <div className="mt-9 [&_button]:rounded-[2px] [&_input]:rounded-[2px] [&_input]:bg-card">{children}</div>
+          {footer && <p className="mt-6 text-center text-sm text-muted-foreground">{footer}</p>}
         </div>
-        <div className="rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-sm">{children}</div>
-        {footer && <p className="mt-6 text-center text-sm text-muted-foreground">{footer}</p>}
       </div>
     </div>
   );

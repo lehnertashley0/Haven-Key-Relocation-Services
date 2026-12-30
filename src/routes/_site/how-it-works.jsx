@@ -88,43 +88,43 @@ function HowItWorksPage() {
       <PageHero
         eyebrow="How it works"
         title="A clear process, and a person who owns it."
-        description="Six phases from sign-up to settled. No mystery, no automated drip of listings you did not ask for."
-        image="/art/route.svg"
-        imageAlt="Illustration of a winding road with six stops leading to a new home"
+        description="No mystery, no automated drip of listings you did not ask for."
+        image="/images/portland-cottage.webp"
+        imageAlt="White cottage behind a garden of hydrangeas"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
-        <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
+      <section className="wrap py-20 lg:py-32">
+        <h2 className="headline max-w-[20ch] text-ink">Six phases, from sign-up to settled.</h2>
+        <div className="mt-14 grid gap-x-14 gap-y-14 md:grid-cols-2">
           {PHASES.map((phase, i) => (
             <div key={phase.title} className="flex gap-5">
-              <span className="font-heading text-[26px] font-light leading-none text-champagne">
+              <span className="font-heading text-[26px] font-light leading-none text-sage-deep">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className="border-l border-border/70 pl-5">
-                <h3 className="font-heading text-[21px] text-ink">{phase.title}</h3>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-deep">
+              <div className="border-l border-ink/20 pl-5">
+                <h3 className="font-heading text-[23px] text-ink">{phase.title}</h3>
+                <p className="mt-1 text-[15px] text-sage-deep">
                   {phase.lead}
                 </p>
-                <p className="mt-3 text-[13.5px] leading-[1.8] text-muted-foreground">{phase.body}</p>
+                <p className="mt-3 text-[16px] leading-[1.7] text-muted-foreground">{phase.body}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-border/70 bg-sand/50">
-        <div className="mx-auto max-w-3xl px-5 py-20 lg:px-8 lg:py-24">
-          <p className="eyebrow">Questions</p>
-          <h2 className="mt-4 font-heading text-[30px] font-light text-ink sm:text-[36px]">
+      <section className="bg-sand/70">
+        <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-32">
+          <h2 className="headline text-ink">
             Things people ask before starting
           </h2>
-          <Accordion type="single" collapsible className="mt-10">
+          <Accordion type="single" collapsible className="lg:-mt-4">
             {FAQ.map((item) => (
-              <AccordionItem key={item.q} value={item.q} className="border-border/70">
-                <AccordionTrigger className="text-left font-heading text-[16px] font-normal text-ink hover:no-underline">
+              <AccordionItem key={item.q} value={item.q} className="border-ink/20">
+                <AccordionTrigger className="text-left font-heading text-[20px] font-normal text-ink hover:no-underline">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-[13.5px] leading-[1.8] text-muted-foreground">
+                <AccordionContent className="text-[16px] leading-[1.7] text-muted-foreground">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>
@@ -133,13 +133,11 @@ function HowItWorksPage() {
         </div>
       </section>
 
-      <div className="pt-20 lg:pt-24">
-        <CtaBand
-          eyebrow="Ready when you are"
-          title="Start your relocation profile."
-          body="The profile is the most useful thing you can give us. Everything after it gets easier."
-        />
-      </div>
+      <CtaBand
+        image="/images/scottsdale-courtyard.webp"
+        title="Start your relocation profile."
+        body="The profile is the most useful thing you can give us. Everything after it gets easier."
+      />
     </>
   );
 }

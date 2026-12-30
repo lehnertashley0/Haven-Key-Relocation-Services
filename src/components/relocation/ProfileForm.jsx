@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import FieldSelect from "@/components/app/FieldSelect";
 import { listSpecialists } from "@/lib/api";
+import { clearMoveHint, readMoveHint } from "@/lib/moveHint";
 
 const PROPERTY_TYPES = [
   "Any",
@@ -72,17 +73,18 @@ function Section({ title, hint, children }) {
 
 export default function ProfileForm({ profile, user, onSaved }) {
   const navigate = useNavigate();
+  const [hint] = useState(readMoveHint);
   const [form, setForm] = useState(() => ({
     ...EMPTY,
     customer_name: profile?.customer_name || user?.full_name || "",
     phone: profile?.phone || "",
     current_city: profile?.current_city || "",
     current_state: profile?.current_state || "",
-    destination_city: profile?.destination_city || "",
-    destination_state: profile?.destination_state || "",
+    destination_city: profile?.destination_city || hint.city || "",
+    destination_state: profile?.destination_state || hint.state || "",
     preferred_zip_codes: profile?.preferred_zip_codes || "",
     relocation_date: profile?.relocation_date || "",
-    move_type: profile?.move_type || "Rent",
+    move_type: profile?.move_type || hint.moveType || "Rent",
     max_budget: profile?.max_budget ?? "",
     bedrooms: String(profile?.bedrooms ?? "2"),
     bathrooms: String(profile?.bathrooms ?? "1"),
@@ -140,6 +142,7 @@ export default function ProfileForm({ profile, user, onSaved }) {
         );
       }
 
+      clearMoveHint();
       if (onSaved) onSaved();
       else navigate({ to: "/dashboard" });
     } catch (err) {
@@ -341,7 +344,7 @@ export default function ProfileForm({ profile, user, onSaved }) {
         <Button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-ink px-8 py-6 text-[13px] font-medium text-ivory hover:bg-ink/90"
+          className="rounded-btn bg-ink px-8 py-6 text-[13px] font-medium text-ivory hover:bg-ink/90"
         >
           {saving ? "Saving…" : profile ? "Save changes" : "Submit relocation profile"}
         </Button>

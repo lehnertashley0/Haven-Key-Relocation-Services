@@ -1,135 +1,153 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import BrandMark from "@/components/site/BrandMark";
 import { useAuth } from "@/lib/AuthContext";
 
 const NAV = [
-  { label: "Home", to: "/" },
-  { label: "How It Works", to: "/how-it-works" },
-  { label: "Our Services", to: "/services" },
-  { label: "About Us", to: "/about" },
+  { label: "Rent", to: "/find-a-rental" },
+  { label: "Buy", to: "/find-a-home" },
+  { label: "How it works", to: "/how-it-works" },
+  { label: "Services", to: "/services" },
+  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
+/** Clear over the photo at the top of a page, solid once the visitor scrolls. */
 export default function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menu = useRef(null);
   const { user, isLoadingAuth, navigateToLogin, logout } = useAuth();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
-  const homeFor = user?.role === "admin" ? "/admin" : "/dashboard";
+  const signedIn = !isLoadingAuth && user;
+  const home = user?.role === "admin" ? "/admin" : "/dashboard";
+  const homeLabel = user?.role === "admin" ? "Admin portal" : "My dashboard";
+  const closeMenu = () => menu.current?.close();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(closeMenu, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-ivory/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[74px] max-w-6xl items-center justify-between gap-6 px-5 lg:px-8">
-        <BrandMark />
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled ? "border-b border-ink/10 bg-ivory text-ink" : "border-b border-transparent text-ivory"
+      }`}
+    >
+      <div className="wrap flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
+        <div className={scrolled ? "" : "[&_.text-sage-deep]:text-ivory"}>
+          <BrandMark tone={scrolled ? "dark" : "light"} />
+        </div>
 
-        <nav className="hidden items-center gap-5 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              activeProps={{ className: "text-ink" }}
-              className="text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-ink"
+              activeProps={{ className: "border-current", "aria-current": "page" }}
+              inactiveProps={{ className: "border-transparent" }}
+              className="border-b py-1 text-[15px] transition-colors hover:border-current"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          {!isLoadingAuth && user ? (
-            <>
-              <Link
-                to={homeFor}
-                className="text-[12.5px] font-medium text-ink underline decoration-champagne decoration-2 underline-offset-4"
-              >
-                {user.role === "admin" ? "Admin portal" : "My dashboard"}
-              </Link>
-              <button
-                onClick={() => logout()}
-                className="text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-ink"
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                onClick={navigateToLogin}
-                className="text-[12.5px] font-medium text-ink transition-opacity hover:opacity-70"
-              >
-                Client Login
-              </button>
-              <Link
-                to="/register"
-                className="rounded-full bg-ink px-5 py-2.5 text-[12.5px] font-medium text-ivory transition-all hover:bg-ink/90"
-              >
-                Create Account
-              </Link>
-            </>
-          )}
-        </div>
+        <div className="flex items-center gap-6">
+          <div className="hidden items-center gap-6 md:flex">
+            {signedIn ? (
+              <>
+                <button type="button" onClick={() => logout()} className="text-[15px] hover:opacity-70">
+                  Sign out
+                </button>
+                <Link to={home} className={`btn !min-h-[46px] !px-5 ${scrolled ? "btn-ink" : "btn-light"}`}>
+                  {homeLabel}
+                </Link>
+              </>
+            ) : (
+              <>
+                <button type="button" onClick={navigateToLogin} className="text-[15px] hover:opacity-70">
+                  Log in
+                </button>
+                <Link to="/register" className={`btn !min-h-[46px] !px-5 ${scrolled ? "btn-ink" : "btn-light"}`}>
+                  Create account
+                </Link>
+              </>
+            )}
+          </div>
 
-        <button
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-ink lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
-        >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center xl:hidden"
+            onClick={() => menu.current?.showModal()}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+          >
+            <Menu className="h-6 w-6" strokeWidth={1.4} />
+          </button>
+        </div>
       </div>
 
-      {open && (
-        <div className="border-t border-border/70 bg-ivory px-5 pb-6 pt-4 lg:hidden">
-          <nav className="flex flex-col">
-            {NAV.map((item) => (
+      <dialog
+        ref={menu}
+        aria-label="Menu"
+        className="site-menu m-0 h-dvh max-h-none w-screen max-w-none bg-night text-ivory"
+      >
+        <div className="wrap flex min-h-full flex-col pb-8">
+          <div className="flex h-[76px] items-center justify-end lg:h-[88px]">
+            <button
+              type="button"
+              autoFocus
+              onClick={closeMenu}
+              aria-label="Close menu"
+              className="-mr-2 flex h-11 w-11 items-center justify-center"
+            >
+              <X className="h-6 w-6" strokeWidth={1.4} />
+            </button>
+          </div>
+          <nav aria-label="Main" className="flex flex-1 flex-col justify-center">
+            {[{ label: "Home", to: "/" }, ...NAV].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                onClick={() => setOpen(false)}
-                className="border-b border-border/50 py-3 font-heading text-[17px] text-ink"
+                onClick={closeMenu}
+                activeOptions={{ exact: true }}
+                activeProps={{ className: "text-champagne", "aria-current": "page" }}
+                className="py-2 font-heading text-[clamp(1.9rem,6.2svh,3.25rem)] font-light leading-tight tracking-[-0.02em]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-5 flex flex-col gap-2.5">
-            {!isLoadingAuth && user ? (
+          <div className="mt-8 grid grid-cols-2 gap-3 md:hidden">
+            {signedIn ? (
               <>
-                <Link
-                  to={homeFor}
-                  onClick={() => setOpen(false)}
-                  className="rounded-full bg-ink px-5 py-3 text-center text-[13px] font-medium text-ivory"
-                >
-                  {user.role === "admin" ? "Admin portal" : "My dashboard"}
-                </Link>
-                <button
-                  onClick={() => logout()}
-                  className="rounded-full border border-border px-5 py-3 text-[13px] font-medium text-ink"
-                >
+                <button type="button" onClick={() => logout()} className="btn btn-line !px-3">
                   Sign out
                 </button>
+                <Link to={home} onClick={closeMenu} className="btn btn-light !px-3">
+                  {homeLabel}
+                </Link>
               </>
             ) : (
               <>
-                <button
-                  onClick={navigateToLogin}
-                  className="rounded-full border border-border px-5 py-3 text-[13px] font-medium text-ink"
-                >
-                  Client Login
+                <button type="button" onClick={navigateToLogin} className="btn btn-line !px-3">
+                  Log in
                 </button>
-                <Link
-                  to="/register"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full bg-ink px-5 py-3 text-center text-[13px] font-medium text-ivory"
-                >
-                  Create Account
+                <Link to="/register" onClick={closeMenu} className="btn btn-light !px-3">
+                  Create account
                 </Link>
               </>
             )}
           </div>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }

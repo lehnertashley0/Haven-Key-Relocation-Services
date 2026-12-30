@@ -51,26 +51,25 @@ function FindHomePage() {
         imageAlt="Colonial home exterior"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
+      <section className="wrap py-20 lg:py-32">
         <div className="max-w-2xl">
-          <p className="eyebrow">The purchase concierge</p>
-          <h2 className="mt-4 font-heading text-[30px] font-light leading-[1.14] text-ink sm:text-[38px]">
+          <h2 className="headline text-ink">
             Research first. Representation where it matters.
           </h2>
         </div>
 
         <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {STAGES.map((stage, i) => (
-            <div key={stage.title} className="border-t border-ink/15 pt-6">
-              <span className="font-heading text-[13px] text-champagne">0{i + 1}</span>
-              <h3 className="mt-2 font-heading text-[20px] text-ink">{stage.title}</h3>
-              <p className="mt-3 text-[13.5px] leading-[1.75] text-muted-foreground">{stage.body}</p>
+            <div key={stage.title} className="border-t border-ink/20 pt-6">
+              <span className="font-heading text-[17px] text-sage-deep">0{i + 1}</span>
+              <h3 className="mt-2 font-heading text-[23px] text-ink">{stage.title}</h3>
+              <p className="mt-3 text-[16px] leading-[1.7] text-muted-foreground">{stage.body}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 rounded-2xl border border-border/70 bg-card p-7">
-          <p className="text-[13px] leading-[1.8] text-ink/80">
+        <div className="mt-14 border border-ink/20 bg-card p-7">
+          <p className="text-[16px] leading-[1.7] text-ink/80">
             <span className="font-medium text-ink">A note on representation.</span> Haven &amp; Key
             is a relocation research and concierge service, not a brokerage. Where a licensed agent
             is required for showings, offers or negotiation, we work alongside one in your
@@ -79,21 +78,20 @@ function FindHomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border/70 bg-sand/50">
-        <div className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
+      <section className="bg-sand/70">
+        <div className="wrap py-20 lg:py-32">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Sample cards</p>
-              <h2 className="mt-3 font-heading text-[28px] font-light text-ink sm:text-[34px]">
+              <h2 className="headline text-ink">
                 How a purchase recommendation looks
               </h2>
             </div>
             <Link
               to="/register"
-              className="group inline-flex items-center gap-2 text-[13px] font-medium text-ink"
+              className="link-line shrink-0 self-start text-ink"
             >
               Start my purchase profile
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -102,19 +100,16 @@ function FindHomePage() {
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>
-          <p className="mt-8 max-w-2xl text-[12px] leading-relaxed text-muted-foreground">
+          <p className="mt-8 max-w-2xl text-[15px] leading-[1.65] text-muted-foreground">
             Illustrative examples only — not available listings, and not an offer to sell.
           </p>
         </div>
       </section>
 
-      <div className="pt-20 lg:pt-24">
-        <CtaBand
-          eyebrow="Purchases"
-          title="Start with a market, not a mortgage."
-          body="Tell us where you are considering and what you can spend. We will tell you honestly what that buys."
-        />
-      </div>
+      <CtaBand
+        title="Start with a market, not a mortgage."
+        body="Tell us where you are considering and what you can spend. We will tell you honestly what that buys."
+      />
     </>
   );
 }

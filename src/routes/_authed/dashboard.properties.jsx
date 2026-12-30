@@ -72,7 +72,7 @@ function RecommendedProperties() {
             Your property shortlist
           </h1>
           {profile && (
-            <p className="mt-2 text-[12.5px] text-muted-foreground">
+            <p className="mt-2 text-[14px] text-muted-foreground">
               {profile.move_type === "Rent" ? "Rental" : "Purchase"} search in{" "}
               {placeLabel(profile.destination_city, profile.destination_state) || "your new city"} · {recommendations.length}{" "}
               {recommendations.length === 1 ? "recommendation" : "recommendations"}
@@ -85,7 +85,7 @@ function RecommendedProperties() {
               <TabsTrigger
                 key={item.value}
                 value={item.value}
-                className="rounded-full px-3.5 py-1.5 text-[11.5px] data-[state=active]:bg-card data-[state=active]:text-ink"
+                className="rounded-full px-3.5 py-1.5 text-[14px] data-[state=active]:bg-card data-[state=active]:text-ink"
               >
                 {item.label}
               </TabsTrigger>
@@ -119,7 +119,7 @@ function RecommendedProperties() {
         </div>
       )}
 
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
+      <p className="text-[14px] leading-relaxed text-muted-foreground">
         Sample records are labelled and are not real listings. Availability is confirmed by your
         specialist before you act on a property.
       </p>
