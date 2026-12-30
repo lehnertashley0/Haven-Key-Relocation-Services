@@ -13,6 +13,7 @@ export const Route = createFileRoute("/_site/cookies")({
 const ESSENTIAL = [
   ["Sign-in", "Keeps you signed in to your account", "Until you log out or clear it"],
   ["Cookie choice", "Remembers your answer, so we do not keep asking", "12 months"],
+  ["Where you are moving", "Carries the city and rent-or-buy choice you enter on the home page into your relocation profile", "Until you save your profile or close the tab"],
   ["Scroll position", "Returns you to the same place when you go back a page", "Until you close the tab"],
 ];
 
