@@ -61,7 +61,8 @@ function CookiesPage() {
           cookie, and the code it uses to recognize a repeat visit is discarded after 24 hours.
         </p>
         <p>
-          We do not count visits to sign-in pages, your dashboard, or anything you type. If you
+          We do not count visits to sign-in pages, your dashboard or private links we send you, and we do not
+          record anything you type. If you
           decline, the statistics code is not loaded.
         </p>
         <p>We do not use advertising cookies or social media trackers.</p>

@@ -92,6 +92,12 @@ function PrivacyPage() {
           including the administrators who support the service. Other clients cannot see them.
         </p>
         <p>
+          We may also send you a private link to a page with the homes we picked for you and our
+          notes on them. It opens without signing in, so anyone who has the link can see that page.
+          It does not show your name or contact details. Share it only with people you trust, and ask
+          us if you want it turned off.
+        </p>
+        <p>
           We share your details with a real estate agent, landlord, property manager or mover only
           when you ask us to or agree to it, for example to arrange a tour or request an application. We may also disclose information when the law requires
           it, to protect someone&rsquo;s safety or rights, or to a new owner if the business is sold, who

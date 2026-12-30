@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { saveCookieChoice, statisticsAllowed, useCookieChoice } from "@/lib/cookieChoice";
 
 // Pages whose address can hold a client's details or a one-time code are never counted.
-const PRIVATE_PAGES = /^\/(admin|dashboard|login|register|forgot-password|reset-password)(\/|$)/;
+const PRIVATE_PAGES = /^\/(admin|dashboard|homes|login|register|forgot-password|reset-password)(\/|$)/;
 
 // Runs before every page view is sent, so a withdrawn choice takes effect at once.
 function onlyPublicPages(event) {
