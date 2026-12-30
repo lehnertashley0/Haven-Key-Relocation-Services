@@ -50,7 +50,16 @@ function RefundsPage() {
         </ul>
         <p>
           Work we have completed is not refundable just because you chose a different home or your
-          plans changed.
+          plans changed, except for the rental searches described next.
+        </p>
+      </Section>
+
+      <Section title="Rental searches">
+        <p>
+          Some states, including California, New York and North Carolina, have their own rules for
+          fees paid to find a rental. They can require most or all of the fee to be refunded if you do
+          not rent a home through the service, even when the search itself is finished. Where those
+          rules apply to you, we follow them instead of the terms above.
         </p>
       </Section>
 
@@ -72,8 +81,7 @@ function RefundsPage() {
 
       <Section title="Your legal rights">
         <p>
-          Some states give you refund or cancellation rights for rental search and other services.
-          Nothing here, or in our{" "}
+          Your state may give you other refund or cancellation rights. Nothing here, or in our{" "}
           <Link to="/terms" className="font-medium text-ink underline underline-offset-4">
             Terms &amp; Conditions
           </Link>
