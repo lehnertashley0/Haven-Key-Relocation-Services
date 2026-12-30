@@ -23,10 +23,10 @@ function ContactPage() {
         eyebrow="Contact"
         title="Tell us about your move."
         description="Whether you are weighing two cities or already have a start date, we are glad to talk it through before you commit to anything."
-        image="/art/front-door.svg"
-        imageAlt="Illustration of a welcoming front door with lit porch lamps"
+        image="/images/house-garden.webp"
+        imageAlt="White house with a deep porch and potted flowers"
       />
-      <section className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
+      <section className="wrap py-20 lg:py-32">
         <ContactForm />
       </section>
     </>

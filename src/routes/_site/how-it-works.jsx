@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import JourneyScene from "@/components/site/JourneyScene";
 import PageHero from "@/components/site/PageHero";
 import CtaBand from "@/components/site/CtaBand";
 import {
@@ -8,6 +9,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+import { JOURNEY } from "@/lib/journey";
+
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
     meta: [
@@ -15,45 +18,12 @@ export const Route = createFileRoute("/_site/how-it-works")({
       {
         name: "description",
         content:
-          "From relocation profile to keys in hand: how a Haven & Key specialist researches, recommends and coordinates your move.",
+          "Tell us what you need, we search and book your tours, then you apply and get your keys. How Haven & Key works, step by step.",
       },
     ],
   }),
   component: HowItWorksPage,
 });
-
-const PHASES = [
-  {
-    title: "Create your account",
-    lead: "Two minutes.",
-    body: "Sign up, confirm your email, and you land in your private dashboard. Nothing is shared with anyone but your assigned specialist.",
-  },
-  {
-    title: "Complete the relocation profile",
-    lead: "Five minutes.",
-    body: "Destination, relocation date, rent or buy, budget, bedrooms and bathrooms, property type, square footage, pets, parking, neighborhoods and anything else that matters. You can edit it any time.",
-  },
-  {
-    title: "Get matched with a specialist",
-    lead: "Within one business day.",
-    body: "A named specialist is assigned to your search. They introduce themselves in your message thread and confirm the priorities before research begins.",
-  },
-  {
-    title: "Research and recommendations",
-    lead: "Ongoing.",
-    body: "Your specialist researches the market, verifies availability, and publishes property cards to your dashboard with a note on why each one fits. You are notified as new cards arrive.",
-  },
-  {
-    title: "Your decisions, tracked",
-    lead: "At your pace.",
-    body: "Save the ones you like, pass on the ones you do not, and ask questions in the thread. Your dashboard keeps a running record of your search progress.",
-  },
-  {
-    title: "Coordinate the next steps",
-    lead: "Until you are settled.",
-    body: "Tour scheduling, application or offer questions, and the handoffs between them — all coordinated through your specialist.",
-  },
-];
 
 const FAQ = [
   {
@@ -62,7 +32,7 @@ const FAQ = [
   },
   {
     q: "Are you a real estate brokerage?",
-    a: "No. We are an independent relocation research and concierge service. For purchases, showings, offers and negotiation we coordinate with a licensed real estate agent in your destination market.",
+    a: "No. We search for rentals, book tours and help you get the application. The property or its leasing office handles the approval and the lease directly with you.",
   },
   {
     q: "How do you choose the properties you recommend?",
@@ -87,44 +57,41 @@ function HowItWorksPage() {
     <>
       <PageHero
         eyebrow="How it works"
-        title="A clear process, and a person who owns it."
-        description="Six phases from sign-up to settled. No mystery, no automated drip of listings you did not ask for."
-        image="/art/route.svg"
-        imageAlt="Illustration of a winding road with six stops leading to a new home"
+        title="You tell us the city. We do the legwork."
+        description="Four steps, one person, and no automated drip of listings you did not ask for."
+        image="/images/sunny-street.webp"
+        imageAlt="Quiet street of homes under a bright blue sky"
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-24">
-        <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
-          {PHASES.map((phase, i) => (
-            <div key={phase.title} className="flex gap-5">
-              <span className="font-heading text-[26px] font-light leading-none text-champagne">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="border-l border-border/70 pl-5">
-                <h3 className="font-heading text-[21px] text-ink">{phase.title}</h3>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-deep">
-                  {phase.lead}
-                </p>
-                <p className="mt-3 text-[13.5px] leading-[1.8] text-muted-foreground">{phase.body}</p>
+      <section className="wrap py-20 lg:py-32">
+        <ol className="space-y-20 lg:space-y-32">
+          {JOURNEY.map((step, i) => (
+            <li key={step.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
+              <JourneyScene id={step.id} className={i % 2 ? "lg:order-2" : ""} />
+              <div>
+                <h2 className="headline text-ink">
+                  <span className="text-sage-deep">{i + 1}.</span> {step.title}
+                </h2>
+                <p className="prose-lg mt-6 max-w-[52ch] text-ink/85">{step.body}</p>
+                <p className="mt-4 max-w-[56ch] text-[16px] leading-[1.7] text-muted-foreground">{step.detail}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="border-y border-border/70 bg-sand/50">
-        <div className="mx-auto max-w-3xl px-5 py-20 lg:px-8 lg:py-24">
-          <p className="eyebrow">Questions</p>
-          <h2 className="mt-4 font-heading text-[30px] font-light text-ink sm:text-[36px]">
+      <section className="bg-sand/70">
+        <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-32">
+          <h2 className="headline text-ink">
             Things people ask before starting
           </h2>
-          <Accordion type="single" collapsible className="mt-10">
+          <Accordion type="single" collapsible className="lg:-mt-4">
             {FAQ.map((item) => (
-              <AccordionItem key={item.q} value={item.q} className="border-border/70">
-                <AccordionTrigger className="text-left font-heading text-[16px] font-normal text-ink hover:no-underline">
+              <AccordionItem key={item.q} value={item.q} className="border-ink/20">
+                <AccordionTrigger className="text-left font-heading text-[20px] font-normal text-ink hover:no-underline">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-[13.5px] leading-[1.8] text-muted-foreground">
+                <AccordionContent className="text-[16px] leading-[1.7] text-muted-foreground">
                   {item.a}
                 </AccordionContent>
               </AccordionItem>
@@ -133,13 +100,11 @@ function HowItWorksPage() {
         </div>
       </section>
 
-      <div className="pt-20 lg:pt-24">
-        <CtaBand
-          eyebrow="Ready when you are"
-          title="Start your relocation profile."
-          body="The profile is the most useful thing you can give us. Everything after it gets easier."
-        />
-      </div>
+      <CtaBand
+        image="/images/living-green.webp"
+        title="Start your relocation profile."
+        body="The profile is the most useful thing you can give us. Everything after it gets easier."
+      />
     </>
   );
 }

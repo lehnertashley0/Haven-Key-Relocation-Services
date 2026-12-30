@@ -23,7 +23,7 @@ function RelocationProfilePage() {
         <h1 className="mt-3 font-heading text-[30px] font-light leading-tight text-ink sm:text-[34px]">
           {profile ? "Your preferences" : "Tell us about your move"}
         </h1>
-        <p className="mt-3 max-w-xl text-[13.5px] leading-[1.8] text-muted-foreground">
+        <p className="mt-3 max-w-xl text-[14px] leading-[1.8] text-muted-foreground">
           The more precise this is, the better your recommendations. You can update it at any time
           and your specialist sees the changes immediately.
         </p>
