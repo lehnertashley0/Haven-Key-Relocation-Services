@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import PropertyCard from "@/components/site/PropertyCard";
 import CtaBand from "@/components/site/CtaBand";
+import { JOURNEY } from "@/lib/journey";
 import { sampleProperties } from "@/lib/sampleProperties";
 
 export const Route = createFileRoute("/_site/find-a-rental")({
@@ -27,16 +28,7 @@ const INCLUDED = [
   "One private thread for questions, saves and next steps",
 ];
 
-const TIMELINE = [
-  { label: "Profile", detail: "Destination, budget, bedrooms, pets, parking, must-haves." },
-  { label: "Research", detail: "Your specialist builds a vetted shortlist, not a data dump." },
-  { label: "Review", detail: "Save, pass or ask questions on each property card." },
-  { label: "Coordinate", detail: "Tour scheduling, application questions, lease details." },
-];
-
 function FindRentalPage() {
-  const rentals = sampleProperties.filter((p) => p.listing_type === "Rent");
-
   return (
     <>
       <PageHero
@@ -76,12 +68,12 @@ function FindRentalPage() {
           </ul>
         </div>
 
-        <div className="mt-16 grid gap-x-8 gap-y-8 border-t border-ink/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {TIMELINE.map((step, i) => (
-            <div key={step.label}>
-              <span className="font-heading text-[17px] text-sage-deep">0{i + 1}</span>
-              <h3 className="mt-2 font-heading text-[23px] text-ink">{step.label}</h3>
-              <p className="mt-2 text-[16px] leading-[1.7] text-muted-foreground">{step.detail}</p>
+        <div className="mt-16 grid gap-x-8 gap-y-10 border-t border-ink/20 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {JOURNEY.map((step, i) => (
+            <div key={step.id}>
+              <span className="font-heading text-[17px] text-sage-deep">{i + 1}.</span>
+              <h3 className="mt-2 font-heading text-[23px] text-ink">{step.title}</h3>
+              <p className="mt-2 text-[16px] leading-[1.7] text-muted-foreground">{step.body}</p>
             </div>
           ))}
         </div>
@@ -102,7 +94,7 @@ function FindRentalPage() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {rentals.map((property) => (
+            {sampleProperties.slice(0, 3).map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>

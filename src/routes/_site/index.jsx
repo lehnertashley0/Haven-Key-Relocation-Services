@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/home/Hero";
 import Pillars from "@/components/home/Pillars";
-import RentOrBuy from "@/components/home/RentOrBuy";
+import HomeTypes from "@/components/home/HomeTypes";
 import SampleHomes from "@/components/home/SampleHomes";
 import Steps from "@/components/home/Steps";
 import SpecialistValue from "@/components/home/SpecialistValue";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_site/")({
       {
         name: "description",
         content:
-          "A nationwide relocation and housing concierge. A dedicated relocation specialist researches the market around your requirements, prepares personalized recommendations, and guides your move.",
+          "A nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move.",
       },
     ],
   }),
@@ -28,7 +28,7 @@ function HomePage() {
     <>
       <Hero />
       <Pillars />
-      <RentOrBuy />
+      <HomeTypes />
       <Steps />
       <SampleHomes />
       <Audiences />

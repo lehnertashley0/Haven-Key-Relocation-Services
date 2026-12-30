@@ -3,7 +3,6 @@ import BrandMark from "@/components/site/BrandMark";
 
 const EXPLORE = [
   { label: "Find a Rental", to: "/find-a-rental" },
-  { label: "Find a Home to Buy", to: "/find-a-home" },
   { label: "How It Works", to: "/how-it-works" },
   { label: "Services", to: "/services" },
 ];
@@ -23,8 +22,8 @@ export default function SiteFooter() {
           <div>
             <BrandMark tone="light" />
             <p className="mt-7 max-w-[40ch] text-[16px] leading-[1.7] text-ivory/75">
-              A nationwide relocation and housing concierge. We research the market, vet the
-              options, and stay with you through the move — rentals and home purchases alike.
+              A nationwide rental search and relocation service. We find the places, book the tours,
+              and stay with you until you have your keys.
             </p>
             <p className="mt-6 text-[15px] text-champagne">
               Serving all 50 states

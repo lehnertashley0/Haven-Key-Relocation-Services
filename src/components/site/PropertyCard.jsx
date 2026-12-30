@@ -15,7 +15,7 @@ export default function PropertyCard({ property, tone = "light", showNote }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out motion-safe:group-hover:scale-105"
         />
         <span className="absolute left-0 top-0 bg-night/85 px-3 py-1.5 text-[13px] text-ivory">
-          Sample {property.listing_type === "Rent" ? "rental" : "purchase"}
+          Sample rental
         </span>
       </div>
 

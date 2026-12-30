@@ -9,7 +9,7 @@ const PILLARS = [
   },
   {
     title: "Guidance through every step",
-    body: "Availability checks, neighborhood context, lease or offer coordination, and honest advice when a market does not match.",
+    body: "Availability checks, neighborhood context, tour booking, and honest advice when a market does not match.",
   },
 ];
 

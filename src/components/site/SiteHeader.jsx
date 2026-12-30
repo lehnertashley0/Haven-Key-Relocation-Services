@@ -5,8 +5,7 @@ import BrandMark from "@/components/site/BrandMark";
 import { useAuth } from "@/lib/AuthContext";
 
 const NAV = [
-  { label: "Rent", to: "/find-a-rental" },
-  { label: "Buy", to: "/find-a-home" },
+  { label: "Find a rental", to: "/find-a-rental" },
   { label: "How it works", to: "/how-it-works" },
   { label: "Services", to: "/services" },
   { label: "About", to: "/about" },

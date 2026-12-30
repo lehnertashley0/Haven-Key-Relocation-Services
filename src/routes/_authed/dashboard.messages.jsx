@@ -90,7 +90,7 @@ function CustomerMessages() {
             <ul className="mt-3 space-y-2.5 text-[14px] leading-relaxed text-muted-foreground">
               <li>Which neighborhoods fit my budget and commute?</li>
               <li>Can you research more options in a specific ZIP?</li>
-              <li>What is the lease or offer timeline in this market?</li>
+              <li>What is the lease timeline in this market?</li>
               <li>Are there pet-friendly buildings I should know about?</li>
             </ul>
           </div>

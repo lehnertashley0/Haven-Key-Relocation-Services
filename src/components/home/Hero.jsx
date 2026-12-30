@@ -24,7 +24,7 @@ export default function Hero() {
         <div className="hero-rise mt-9" style={{ "--delay": "240ms" }}>
           <MoveBar />
           <p className="mt-5 text-[15px] text-ivory/75">
-            Free to start, and it takes about five minutes.{" "}
+            Your profile is free and takes about five minutes.{" "}
             <Link to="/how-it-works" className="text-ivory underline underline-offset-4 hover:opacity-80">
               See how it works
             </Link>

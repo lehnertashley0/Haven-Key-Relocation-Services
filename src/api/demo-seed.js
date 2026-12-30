@@ -28,7 +28,7 @@ const SPECIALISTS = [
     title: "Relocation Specialist — West",
     email: "daniel@havenandkey.com",
     phone: "(720) 555-0198",
-    bio: "I focus on mountain-west purchases and rentals, with a soft spot for first-time buyers relocating for work. I will tell you when a market is overpriced.",
+    bio: "I focus on mountain-west rentals, with a soft spot for people relocating for work. I will tell you when a market is overpriced.",
     regions: ["Mountain West", "Pacific Northwest"],
   },
   {
@@ -158,8 +158,8 @@ const PROFILES = [
     destination_state: "CO",
     preferred_zip_codes: "80218, 80206",
     relocation_date: "2027-01-20",
-    move_type: "Buy",
-    max_budget: 650000,
+    move_type: "Rent",
+    max_budget: 3300,
     bedrooms: 3,
     bathrooms: 2,
     property_type: "Townhome",
@@ -172,7 +172,7 @@ const PROFILES = [
     specialist_id: "specialist-daniel",
     specialist_name: "Daniel Okafor",
     stage: "In research",
-    admin_notes: "Sample record for demonstration. Pre-approved, targeting a spring close.",
+    admin_notes: "Sample record for demonstration. Wants a 12-month lease.",
   },
   {
     id: "profile-reyes",

@@ -121,7 +121,7 @@ function CustomerOverview() {
             <p className="mt-2 text-[16px] text-ivory/85">
               {[
                 placeLabel(profile.destination_city, profile.destination_state),
-                profile.move_type === "Buy" ? "Home purchase" : "Rental search",
+                "Rental search",
                 budgetLabel(profile),
               ]
                 .filter(Boolean)
@@ -170,7 +170,6 @@ function CustomerOverview() {
           {recent.length === 0 ? (
             <EmptyState
               icon={Sparkles}
-              art="/art/step-research.svg"
               title="Your first recommendations are on the way"
               body="Your specialist is researching your destination market. You will be notified as soon as properties are added to your dashboard."
             />

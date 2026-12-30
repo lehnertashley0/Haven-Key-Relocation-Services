@@ -4,26 +4,26 @@ import { ArrowRight } from "lucide-react";
 const PATHS = [
   {
     to: "/find-a-rental",
-    title: "Find a rental",
-    body: "A shortlist with availability checked, pets and parking confirmed.",
+    title: "Apartments",
+    body: "Communities and buildings across your new city, with pets and parking checked first.",
     image: "/images/charlotte-skyline.webp",
     position: "object-[40%_50%]",
   },
   {
-    to: "/find-a-home",
-    title: "Find a home to buy",
-    body: "Market research first, then a licensed local agent when it counts.",
+    to: "/find-a-rental",
+    title: "Rental homes",
+    body: "Houses and townhomes, when you need the yard, the garage or the extra room.",
     image: "/images/fairfax-colonial.webp",
     position: "object-[52%_50%]",
   },
 ];
 
-export default function RentOrBuy() {
+export default function HomeTypes() {
   return (
-    <section aria-label="Rent or buy" className="grid gap-1 bg-ivory md:grid-cols-2">
+    <section aria-label="What we search for" className="grid gap-1 bg-ivory md:grid-cols-2">
       {PATHS.map(({ to, title, body, image, position }) => (
         <Link
-          key={to}
+          key={title}
           to={to}
           className="group relative isolate flex min-h-[70svh] items-end overflow-hidden bg-night text-ivory lg:min-h-[86svh]"
         >

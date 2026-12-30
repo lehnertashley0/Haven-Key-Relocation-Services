@@ -7,13 +7,13 @@ import { saveMoveHint } from "@/lib/moveHint";
 /** Starts a relocation profile from two answers, which are filled in for the client later. */
 export default function MoveBar() {
   const [place, setPlace] = useState("");
-  const [moveType, setMoveType] = useState("Rent");
+  const [homeType, setHomeType] = useState("Apartment");
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const start = (event) => {
     event.preventDefault();
-    saveMoveHint({ place, moveType });
+    saveMoveHint({ place, homeType });
     if (user) navigate({ to: "/dashboard/profile" });
     else navigate({ to: "/register", search: { returnTo: "/dashboard/profile" } });
   };
@@ -35,18 +35,18 @@ export default function MoveBar() {
       </label>
 
       <fieldset className="flex border border-ivory/25">
-        <legend className="sr-only">Rent or buy</legend>
-        {["Rent", "Buy"].map((option) => (
+        <legend className="sr-only">Apartment or house</legend>
+        {["Apartment", "House"].map((option) => (
           <label
             key={option}
             className="flex min-h-[52px] flex-1 cursor-pointer items-center justify-center px-6 text-[15px] text-ivory/80 transition-colors has-[:checked]:bg-ivory/20 has-[:checked]:text-ivory has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-champagne"
           >
             <input
               type="radio"
-              name="move-type"
+              name="home-type"
               value={option}
-              checked={moveType === option}
-              onChange={() => setMoveType(option)}
+              checked={homeType === option}
+              onChange={() => setHomeType(option)}
               className="sr-only"
             />
             {option}

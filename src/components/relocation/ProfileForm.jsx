@@ -84,11 +84,11 @@ export default function ProfileForm({ profile, user, onSaved }) {
     destination_state: profile?.destination_state || hint.state || "",
     preferred_zip_codes: profile?.preferred_zip_codes || "",
     relocation_date: profile?.relocation_date || "",
-    move_type: profile?.move_type || hint.moveType || "Rent",
+    move_type: profile?.move_type || "Rent",
     max_budget: profile?.max_budget ?? "",
     bedrooms: String(profile?.bedrooms ?? "2"),
     bathrooms: String(profile?.bathrooms ?? "1"),
-    property_type: profile?.property_type || "Any",
+    property_type: profile?.property_type || hint.propertyType || "Any",
     min_sqft: profile?.min_sqft ?? "",
     has_pets: profile?.has_pets ?? false,
     pet_details: profile?.pet_details || "",
@@ -208,32 +208,19 @@ export default function ProfileForm({ profile, user, onSaved }) {
         </div>
       </Section>
 
-      <Section title="Rent or buy" hint="This sets the kind of research your specialist does.">
-        <div className="space-y-2">
-          <Label>I am looking to</Label>
-          <FieldSelect
-            value={form.move_type}
-            onChange={(value) => setForm((prev) => ({ ...prev, move_type: value }))}
-            options={["Rent", "Buy"]}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="max_budget">
-            Maximum budget {form.move_type === "Rent" ? "(per month)" : "(purchase price)"}
-          </Label>
+      <Section title="The home itself" hint="Minimums are fine. We can flex upward if the market requires it.">
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="max_budget">Maximum rent per month</Label>
           <Input
             id="max_budget"
             type="number"
             min="0"
             value={form.max_budget}
             onChange={set("max_budget")}
-            placeholder={form.move_type === "Rent" ? "3000" : "650000"}
+            placeholder="3000"
             required
           />
         </div>
-      </Section>
-
-      <Section title="The home itself" hint="Minimums are fine — we can flex upward if the market requires it.">
         <div className="space-y-2">
           <Label>Bedrooms</Label>
           <FieldSelect

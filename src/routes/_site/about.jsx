@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/about")({
       {
         name: "description",
         content:
-          "Haven & Key is an independent nationwide relocation and housing concierge, preparing to launch with a small team of dedicated relocation specialists.",
+          "Haven & Key is an independent nationwide rental search and relocation service, preparing to launch with a small team of dedicated relocation specialists.",
       },
     ],
   }),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_site/about")({
 const VALUES = [
   {
     title: "Candour over optimism",
-    body: "If your budget does not buy what you are hoping for in a market, you will hear it early, with alternatives.",
+    body: "If your budget does not cover what you are hoping for in a market, you will hear it early, with alternatives.",
   },
   {
     title: "One person, accountable",
@@ -40,8 +40,8 @@ function AboutPage() {
     <>
       <PageHero
         eyebrow="About us"
-        title="An independent concierge for one of life's biggest moves."
-        description="Haven & Key is a new, independent relocation and housing concierge serving clients nationwide. We are preparing to launch with a small team of specialists and a deliberately human process."
+        title="An independent team for one of life's biggest moves."
+        description="Haven & Key is a new, independent rental search and relocation service serving clients nationwide. We are preparing to launch with a small team of specialists and a deliberately human process."
         image="/images/hero-living-room.webp"
         imageAlt="Sunlit living room in a newly found home"
       />
@@ -82,10 +82,10 @@ function AboutPage() {
       </section>
 
       <img
-        src="/art/street.svg"
-        alt="Illustration of a moving van arriving on a street of houses"
+        src="/images/denver-townhome.webp"
+        alt="Bright open kitchen with an island and wide windows"
         loading="lazy"
-        className="aspect-[4/3] w-full object-cover object-bottom sm:aspect-[21/10]"
+        className="aspect-[4/3] w-full object-cover sm:aspect-[21/10]"
       />
 
       <section className="bg-night text-ivory">

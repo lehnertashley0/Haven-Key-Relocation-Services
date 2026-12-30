@@ -73,7 +73,7 @@ function RecommendedProperties() {
           </h1>
           {profile && (
             <p className="mt-2 text-[14px] text-muted-foreground">
-              {profile.move_type === "Rent" ? "Rental" : "Purchase"} search in{" "}
+              Rental search in{" "}
               {placeLabel(profile.destination_city, profile.destination_state) || "your new city"} · {recommendations.length}{" "}
               {recommendations.length === 1 ? "recommendation" : "recommendations"}
             </p>
@@ -97,7 +97,6 @@ function RecommendedProperties() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={Home}
-          art={tab === "all" ? "/art/step-research.svg" : undefined}
           title={tab === "all" ? "No recommendations yet" : "Nothing here yet"}
           body={
             tab === "all"
