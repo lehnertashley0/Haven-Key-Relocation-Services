@@ -59,8 +59,8 @@ function HowItWorksPage() {
         eyebrow="How it works"
         title="You tell us the city. We do the legwork."
         description="Four steps, one person, and no automated drip of listings you did not ask for."
-        image="/images/house-porch.webp"
-        imageAlt="House with a wide front porch and a flowering tree"
+        image="/images/sunny-street.webp"
+        imageAlt="Quiet street of homes under a bright blue sky"
       />
 
       <section className="wrap py-20 lg:py-32">

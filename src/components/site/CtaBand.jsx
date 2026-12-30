@@ -5,7 +5,7 @@ import PhotoPanel from "@/components/site/PhotoPanel";
 export default function CtaBand({
   title = "Let's find your next home.",
   body = "Create your profile in a few minutes. A relocation specialist takes it from there.",
-  image = "/images/house-porch.webp",
+  image = "/images/entryway.webp",
   imagePosition,
 }) {
   return (
