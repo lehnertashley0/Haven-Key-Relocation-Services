@@ -10,11 +10,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Haven & Key — Nationwide Relocation & Housing Concierge" },
+      { title: "Haven & Key Relocation Services" },
       {
         name: "description",
         content:
-          "Haven & Key is a nationwide relocation and housing concierge. A dedicated specialist researches rentals and homes for sale, vets the options, and guides your move from first question to keys in hand.",
+          "Haven & Key is a nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move until you have your keys.",
       },
       { name: "theme-color", content: "#525d4b" },
       { property: "og:site_name", content: "Haven & Key" },
