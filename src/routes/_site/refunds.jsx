@@ -21,9 +21,10 @@ function RefundsPage() {
 
       <Section title="When you pay">
         <p>
-          We give you the scope of work and the exact cost in writing before any paid work begins.
-          Nothing is charged automatically, nothing renews by itself, and this website does not
-          currently take payments.
+          We give you the scope and the exact cost in writing first. You then pay for the package you
+          choose, and we start searching and sharing homes with you. If the law in your state says a
+          fee can only be charged later, we follow that. Nothing is charged automatically, nothing
+          renews by itself, and this website does not currently take payments.
         </p>
       </Section>
 
@@ -37,10 +38,10 @@ function RefundsPage() {
         )}
         <ul>
           <li>
-            <strong>Before we start:</strong> cancel for any reason and we refund everything you paid.
+            <strong>Before the search starts:</strong> cancel for any reason and we refund everything you paid.
           </li>
           <li>
-            <strong>After we start:</strong> cancel at any time and we refund the part of the work in
+            <strong>After it starts:</strong> cancel at any time and we refund the part of the work in
             your written scope that we have not done yet.
           </li>
           <li>
@@ -49,12 +50,12 @@ function RefundsPage() {
           </li>
         </ul>
         <p>
-          Work we have completed is not refundable just because you chose a different home or your
-          plans changed, except for the rental searches described next.
+          Searches, tours and other work we have completed are not refundable just because you chose a
+          different home or your plans changed, unless your state&rsquo;s rules below say otherwise.
         </p>
       </Section>
 
-      <Section title="Rental searches">
+      <Section title="State rules for rental searches">
         <p>
           Some states, including California, New York and North Carolina, have their own rules for
           fees paid to find a rental. They can require most or all of the fee to be refunded if you do

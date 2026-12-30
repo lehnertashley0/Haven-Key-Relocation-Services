@@ -25,10 +25,10 @@ function TermsPage() {
       </Section>
 
       <Section title="What we do, and what we do not">
-        <p>For a rental, this is what we do, within the scope you agree with us in writing:</p>
+        <p>We help you find a home to rent. Within the scope you agree with us in writing, we:</p>
         <ul>
           <li>search public listing sites, such as Zillow and Apartments.com, for homes that fit your profile;</li>
-          <li>send you the listings and apartment communities we find;</li>
+          <li>share the ones we pick with you, in your dashboard or a message;</li>
           <li>contact the leasing office, owner or agent to ask about availability;</li>
           <li>arrange an in-person or virtual tour, or ask them for a video;</li>
           <li>ask them to send you an application when you want to apply.</li>
@@ -38,12 +38,12 @@ function TermsPage() {
           to approve you, and you sign the lease and pay any application fee, deposit or rent to them.
         </p>
         <p>
-          If you are buying, we research homes and send you options. A licensed real estate agent
-          handles showings, offers and negotiation, and we tell you who represents you.
+          You see the homes we choose to share with you, not a full list of what is on the market.
+          We do not offer a home-buying service.
         </p>
         <p>
           <strong>We are not a real estate brokerage, and we are not licensed real estate agents.</strong>{" "}
-          We do not represent you or the owner in a purchase or lease, show properties, or negotiate
+          We do not represent you or the owner in a lease, show properties, or negotiate
           terms. The homes we send you are not ours. We are also not a landlord, lender, home
           inspector, mover, or legal, tax or financial adviser.
         </p>
@@ -62,7 +62,7 @@ function TermsPage() {
           Details about properties come from listing sites, owners, agents and other sources. We work
           to verify availability, but prices, availability and conditions change quickly and sources
           can be wrong. A recommendation is not a promise that a home is available, suitable or safe,
-          or that an application or offer will be accepted.
+          or that an application will be accepted.
         </p>
         <p>
           Before you sign or pay anything, visit the home in person or by live video, read the lease
@@ -88,9 +88,11 @@ function TermsPage() {
 
       <Section title="Fees and refunds">
         <p>
-          Your account, relocation profile and initial consultation are free. We give you the scope
-          and exact cost in writing before paid work begins, and nothing renews or is charged
-          automatically. Our{" "}
+          Your account, relocation profile and initial consultation are free. We then give you the scope
+          and exact cost in writing. You pay before the search begins, unless the law in your state
+          says a fee can only be charged later. We share homes with you after that. Nothing renews or
+          is charged automatically. Paying for a search does not guarantee that you will find, or be
+          approved for, a home. Our{" "}
           <Link to="/refunds" className={link}>
             Refund Policy
           </Link>{" "}

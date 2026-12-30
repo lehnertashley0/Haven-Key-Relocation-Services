@@ -43,7 +43,7 @@ function PrivacyPage() {
           </li>
           <li>
             <strong>Relocation profile.</strong> Your name, phone number, current and destination
-            cities, move date, budget, whether you are renting or buying, home requirements, pets,
+            cities, move date, budget, home requirements, pets,
             parking, neighborhoods, and anything you write under additional preferences.
           </li>
           <li>
