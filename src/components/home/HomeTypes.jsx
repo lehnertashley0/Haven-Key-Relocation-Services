@@ -6,15 +6,15 @@ const PATHS = [
     to: "/find-a-rental",
     title: "Apartments",
     body: "Communities and buildings across your new city, with pets and parking checked first.",
-    image: "/images/charlotte-skyline.webp",
-    position: "object-[40%_50%]",
+    image: "/images/apartments-balconies.webp",
+    position: "object-[55%_50%]",
   },
   {
     to: "/find-a-rental",
     title: "Rental homes",
     body: "Houses and townhomes, when you need the yard, the garage or the extra room.",
-    image: "/images/fairfax-colonial.webp",
-    position: "object-[52%_50%]",
+    image: "/images/townhomes-row.webp",
+    position: "object-[50%_30%]",
   },
 ];
 

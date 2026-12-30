@@ -3,9 +3,9 @@ import { Check, MapPin, Video } from "lucide-react";
 /** Pictures of the real client dashboard, laid over a home. Decorative: the step text says it all. */
 
 const HOMES = {
-  charlotte: "/images/charlotte-skyline.webp",
-  raleigh: "/images/raleigh-craftsman.webp",
-  denver: "/images/denver-townhome.webp",
+  kitchen: "/images/apartment-kitchen.webp",
+  studio: "/images/apartment-studio.webp",
+  townhome: "/images/townhome-brick.webp",
 };
 
 function Panel({ className = "", children }) {
@@ -43,9 +43,9 @@ function Profile() {
 
 function Search() {
   const homes = [
-    ["denver", "$2,350/mo", "2 bed, takes dogs", true],
-    ["charlotte", "$2,190/mo", "2 bed, garage parking", true],
-    ["raleigh", "$2,400/mo", "3 bed, fenced yard", false],
+    ["kitchen", "$2,350/mo", "2 bed, takes dogs", true],
+    ["studio", "$2,190/mo", "1 bed, pool, gym", true],
+    ["townhome", "$2,400/mo", "2 bed townhome", false],
   ];
   return (
     <Panel>
@@ -117,10 +117,10 @@ function Keys() {
 }
 
 const SCENES = {
-  profile: { Card: Profile, photo: "/images/hero-living-room.webp", position: "20% 50%" },
-  search: { Card: Search, photo: "/images/charlotte-skyline.webp", position: "60% 40%" },
-  tours: { Card: Tours, photo: "/images/scottsdale-courtyard.webp", position: "50% 50%" },
-  keys: { Card: Keys, photo: "/images/portland-cottage.webp", position: "42% 60%" },
+  profile: { Card: Profile, photo: "/images/apartment-living.webp", position: "50% 50%" },
+  search: { Card: Search, photo: "/images/apartments-modern.webp", position: "50% 50%" },
+  tours: { Card: Tours, photo: "/images/apartments-pool.webp", position: "50% 50%" },
+  keys: { Card: Keys, photo: "/images/apartments-courtyard.webp", position: "50% 60%" },
 };
 
 export default function JourneyScene({ id, className = "" }) {

@@ -106,11 +106,11 @@ function CustomerOverview() {
     <div className="space-y-8">
       <div className="relative isolate overflow-hidden rounded-2xl bg-night text-ivory">
         <img
-          src="/images/raleigh-craftsman.webp"
+          src="/images/apartments-balconies.webp"
           alt=""
           width="1264"
           height="848"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_62%]"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_50%]"
         />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="flex flex-col gap-6 px-6 pb-7 pt-28 sm:flex-row sm:items-end sm:justify-between sm:px-9 sm:pb-9 sm:pt-36">

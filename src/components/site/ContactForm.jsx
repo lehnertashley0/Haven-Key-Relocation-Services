@@ -90,8 +90,8 @@ export default function ContactForm() {
 
       <div className="space-y-8">
         <img
-          src="/images/portland-cottage.webp"
-          alt="Front steps of a white cottage between hydrangeas"
+          src="/images/apartment-studio.webp"
+          alt="Sunny studio apartment with a small kitchen"
           loading="lazy"
           className="aspect-[4/3] w-full object-cover"
         />

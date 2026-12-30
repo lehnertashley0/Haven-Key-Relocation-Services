@@ -7,11 +7,11 @@ export default function Hero() {
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-ivory">
       <img
         src={heroImage}
-        alt="A craftsman home at golden hour"
+        alt="Apartment community around a large swimming pool"
         width="1264"
         height="848"
         fetchPriority="high"
-        className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[68%_50%]"
+        className="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[50%_50%]"
       />
       <div className="photo-shade absolute inset-0 -z-10" />
 

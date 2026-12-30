@@ -76,7 +76,7 @@ function ServicesPage() {
         eyebrow="Services"
         title="The search, the calls and the tours, handled."
         description="Every engagement is led by one specialist. The services below are the pieces they draw on, depending on where you are going and how fast you have to get there."
-        image="/images/denver-townhome.webp"
+        image="/images/apartments-modern.webp"
         imageAlt="Bright open kitchen with an island and wide windows"
       />
 
@@ -125,7 +125,7 @@ function ServicesPage() {
       </section>
 
       <CtaBand
-        image="/images/fairfax-colonial.webp"
+        image="/images/apartments-balconies.webp"
         title="Tell us what your move requires."
         body="An apartment, a house, or a whole household on a deadline. Your profile is where we start."
       />

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 export default function CtaBand({
   title = "Let's find your next home.",
   body = "Create your profile in a few minutes. A relocation specialist takes it from there.",
-  image = "/images/portland-cottage.webp",
+  image = "/images/apartments-courtyard.webp",
 }) {
   return (
     <section className="relative isolate flex min-h-[80svh] items-end overflow-hidden bg-night text-ivory">

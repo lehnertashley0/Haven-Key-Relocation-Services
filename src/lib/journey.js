@@ -11,7 +11,7 @@ export const JOURNEY = [
   {
     id: "search",
     title: "We do the searching",
-    body: "Choose your package and pay, and the search begins. We go through rental sites and apartment communities and check what's really available.",
+    body: "Choose your package and pay, and the search begins. We go through rental sites and apartment communities, check what's available, and share the ones that fit.",
     detail:
       "The homes we pick appear in your private dashboard as your specialist shares them, each with a note on why it fits. Save the ones you like and pass on the rest. If none of them feel right, tell us why and we adjust the search.",
   },

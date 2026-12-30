@@ -42,7 +42,7 @@ function AboutPage() {
         eyebrow="About us"
         title="An independent team for one of life's biggest moves."
         description="Haven & Key is a new, independent rental search and relocation service serving clients nationwide. We are preparing to launch with a small team of specialists and a deliberately human process."
-        image="/images/hero-living-room.webp"
+        image="/images/apartment-living.webp"
         imageAlt="Sunlit living room in a newly found home"
       />
 
@@ -82,8 +82,8 @@ function AboutPage() {
       </section>
 
       <img
-        src="/images/denver-townhome.webp"
-        alt="Bright open kitchen with an island and wide windows"
+        src="/images/apartment-kitchen.webp"
+        alt="Bright apartment kitchen with a breakfast bar"
         loading="lazy"
         className="aspect-[4/3] w-full object-cover sm:aspect-[21/10]"
       />
@@ -112,7 +112,7 @@ function AboutPage() {
       </section>
 
       <CtaBand
-        image="/images/raleigh-craftsman.webp"
+        image="/images/townhomes-row.webp"
         title="Be one of our first relocations."
         body="Early clients help shape the service. Start a profile and we will be in touch personally."
       />

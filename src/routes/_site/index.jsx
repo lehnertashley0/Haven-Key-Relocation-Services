@@ -36,7 +36,7 @@ function HomePage() {
       <PromiseSection />
       <CtaBand
         title="Tell us about your relocation."
-        body="Your profile takes about five minutes. From there, a specialist starts researching and your private dashboard fills in."
+        body="Your profile takes about five minutes. Choose your package, and your specialist shares the homes that fit in your private dashboard."
       />
     </>
   );

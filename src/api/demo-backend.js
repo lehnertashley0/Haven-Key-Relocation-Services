@@ -45,14 +45,15 @@ function entity(name) {
   const rules = ACCESS[name];
   const find = (data, id) => data[name].find((record) => record.id === id) ?? fail(`${name} not found`, 404);
   const check = (action, record) => {
-    if (!rules[action](currentUser(), record)) fail("You do not have access to do that.", 403);
+    if (!rules[action](currentUser(), record, loadData())) fail("You do not have access to do that.", 403);
   };
 
   const filter = async (query = {}, { sort, limit } = {}) => {
     const user = currentUser();
-    const matches = loadData()[name].filter(
+    const data = loadData();
+    const matches = data[name].filter(
       (record) =>
-        rules.read(user, record) && Object.entries(query).every(([key, value]) => record[key] === value),
+        rules.read(user, record, data) && Object.entries(query).every(([key, value]) => record[key] === value),
     );
     return sortRecords(matches, sort).slice(0, limit ?? matches.length);
   };
