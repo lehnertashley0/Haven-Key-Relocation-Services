@@ -2,14 +2,13 @@
 // relocation profile. It stays in this browser tab and is gone when the tab closes.
 const KEY = "haven-key-move";
 
-export function saveMoveHint({ place, homeType }) {
-  const [city, ...rest] = place.split(",");
+export function saveMoveHint({ city, state, homeType }) {
   try {
     window.sessionStorage.setItem(
       KEY,
       JSON.stringify({
         city: city.trim(),
-        state: rest.join(",").trim(),
+        state,
         propertyType: homeType === "House" ? "Single-family home" : "Apartment",
       }),
     );

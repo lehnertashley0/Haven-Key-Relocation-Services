@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PageHero from "@/components/site/PageHero";
 import CtaBand from "@/components/site/CtaBand";
+import { SERVICE_AREA, SERVICE_STATES } from "@/lib/serviceArea";
 
 export const Route = createFileRoute("/_site/about")({
   head: () => ({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/_site/about")({
       {
         name: "description",
         content:
-          "Haven & Key is an independent nationwide rental search and relocation service, preparing to launch with a small team of dedicated relocation specialists.",
+          `Haven & Key is an independent rental search and relocation service for moves to ${SERVICE_AREA}, preparing to launch with a small team of dedicated relocation specialists.`,
       },
     ],
   }),
@@ -41,7 +42,7 @@ function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="An independent team for one of life's biggest moves."
-        description="Haven & Key is a new, independent rental search and relocation service serving clients nationwide. We are preparing to launch with a small team of specialists and a deliberately human process."
+        description={`Haven & Key is a new, independent rental search and relocation service for people moving to ${SERVICE_AREA}. We are preparing to launch with a small team of specialists and a deliberately human process.`}
         image="/images/house-blue.webp"
         imageAlt="Sunlit living room in a newly found home"
       />
@@ -91,9 +92,9 @@ function AboutPage() {
       <section className="bg-sand text-ink">
         <div className="wrap grid gap-12 py-20 sm:grid-cols-3 lg:py-28">
           <div>
-            <p className="font-heading text-[clamp(3rem,6vw,5.5rem)] font-light leading-none">50</p>
+            <p className="font-heading text-[clamp(3rem,6vw,5.5rem)] font-light leading-none">{SERVICE_STATES.length}</p>
             <p className="mt-4 text-[16px] text-muted-foreground">
-              States we serve
+              States we serve: {SERVICE_AREA}
             </p>
           </div>
           <div>

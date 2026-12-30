@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import BrandMark from "@/components/site/BrandMark";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 const EXPLORE = [
   { label: "Find a Rental", to: "/find-a-rental" },
@@ -22,11 +23,11 @@ export default function SiteFooter() {
           <div>
             <BrandMark tone="light" />
             <p className="mt-7 max-w-[40ch] text-[16px] leading-[1.7] text-ivory/85">
-              A nationwide rental search and relocation service. We find the places, book the tours,
+              A rental search and relocation service. We find the places, book the tours,
               and stay with you until you have your keys.
             </p>
             <p className="mt-6 text-[15px] text-ivory">
-              Serving all 50 states
+              Serving {SERVICE_AREA}
             </p>
           </div>
 

@@ -3,17 +3,25 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { saveMoveHint } from "@/lib/moveHint";
+import { SERVICE_STATES } from "@/lib/serviceArea";
+
+const ELSEWHERE = "elsewhere";
 
 /** Starts a relocation profile from two answers, which are filled in for the client later. */
 export default function MoveBar() {
-  const [place, setPlace] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
   const [homeType, setHomeType] = useState("Apartment");
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const start = (event) => {
     event.preventDefault();
-    saveMoveHint({ place, homeType });
+    if (state === ELSEWHERE) {
+      navigate({ to: "/contact" });
+      return;
+    }
+    saveMoveHint({ city, state, homeType });
     if (user) navigate({ to: "/dashboard/profile" });
     else navigate({ to: "/register", search: { returnTo: "/dashboard/profile" } });
   };
@@ -21,17 +29,37 @@ export default function MoveBar() {
   return (
     <form
       onSubmit={start}
-      className="flex w-full max-w-[820px] flex-col gap-2 border border-ink/30 bg-card p-2 md:flex-row md:items-stretch"
+      className="grid w-full max-w-[640px] gap-2 border border-ink/30 bg-card p-2 sm:grid-cols-2"
     >
-      <label className="flex min-w-0 flex-1 flex-col justify-center px-4 py-2">
+      <label className="flex min-w-0 flex-col justify-center border border-ink/20 px-4 py-2">
         <span className="text-[13px] text-muted-foreground">Where are you moving?</span>
         <input
-          value={place}
-          onChange={(event) => setPlace(event.target.value)}
-          placeholder="Denver, CO"
+          value={city}
+          onChange={(event) => setCity(event.target.value)}
+          placeholder="Boise"
           autoComplete="off"
           className="mt-0.5 w-full bg-transparent text-[18px] text-ink placeholder:text-ink/50 focus:outline-none"
         />
+      </label>
+
+      <label className="flex flex-col justify-center border border-ink/20 px-4 py-2">
+        <span className="text-[13px] text-muted-foreground">State</span>
+        <select
+          required
+          value={state}
+          onChange={(event) => setState(event.target.value)}
+          className="mt-0.5 w-full cursor-pointer bg-transparent text-[18px] text-ink focus:outline-none"
+        >
+          <option value="" disabled>
+            Choose
+          </option>
+          {SERVICE_STATES.map(({ code, name }) => (
+            <option key={code} value={code}>
+              {name}
+            </option>
+          ))}
+          <option value={ELSEWHERE}>Another state</option>
+        </select>
       </label>
 
       <fieldset className="flex border border-ink/20">

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 
 import { JOURNEY } from "@/lib/journey";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 
 export const Route = createFileRoute("/_site/how-it-works")({
   head: () => ({
@@ -31,8 +32,16 @@ const FAQ = [
     a: "Creating an account and completing your relocation profile is free. Service packages and pricing are being finalized before launch, and we will always share the cost in writing before any work begins.",
   },
   {
+    q: "Which states do you search in?",
+    a: `${SERVICE_AREA}. You can be moving from anywhere. If you're headed to another state, send us a note through the contact page and we'll let you know if we open there.`,
+  },
+  {
+    q: "Why only those states?",
+    a: "Every state sets its own rules for paid help finding a rental. We're starting with a short list of states, and we'll say so here when we add more.",
+  },
+  {
     q: "Are you a real estate brokerage?",
-    a: "No. We search for rentals, book tours and help you get the application. The property or its leasing office handles the approval and the lease directly with you.",
+    a: "No, and we are not licensed real estate agents. We search for rentals, book tours and help you get the application. The property or its leasing office handles the approval and the lease directly with you.",
   },
   {
     q: "How do you choose the properties you recommend?",

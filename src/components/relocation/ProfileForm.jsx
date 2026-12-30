@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { db } from "@/api/client";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import FieldSelect from "@/components/app/FieldSelect";
 import { listSpecialists } from "@/lib/api";
 import { clearMoveHint, readMoveHint } from "@/lib/moveHint";
+import { SERVICE_AREA, SERVICE_STATES, serviceStateCode } from "@/lib/serviceArea";
 
 const PROPERTY_TYPES = [
   "Any",
@@ -61,6 +62,10 @@ const EMPTY = {
   additional_preferences: "",
 };
 
+/** A state saved before we narrowed the service area is kept, so an old profile still saves. */
+const startingState = (profile, hint) =>
+  serviceStateCode(profile?.destination_state) || profile?.destination_state || serviceStateCode(hint.state);
+
 function Section({ title, hint, children }) {
   return (
     <section className="border-t border-border/70 pt-8 first:border-t-0 first:pt-0">
@@ -81,7 +86,7 @@ export default function ProfileForm({ profile, user, onSaved }) {
     current_city: profile?.current_city || "",
     current_state: profile?.current_state || "",
     destination_city: profile?.destination_city || hint.city || "",
-    destination_state: profile?.destination_state || hint.state || "",
+    destination_state: startingState(profile, hint),
     preferred_zip_codes: profile?.preferred_zip_codes || "",
     relocation_date: profile?.relocation_date || "",
     move_type: profile?.move_type || "Rent",
@@ -96,6 +101,9 @@ export default function ProfileForm({ profile, user, onSaved }) {
     desired_neighborhoods: profile?.desired_neighborhoods || "",
     additional_preferences: profile?.additional_preferences || "",
   }));
+  const savedState = startingState(profile, hint);
+  const stateOptions = SERVICE_STATES.map(({ code, name }) => ({ value: code, label: name }));
+  if (savedState && !serviceStateCode(savedState)) stateOptions.push({ value: savedState, label: savedState });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -186,15 +194,28 @@ export default function ProfileForm({ profile, user, onSaved }) {
         </div>
         <div className="space-y-2">
           <Label htmlFor="destination_state">Destination state</Label>
-          <Input id="destination_state" value={form.destination_state} onChange={set("destination_state")} required />
+          <FieldSelect
+            id="destination_state"
+            value={form.destination_state}
+            onChange={(value) => setForm((prev) => ({ ...prev, destination_state: value }))}
+            options={stateOptions}
+            placeholder="Choose a state"
+          />
         </div>
+        <p className="text-[14px] leading-relaxed text-muted-foreground sm:col-span-2">
+          We search in {SERVICE_AREA}. Moving to another state?{" "}
+          <Link to="/contact" className="text-ink underline underline-offset-4">
+            Tell us where
+          </Link>
+          , and we'll let you know if we open there.
+        </p>
         <div className="space-y-2">
           <Label htmlFor="preferred_zip_codes">Preferred ZIP codes</Label>
           <Input
             id="preferred_zip_codes"
             value={form.preferred_zip_codes}
             onChange={set("preferred_zip_codes")}
-            placeholder="27601, 27605, 27511"
+            placeholder="83702, 83706, 83646"
           />
         </div>
         <div className="space-y-2">
@@ -303,7 +324,7 @@ export default function ProfileForm({ profile, user, onSaved }) {
             id="desired_neighborhoods"
             value={form.desired_neighborhoods}
             onChange={set("desired_neighborhoods")}
-            placeholder="North Hills, Five Points, or within 20 minutes of downtown"
+            placeholder="North End, East End, or within 20 minutes of downtown"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">

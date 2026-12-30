@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import { SERVICE_AREA } from "@/lib/serviceArea";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -14,7 +15,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Haven & Key is a nationwide rental search and relocation service. A dedicated specialist finds rentals that fit, books your tours, and guides your move until you have your keys.",
+          `Haven & Key is a rental search and relocation service for moves to ${SERVICE_AREA}. A dedicated specialist finds rentals that fit, books your tours, and guides your move until you have your keys.`,
       },
     ],
     links: [

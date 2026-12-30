@@ -5,8 +5,8 @@ export const sampleProperties = [
   {
     id: "sample-1",
     title: "Family Home on a Quiet Street",
-    city: "Raleigh",
-    state: "NC",
+    city: "Boise",
+    state: "ID",
     listing_type: "Rent",
     price: 2650,
     bedrooms: 4,
@@ -19,8 +19,8 @@ export const sampleProperties = [
   {
     id: "sample-2",
     title: "Bright Apartment with a New Kitchen",
-    city: "Denver",
-    state: "CO",
+    city: "Wichita",
+    state: "KS",
     listing_type: "Rent",
     price: 2350,
     bedrooms: 2,
@@ -33,8 +33,8 @@ export const sampleProperties = [
   {
     id: "sample-3",
     title: "Stucco Home with a Garden",
-    city: "Scottsdale",
-    state: "AZ",
+    city: "Overland Park",
+    state: "KS",
     listing_type: "Rent",
     price: 2400,
     bedrooms: 3,
@@ -61,8 +61,8 @@ export const sampleProperties = [
   {
     id: "sample-5",
     title: "Two-Bedroom with a Balcony",
-    city: "Charlotte",
-    state: "NC",
+    city: "Burlington",
+    state: "VT",
     listing_type: "Rent",
     price: 1950,
     bedrooms: 2,
@@ -75,8 +75,8 @@ export const sampleProperties = [
   {
     id: "sample-6",
     title: "Brick Townhome on a Quiet Block",
-    city: "Fairfax",
-    state: "VA",
+    city: "Meridian",
+    state: "ID",
     listing_type: "Rent",
     price: 2950,
     bedrooms: 3,
@@ -84,7 +84,7 @@ export const sampleProperties = [
     sqft: 1640,
     property_type: "Townhome",
     photo: "/images/townhome-brick.webp",
-    note: "Room for the kids, a driveway for two cars, and quick access to the Beltway.",
+    note: "Room for the kids, a driveway for two cars, and quick access to the interstate.",
   },
 ];
 

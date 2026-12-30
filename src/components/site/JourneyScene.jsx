@@ -20,7 +20,7 @@ function Panel({ className = "", children }) {
 
 function Profile() {
   const rows = [
-    ["Moving to", "Denver, CO"],
+    ["Moving to", "Boise, ID"],
     ["Move date", "March 1"],
     ["Budget", "Up to $2,400/mo"],
     ["Home", "Apartment, 2 bed"],
